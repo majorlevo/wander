@@ -42,7 +42,7 @@ def _parse_activities(raw_values: list[str] | None) -> tuple[str, ...]:
 
 CSOMAG_GYOKER = Path(__file__).resolve().parents[2]  # a forrásfa gyökere (src/utazas_tervezo -> projekt)
 ALAP_FIXTURE = ("tests/fixtures/ryanair/teljes-dec.json", "tests/fixtures/ryanair/csonka-jan.json")
-ALAP_HOMERSEKLET = "vazlat/adat.json"
+ALAP_HOMERSEKLET = "src/utazas_tervezo/homerseklet.json"  # havi átlagos nappali maximum, Open-Meteo (CC BY 4.0)
 ADATKONYVTAR_ENV = "UTAZAS_ADATKONYVTAR"
 HETNAPOK = ("hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap")
 CSOPORT_NEV = {"hetvege": "Hétvégi", "hosszabb": "Hosszabb", "meleg": "Meleg"}
@@ -224,7 +224,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_otl.add_argument("--szaraz", action="store_true", help="Mentett (fixture) válaszokból, hálózat nélkül; nélküle élő lekérés (UTAZAS_ADATKONYVTAR, UTAZAS_SERPAPI_KULCSFAJL)")
     p_otl.add_argument("--fixture", action="append", default=None, help="Ryanair-válasz JSON (többször is; alap: a két mintafájl)")
     p_otl.add_argument("--ma", default=None, help="A számítás napja (YYYY-MM-DD; alap: ma)")
-    p_otl.add_argument("--homerseklet", default=None, help="Havi hőmérséklet-táblázat JSON (alap: vazlat/adat.json)")
+    p_otl.add_argument("--homerseklet", default=None, help="Havi hőmérséklet-táblázat JSON (alap: a csomag homerseklet.json-ja)")
     p_otl.add_argument("--lekerve", default=None, help="A fixture lekérésének ideje (alap: a fájl módosítási ideje)")
     p_otl.add_argument("--out", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
 
