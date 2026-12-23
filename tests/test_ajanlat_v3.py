@@ -1,9 +1,10 @@
 """3. séma: óra nélküli ajánlat, légitársaság, adatvesztés nélküli migráció; két forrásból jövő azonos út egyesítése."""
 import sqlite3
+from dataclasses import replace
 import sys
 import tempfile
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -74,9 +75,15 @@ class OranelkuliTest(unittest.TestCase):
         self.assertEqual((a.oe, a.ve, a.jaratok, a.legitarsasag), (None, None, (None, None), "FR"))
         self.assertFalse(a.van_ora)
 
-    def test_no_hours_means_no_useful_hours_and_no_ranking(self):
-        self.assertIsNone(pontozas.ertekel(deal()))
-        self.assertEqual(pontozas.heti_harom([deal()], MA), [])
+    def test_no_hours_ranks_only_with_the_guaranteed_minimum(self):
+        """Szabályváltás 2026-12-23: óra nélkül a köztes egész napok számítanak (nem becslés, hanem alsó korlát)."""
+        self.assertIsNone(pontozas.ertekel(deal()))  # pontos érték továbbra sincs
+        j, = pontozas.heti_harom([deal()], MA)
+        self.assertEqual((j.ut.ora, j.ut.legalabb), (14.0, True))  # 2 éj: egy egész nap
+        egy_ej = replace(deal(), vi=(date.fromisoformat(deal().oi[:10]) + timedelta(days=1)).isoformat())
+        self.assertEqual(pontozas.heti_harom([egy_ej], MA), [])  # egy éjnél nincs garantált nap
+        pontos = replace(ry(), cel="KRK", ar=deal().ar)  # azonos ár: a pontos, hosszabb idejű előrébb
+        self.assertEqual([e.ajanlat.cel for e in pontozas.jelolt([deal(), pontos], MA)], ["KRK", "GDN"])
         self.assertEqual([a.cel for a in pontozas.oranelkuli([deal()], MA)], ["GDN"])
         self.assertEqual(pontozas.oranelkuli([ry()], MA), [])
 

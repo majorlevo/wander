@@ -87,7 +87,7 @@ def _kiir_harom(javaslatok, ki=print) -> None:
         fok = f"{e.fok:g} °C" if e.fok is not None else "hőmérséklet ismeretlen"
         ki(f"{CSOPORT_NEV[j.csoport]}: {a.varos} ({a.cel})  {a.oi[:10]} {HETNAPOK[datetime.fromisoformat(a.oi).weekday()]}"
            f" - {a.vi[:10]} {HETNAPOK[datetime.fromisoformat(a.vi).weekday()]}  {ejsz}")
-        ki(f"    {a.ar:,} Ft/fő".replace(",", " ") + f"  ·  {e.ora:.1f} hasznos óra  ·  {e.ft_ora:.0f} Ft/óra  ·  {fok}"
+        ki(f"    {a.ar:,} Ft/fő".replace(",", " ") + f"  ·  {"legalább " if e.legalabb else ""}{e.ora:.1f} hasznos óra  ·  {e.ft_ora:.0f} Ft/óra  ·  {fok}"
            f"  ·  ár lekérve: {a.lekerve}")
 
 

@@ -43,6 +43,7 @@ class Ertekelt:
     ora: float  # hasznos óra
     ft_ora: float  # Ft / hasznos óra
     fok: Optional[float]  # az indulás havának átlagos napi maximuma (None: nincs adat)
+    legalabb: bool = False  # igaz: a menetrend ismeretlen, az `ora` a garantált minimum (a köztes egész napok)
 
 
 @dataclass(frozen=True)
@@ -63,6 +64,19 @@ def ertekel(a: Ajanlat, homerseklet: Optional[Homerseklet] = None) -> Optional[E
         return None
     fok = homerseklet(a.cel, int(a.oi[5:7])) if homerseklet else None
     return Ertekelt(a, ora, a.ar / ora, fok)
+
+
+EGESZ_NAP_ORA = 14.0  # 8 és 22 óra között
+
+
+def ertekel_minimummal(a: Ajanlat, homerseklet: Optional[Homerseklet] = None) -> Optional[Ertekelt]:
+    """Mint az `ertekel`, de óra nélküli ajánlatnál a GARANTÁLT minimummal számol: az érkezés és a hazaút napja közti egész
+    napokkal ((éj - 1) x 14 óra). Ez nem becslés: bármikor megy is a gép, ennyi biztosan megvan. Egy éjszakánál nincs ilyen: None."""
+    e = ertekel(a, homerseklet)
+    if e is not None or a.van_ora or a.ar is None or a.ejszaka < 2:
+        return e
+    ora = (a.ejszaka - 1) * EGESZ_NAP_ORA
+    return Ertekelt(a, ora, a.ar / ora, homerseklet(a.cel, int(a.oi[5:7])) if homerseklet else None, True)
 
 
 def sorrend(ertekeltek: Sequence[Ertekelt]) -> list[Ertekelt]:
@@ -87,13 +101,14 @@ CSOPORTOK = (("hetvege", _hetvegi), ("hosszabb", _hosszabb), ("meleg", _meleg))
 
 
 def jelolt(ajanlatok: Sequence[Ajanlat], ma: date, homerseklet: Optional[Homerseklet] = None) -> list[Ertekelt]:
-    """Az indulás 14-84 napon belüli, legalább 14 hasznos órás, rangsorolható utak, Ft / hasznos óra szerint."""
+    """Az indulás 14-84 napon belüli, legalább 14 hasznos órás, rangsorolható utak, Ft / hasznos óra szerint. Óra nélküli
+    ajánlat (pl. a Wizz Air a Google-adatból) a garantált minimummal számít, így nem előzi meg jogtalanul a pontosat."""
     ki = []
     for a in ajanlatok:
         nap = (date.fromisoformat(a.oi[:10]) - ma).days
         if not KEZD_NAP <= nap <= VEG_NAP:
             continue
-        e = ertekel(a, homerseklet)
+        e = ertekel_minimummal(a, homerseklet)
         if e is not None and e.ora >= MIN_ORA:
             ki.append(e)
     return sorrend(ki)
@@ -125,8 +140,7 @@ def egyesit(ajanlatok: Sequence[Ajanlat]) -> list[Ajanlat]:
 
 
 def oranelkuli(ajanlatok: Sequence[Ajanlat], ma: date) -> list[Ajanlat]:
-    """Az indulás 14-84 napon belüli, ár nélkül nem hiányos, de óra nélküli ajánlatok (a hasznos óra ismeretlen, ezért a
-    heti háromba nem kerülhetnek): ár szerint növekvően, tájékoztatásul."""
+    """Az indulás 14-84 napon belüli, ár nélkül nem hiányos, de óra nélküli ajánlatok: ár szerint növekvően, tájékoztatásul."""
     ki = [a for a in egyesit(ajanlatok) if not a.van_ora and a.ar is not None
           and KEZD_NAP <= (date.fromisoformat(a.oi[:10]) - ma).days <= VEG_NAP]
     return sorted(ki, key=lambda a: (a.ar, a.cel, a.oi))

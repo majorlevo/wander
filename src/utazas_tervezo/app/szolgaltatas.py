@@ -273,6 +273,7 @@ class Szolgaltatas:
             d = self._aj_dict(j.ut.ajanlat)
             d["csoport"] = j.csoport
             d["ft_ora"] = round(j.ut.ft_ora)
+            d["ora_min"] = round(j.ut.ora) if j.ut.legalabb else None  # ismeretlen menetrend: ennyi biztosan megvan
             ki.append(d)
         return {"ma": ma.isoformat(), "utak": ki}
 

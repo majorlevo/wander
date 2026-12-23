@@ -103,7 +103,7 @@ const figy = (...sz) => h("div", { class: "figy" }, ...sz);
 function jegy(u, plusz) {
   const fok = u.fok == null ? "" : ` · ${HON[ho(u.oi)]} nappal ${u.fok} °C`;
   const herceg = u.herceg && u.herceg.length ? h("span", null, h("br"), h("span", { "aria-hidden": "true" }, "🌹"), " Helyi Kis herceg: ", u.herceg.map(x => x.magyar + (x.birtoklas === "megvan" ? " (megvan)" : x.birtoklas === "hianyzik" ? " (hiányzik)" : "")).join(", ")) : null;
-  const oraSor = u.ora == null ? h("span", null, h("br"), "pontos idő a kiválasztáskor") : h("span", null, h("br"), `${Math.round(u.ora)} hasznos óra`);
+  const oraSor = u.ora == null ? h("span", null, h("br"), u.ora_min ? `legalább ${u.ora_min} hasznos óra, pontos idő a kiválasztáskor` : "pontos idő a kiválasztáskor") : h("span", null, h("br"), `${Math.round(u.ora)} hasznos óra`);
   return h("button", { class: "jegy", onclick: () => ujUt({ ajanlat: { cel: u.cel, oi: u.oi, vi: u.vi } }) },
     h("span", null, h("b", null, u.varos), `${tart(u.oi, u.vi)} · ${u.ejszaka} éj`, h("br"), h("span", { class: "m" }, napok2(u.oi, u.vi), oraSor, fok, herceg)),
     h("span", { class: "ar" }, h("b", null, u.ar == null ? "ár ismeretlen" : ft(u.ar)), h("span", { class: "m" }, plusz || "oda-vissza/fő"), h("span", { class: "m" }, lek(u.lekerve))));
