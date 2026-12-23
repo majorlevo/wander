@@ -39,7 +39,12 @@ BUDAPEST = "Europe/Budapest"
 RESZEK = ("ut", "szallas", "napok")
 TEMPOK = ("laza", "kozepes", "feszes")
 MAX_UT_NAP = 21
-ATSZAMOLT_TRANSIT_KORLAT = 25  # egy terv legfeljebb ennyi Transitous-kérést indíthat; a többi becslés
+ATSZAMOLT_TRANSIT_KORLAT = 10  # egy terv legfeljebb ennyi Transitous-kérést indíthat (a két reptéri út felett); a többi becslés
+UJRATERVEZES = 3
+KISZALLAS = 30  # perc a leszállástól a repülőtér kijáratáig
+CSOMAG_LE = 15  # perc a szálláson, mielőtt az első program indul
+JELOLT_NAPONTA = {"laza": 6, "kozepes": 9, "feszes": 13}  # ennyi legismertebb hely kerül szóba; a többi csak ötlet
+OTLET_MAX = 12
 _DT = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d$")
 _D = re.compile(r"^\d{4}-\d\d-\d\d$")
 _IATA = re.compile(r"^[A-Z]{3}$")
@@ -695,20 +700,42 @@ class Szolgaltatas:
         fest = hy.ismertseg_szerint(hy.osszefesul(hy.nevekkel(osm, wd), wv, ma), wd, v["angol"])
         return hy.hely_lista(fest, list(napok)), jelzesek
 
-    def _utido_fv(self, nap: date) -> Callable:
-        alap = napiterv.gyalog_utido
-        kozl = self._r().kozl
-        if not kozl.aktiv:
-            return alap
-        adapter, szamlalo = kozl.utido_fuggveny(nap, 11 * 60), [0]
+    def _tervez_menetrenddel(self, helyek: Sequence[napiterv.Hely], napok: Sequence[napiterv.Nap], **kw) -> napiterv.Terv:
+        """Előbb becsült útidőkkel tervez, aztán CSAK a tervbe került hosszú utakhoz kér menetrendet, és azokkal újratervez
+        (legfeljebb `UJRATERVEZES` kör, összesen `ATSZAMOLT_TRANSIT_KORLAT` kérés). Minden jelölthöz kérni egy percig tartott."""
+        kozl, valos, kert = self._r().kozl, {}, 0
+        hely = {h.nev: h for h in helyek}
 
-        def f(a: Optional[napiterv.Hely], b: napiterv.Hely) -> tuple:
-            perc, leiras = alap(a, b)
-            if a is None or "tömegközlekedés" not in leiras or szamlalo[0] >= ATSZAMOLT_TRANSIT_KORLAT:
-                return perc, leiras
-            szamlalo[0] += 1
-            return adapter(a, b)
-        return f
+        def utido(a: Optional[napiterv.Hely], b: napiterv.Hely) -> tuple:
+            return valos.get((a.nev, b.nev)) if a is not None and (a.nev, b.nev) in valos else napiterv.gyalog_utido(a, b)
+
+        terv = napiterv.tervez(helyek, napok, utido=utido, **kw)
+        for _ in range(UJRATERVEZES if kozl.aktiv else 0):
+            uj = False
+            for nt in terv.napok:
+                elozo = kw.get("kiindulas")
+                for e in nt.elemek:
+                    b = hely.get(e.nev) if e.tipus == "program" else None
+                    if b is None:
+                        continue
+                    if elozo is not None and (elozo.nev, b.nev) not in valos and "tömegközlekedés" in e.odaut and kert < ATSZAMOLT_TRANSIT_KORLAT:
+                        valos[(elozo.nev, b.nev)] = kozl.utido_fuggveny(nt.datum, e.kezd)(elozo, b)
+                        kert, uj = kert + 1, True
+                    elozo = b
+            if not uj:
+                break
+            terv = napiterv.tervez(helyek, napok, utido=utido, **kw)
+        return terv
+
+    def _repteri_ut(self, v: Mapping, nap: date, perc: int, kifele: bool) -> Optional[tuple]:
+        """A repülőtér és a belváros közti út: (perc, leírás). Menetrend, ha elérhető, különben jelölt becslés."""
+        if v.get("rlat") is None:
+            return None
+        r = napiterv.Hely("Repülőtér", 1, 1, "kulter", v["rlat"], v["rlon"])
+        k = napiterv.Hely("Központ", 1, 1, "kulter", v["lat"], v["lon"])
+        a, b = (k, r) if kifele else (r, k)
+        kozl = self._r().kozl
+        return kozl.utido_fuggveny(nap, max(0, min(24 * 60 - 1, perc)))(a, b) if kozl.aktiv else napiterv.gyalog_utido(a, b)
 
     def _radar(self, a: Mapping) -> lk.Lekeres:
         return self._r().lek.radar(a["varos"]["angol"] if a["varos"] else a["ut"]["cim"])
@@ -746,12 +773,23 @@ class Szolgaltatas:
             if k.startswith("antik:"):
                 try:
                     b = json.loads(ertek)
-                    h = napiterv.Hely(f"{b['nev']} (Kis herceg)", kisherceg.BOLT_PERC, 5, None, b["lat"], b["lon"])
+                    h = napiterv.Hely(f"{b['nev']} (Kis herceg)", kisherceg.BOLT_PERC, 5, None, b["lat"], b["lon"], 25.0)  # a saját választás a leghíresebb látnivalót is megelőzi
                 except (ValueError, KeyError, TypeError):
                     continue
                 helyek.append(h)
                 koord[h.nev] = (h.lat, h.lon)
+        # csak a legismertebbek kerülnek szóba, különben a közeli kis tornyok töltik meg a napot; a boltok és a saját választás marad
+        sajat = [h for h in helyek if h.nev.endswith("(Kis herceg)")]
+        # ismeretlen helyű látnivaló csak ötlet lehet: az útidejét nem tudjuk
+        rangsor = sorted((h for h in helyek if h not in sajat and h.lat is not None), key=lambda h: (-h.fontossag, -h.elony, h.nev))
+        keret = JELOLT_NAPONTA[tempo] * len(napok)
+        helyek, otletek = rangsor[:keret] + sajat, [h.nev for h in rangsor[keret:] + [h for h in helyek if h not in sajat and h.lat is None]][:OTLET_MAX]
         kozep = napiterv.Hely("Központ", 1, 3, "kulter", v["lat"], v["lon"])
+        be = self._repteri_ut(v, elso, erk_perc + KISZALLAS, False) if erk_perc is not None else None
+        ki = None
+        if haza_perc is not None:
+            becs = napiterv.gyalog_utido(napiterv.Hely("r", 1, 1, "kulter", v.get("rlat"), v.get("rlon")), kozep)[0]
+            ki = self._repteri_ut(v, utolso, haza_perc - pontozas.INDULAS_ELOTT - becs, True)
         fixek = [napiterv.Fix(e["cim"], date.fromisoformat(e["kezdet"][:10]), _perc(e["kezdet"]), _perc(e["veg"]))
                  for e in a["elemek"] if e["tipus"] == "program" and e["rogzitett"]]
         nap_objektumok, etkezesek = [], []
@@ -759,9 +797,9 @@ class Szolgaltatas:
             kezd = 9 * 60
             veg = None
             if i == 0 and erk_perc is not None:
-                kezd = napiterv._rács(erk_perc + pontozas.ERKEZES_UTAN)
+                kezd = napiterv._rács(erk_perc + (KISZALLAS + be[0] + CSOMAG_LE if be else pontozas.ERKEZES_UTAN))
             if i == len(napok) - 1 and haza_perc is not None:
-                veg = haza_perc - pontozas.INDULAS_ELOTT
+                veg = haza_perc - pontozas.INDULAS_ELOTT - (ki[0] if ki else 0)
             nap_objektumok.append(napiterv.Nap(d, kezd, veg))
             for nev, nom, perc in (("Ebéd", 12 * 60 + 30, 60), ("Vacsora", 19 * 60, 75)):
                 k = napiterv._rács(max(nom, kezd))
@@ -769,8 +807,7 @@ class Szolgaltatas:
                     continue
                 etkezesek.append(napiterv.Etkezes(nev, d, k, perc))
         try:
-            terv = napiterv.tervez(helyek, nap_objektumok, fixek=fixek, etkezesek=etkezesek, tempo=tempo,
-                                   utido=self._utido_fv(elso), kiindulas=kozep)
+            terv = self._tervez_menetrenddel(helyek, nap_objektumok, fixek=fixek, etkezesek=etkezesek, tempo=tempo, kiindulas=kozep)
         except ValueError:
             raise Hiba("A napi terv nem állítható össze ezekkel a fix programokkal.", 422) from None
         radar = self._radar(a)
@@ -781,6 +818,9 @@ class Szolgaltatas:
             elemek, elozo = [], (v["lat"], v["lon"])
             if nt.datum == elso and oe:
                 elemek.append({"nev": "Érkezés", "tipus": "erkezes", "kezd": oe[11:16] if "T" in oe else None, "veg": None})
+                if be and erk_perc + KISZALLAS + be[0] < 24 * 60:
+                    elemek.append({"nev": "Repülőtér → belváros", "tipus": "repter", "kezd": _hhmm(erk_perc + KISZALLAS), "veg": None,
+                                   "perc": be[0], "leiras": be[1]})
             for e in nt.elemek:
                 d: dict[str, Any] = {"nev": e.nev, "tipus": e.tipus, "kezd": _hhmm(e.kezd), "veg": _hhmm(e.veg), "perc": e.veg - e.kezd,
                                      "odaut": e.odaut, "odaut_perc": e.odaut_perc, "nyitva": e.nyitva, "ismeretlen_nyitva": e.ismeretlen_nyitva,
@@ -793,11 +833,14 @@ class Szolgaltatas:
                 if elemek and elemek[-1].get("veg") and d["kezd"] and (e.kezd - _perc_hhmm(elemek[-1]["veg"])) >= 75 and elemek[-1]["tipus"] != "erkezes":
                     elemek.append({"tipus": "szabad", "kezd": elemek[-1]["veg"], "veg": d["kezd"], "nev": "Szabad idő"})
                 elemek.append(d)
+            if nt.datum == utolso and ki and haza_perc - pontozas.INDULAS_ELOTT - ki[0] >= 0:
+                elemek.append({"nev": "Indulj a repülőtérre", "tipus": "repter", "kezd": _hhmm(haza_perc - pontozas.INDULAS_ELOTT - ki[0]),
+                               "veg": None, "perc": ki[0], "leiras": ki[1]})
             if nt.datum == utolso and vi:
                 elemek.append({"nev": "Hazaút: a repülő indul", "tipus": "indulas", "kezd": vi[11:16] if "T" in vi else None, "veg": None})
             napok_ki.append({"datum": nt.datum.isoformat(), "elemek": elemek})
         return {"id": ut_id, "tempo": tempo, "napok": napok_ki,
-                "kimaradt": [n for n in terv.kimaradt if n not in etk_nevek],
+                "kimaradt": [n for n in terv.kimaradt if n not in etk_nevek], "otletek": otletek,
                 "etkezes_kimaradt": [n for n in terv.kimaradt if n in etk_nevek],
                 "kizart": [{"nev": k.nev, "ok": k.ok} for k in hl.kizart],
                 "latnivalok_db": len(hl.helyek), "jelzesek": jelzesek,

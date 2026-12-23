@@ -133,6 +133,12 @@ class FelhoTest(unittest.TestCase):
         kozl.utido_fuggveny(NAP, 14 * 60 + 40)(self.A, self.B)  # ugyanaz az óra: gyorsítótár
         self.assertEqual(len(self.keresek), 1)
 
+    def test_keptelen_hosszu_ut_helyett_becsles(self):
+        self.torzs = {"direct": [], "itineraries": [it("2027-01-18T05:00:00Z", "2027-01-18T06:00:00Z")]}  # két nappal később
+        perc, leiras = self.kozl().utido_fuggveny(NAP, 14 * 60)(self.A, self.B)
+        self.assertLess(perc, 90)
+        self.assertIn("becslés", leiras)
+
     def test_kiindulo_nelkul_nulla(self):
         self.assertEqual(self.kozl().utido_fuggveny(NAP, 600)(None, self.B), (0, ""))
         self.assertEqual(self.keresek, [])
@@ -156,7 +162,7 @@ class FelhoTest(unittest.TestCase):
 
     def test_elfogyott_keret_becsles(self):
         kozl = self.kozl(limit=1)
-        ad = kozl.utido_fuggveny(NAP, 600)
+        ad = kozl.utido_fuggveny(NAP, 14 * 60)
         self.assertNotIn("becslés", ad(self.A, self.B)[1])
         c = napiterv.Hely("C", 30, 3, "kulter", 54.40, 18.56)
         perc, leiras = ad(self.A, c)  # másik pár: nincs a gyorsítótárban, a keret elfogyott
@@ -178,7 +184,7 @@ class FelhoTest(unittest.TestCase):
         self.assertIn("becslés", leiras)
 
     def test_a_napi_tervezo_hasznalja(self):
-        ad = self.kozl().utido_fuggveny(NAP, 9 * 60)
+        ad = self.kozl().utido_fuggveny(NAP, 14 * 60)  # a minta délutáni indulásokat tartalmaz
         helyek = [napiterv.Hely("A", 45, 4, "kulter", 54.349, 18.653), napiterv.Hely("B", 45, 5, "kulter", 54.411, 18.5587)]
         terv = napiterv.tervez(helyek, [napiterv.Nap(NAP)], utido=ad)
         elemek = terv.napok[0].elemek

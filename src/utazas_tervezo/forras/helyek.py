@@ -338,7 +338,7 @@ def _egyszer(latnivalok: Sequence[Latnivalo]) -> list:
     legjobb: dict = {}
     for l in latnivalok:
         kulcs = l.wikidata.split(";")[0] or f"{l.nev}|{l.lat}|{l.lon}"
-        ertek = (l.nyitva_osm is not None, "wikivoyage" in l.forrasok, l.tipus != "latnivalo", len(l.nevek))
+        ertek = (l.lat is not None, l.nyitva_osm is not None, "wikivoyage" in l.forrasok, l.tipus != "latnivalo", len(l.nevek))
         if kulcs not in legjobb or ertek > legjobb[kulcs][0]:
             legjobb[kulcs] = (ertek, l)
     return [l for _, l in legjobb.values()]
@@ -503,7 +503,7 @@ def hely_lista(latnivalok: Sequence[Latnivalo], napok: Sequence[date]) -> HelyLi
             evszak = l.nyitva_osm and any(latnivalo_nyitva(l, napok[0] + timedelta(days=k)).savok for k in range(0, 366, 7))
             kizart.append(Kizart(l.nev, "évszak miatt zárva" if evszak else "zárva"))
             continue
-        helyek.append(napiterv.Hely(l.nev, l.ido_perc, l.fontossag, nyitva, l.lat, l.lon))
+        helyek.append(napiterv.Hely(l.nev, l.ido_perc, l.fontossag, nyitva, l.lat, l.lon, 0.0 if l.tipus == "stadion" else min(20.0, 0.6 * (l.nyelvek or 0))))
         if l.jelzesek:
             jelzesek[l.nev] = l.jelzesek
     return HelyLista(tuple(helyek), tuple(kizart), jelzesek)

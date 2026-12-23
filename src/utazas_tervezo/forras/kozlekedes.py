@@ -34,6 +34,7 @@ GYORSITOTAR_MASODPERC = 7 * 24 * 3600
 GYALOG_ELFOGADHATO_PERC = 25
 GYALOG_MEGALLOIG_MP = 30 * 60  # a szolgáltatás alapja 15 perc
 ABLAK_PERC = 60  # ennyi időn belüli indulások közül választ
+KEPTELEN_PERC, KEPTELEN_SZOROS = 180, 3  # ennél hosszabb út nem hihető (mérve 2026-12-23: 1224-3837 perces válaszok)
 ALAP_ZONA = "Europe/Warsaw"
 VERZIO = "0.1"
 ELERHETOSEG_KORNYEZETI_VALTOZO = "UTAZAS_ELERHETOSEG"
@@ -215,6 +216,7 @@ class UtidoAdapter:
         if None in (a.lat, a.lon, b.lat, b.lon):
             return _becsles(a, b, self.kozlekedes.alap)
         ut = self.kozlekedes.ut(a.lat, a.lon, b.lat, b.lon, self.nap, self.ora_perc)
-        if ut is None:
+        becsult = self.kozlekedes.alap(a, b)[0]
+        if ut is None or ut.perc > max(KEPTELEN_PERC, KEPTELEN_SZOROS * becsult):  # pl. aznap már nem megy semmi: 3837 perc
             return _becsles(a, b, self.kozlekedes.alap)
         return ut.perc, ut.leiras

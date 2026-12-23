@@ -6,6 +6,8 @@
 "lon": -4.4167,
 "nev": "Málaga",
 "orszag": "Spanyolország",
+"rlat": 36.677,
+"rlon": -4.4934,
 "wikidata": "Q8851",
 "wikivoyage": "Málaga",
 "zona": "Europe/Madrid"
@@ -17,6 +19,8 @@
 "lon": 8.315,
 "nev": "Alghero",
 "orszag": "Olaszország",
+"rlat": 40.6311,
+"rlon": 8.2957,
 "wikidata": "Q166282",
 "wikivoyage": "Alghero",
 "zona": "Europe/Rome"
@@ -28,6 +32,8 @@
 "lon": -0.4831,
 "nev": "Alicante",
 "orszag": "Spanyolország",
+"rlat": 38.287,
+"rlon": -0.553,
 "wikidata": "Q11959",
 "wikivoyage": "Alicante",
 "zona": "Europe/Madrid"
@@ -39,6 +45,8 @@
 "lon": 18.0686,
 "nev": "Stockholm",
 "orszag": "Svédország",
+"rlat": 59.6521,
+"rlon": 17.9316,
 "wikidata": "Q1754",
 "wikivoyage": "Stockholm",
 "zona": "Europe/Stockholm"
@@ -50,6 +58,8 @@
 "lon": 23.7281,
 "nev": "Athén",
 "orszag": "Görögország",
+"rlat": 37.9361,
+"rlon": 23.9475,
 "wikidata": "Q1524",
 "wikivoyage": "Athens",
 "zona": "Europe/Athens"
@@ -61,6 +71,8 @@
 "lon": 26.0978,
 "nev": "Bukarest (Băneasa)",
 "orszag": "Románia",
+"rlat": 44.4962,
+"rlon": 26.0817,
 "wikidata": "Q19660",
 "wikivoyage": "Bucharest",
 "zona": "Europe/Bucharest"
@@ -72,6 +84,8 @@
 "lon": 2.1769,
 "nev": "Barcelona",
 "orszag": "Spanyolország",
+"rlat": 41.289,
+"rlon": 2.0761,
 "wikidata": "Q1492",
 "wikivoyage": "Barcelona",
 "zona": "Europe/Madrid"
@@ -83,6 +97,8 @@
 "lon": 13.3833,
 "nev": "Berlin",
 "orszag": "Németország",
+"rlat": 52.3638,
+"rlon": 13.5076,
 "wikidata": "Q64",
 "wikivoyage": "Berlin",
 "zona": "Europe/Berlin"
@@ -94,6 +110,8 @@
 "lon": 5.3233,
 "nev": "Bergen",
 "orszag": "Norvégia",
+"rlat": 60.2884,
+"rlon": 5.2294,
 "wikidata": "Q26793",
 "wikivoyage": "Bergen",
 "zona": "Europe/Oslo"
@@ -105,6 +123,8 @@
 "lon": 9.67,
 "nev": "Bergamo (Milánó)",
 "orszag": "Olaszország",
+"rlat": 45.6659,
+"rlon": 9.6987,
 "wikidata": "Q628",
 "wikivoyage": "Bergamo",
 "zona": "Europe/Rome"
@@ -116,6 +136,8 @@
 "lon": -1.9025,
 "nev": "Birmingham",
 "orszag": "Egyesült Királyság",
+"rlat": 52.4524,
+"rlon": -1.7348,
 "wikidata": "Q2256",
 "wikivoyage": "Birmingham",
 "zona": "Europe/London"
@@ -127,6 +149,8 @@
 "lon": -2.935,
 "nev": "Bilbao",
 "orszag": "Spanyolország",
+"rlat": 43.3048,
+"rlon": -2.9064,
 "wikidata": "Q8692",
 "wikivoyage": "Bilbao",
 "zona": "Europe/Madrid"
@@ -138,6 +162,8 @@
 "lon": 9.1188,
 "nev": "Billund",
 "orszag": "Dánia",
+"rlat": 55.746,
+"rlon": 9.1474,
 "wikidata": "Q1701099",
 "wikivoyage": "Billund",
 "zona": "Europe/Copenhagen"
@@ -149,6 +175,8 @@
 "lon": 11.3428,
 "nev": "Bologna",
 "orszag": "Olaszország",
+"rlat": 44.5295,
+"rlon": 11.2929,
 "wikidata": "Q1891",
 "wikivoyage": "Bologna",
 "zona": "Europe/Rome"
@@ -160,6 +188,8 @@
 "lon": -0.5794,
 "nev": "Bordeaux",
 "orszag": "Franciaország",
+"rlat": 44.8309,
+"rlon": -0.7038,
 "wikidata": "Q1479",
 "wikivoyage": "Bordeaux",
 "zona": "Europe/Paris"
@@ -171,6 +201,8 @@
 "lon": 27.4702,
 "nev": "Burgasz",
 "orszag": "Bulgária",
+"rlat": 42.5655,
+"rlon": 27.5164,
 "wikidata": "Q6509",
 "wikivoyage": "Burgas",
 "zona": "Europe/Sofia"
@@ -182,6 +214,8 @@
 "lon": 16.8667,
 "nev": "Bari",
 "orszag": "Olaszország",
+"rlat": 41.1346,
+"rlon": 16.7642,
 "wikidata": "Q3519",
 "wikivoyage": "Bari",
 "zona": "Europe/Rome"
@@ -193,6 +227,8 @@
 "lon": -2.5975,
 "nev": "Bristol",
 "orszag": "Egyesült Királyság",
+"rlat": 51.3857,
+"rlon": -2.713,
 "wikidata": "Q23154",
 "wikivoyage": "Bristol",
 "zona": "Europe/London"
@@ -204,6 +240,8 @@
 "lon": 7.5878,
 "nev": "Bázel",
 "orszag": "Svájc",
+"rlat": 47.5989,
+"rlon": 7.53,
 "wikidata": "Q78",
 "wikivoyage": "Basel",
 "zona": "Europe/Zurich"
@@ -215,6 +253,8 @@
 "lon": 17.1093,
 "nev": "Pozsony",
 "orszag": "Szlovákia",
+"rlat": 48.1692,
+"rlon": 17.1992,
 "wikidata": "Q1780",
 "wikivoyage": "Bratislava",
 "zona": "Europe/Bratislava"
@@ -226,6 +266,8 @@
 "lon": 2.3522,
 "nev": "Párizs (Beauvais)",
 "orszag": "Franciaország",
+"rlat": 49.4598,
+"rlon": 2.1142,
 "wikidata": "Q90",
 "wikivoyage": "Paris",
 "zona": "Europe/Paris"
@@ -237,6 +279,8 @@
 "lon": 9.1167,
 "nev": "Cagliari",
 "orszag": "Olaszország",
+"rlat": 39.2539,
+"rlon": 9.0602,
 "wikidata": "Q1897",
 "wikivoyage": "Cagliari",
 "zona": "Europe/Rome"
@@ -248,6 +292,8 @@
 "lon": -0.0374,
 "nev": "Castellón de la Plana",
 "orszag": "Spanyolország",
+"rlat": 40.2054,
+"rlon": 0.0669,
 "wikidata": "Q15092",
 "wikivoyage": "Castellón",
 "zona": "Europe/Madrid"
@@ -259,6 +305,8 @@
 "lon": 19.87,
 "nev": "Korfu",
 "orszag": "Görögország",
+"rlat": 39.606,
+"rlon": 19.9148,
 "wikidata": "Q121378",
 "wikivoyage": "Corfu",
 "zona": "Europe/Athens"
@@ -270,6 +318,8 @@
 "lon": 24.0167,
 "nev": "Haniá",
 "orszag": "Görögország",
+"rlat": 35.5397,
+"rlon": 24.1405,
 "wikidata": "Q182299",
 "wikivoyage": "Chania",
 "zona": "Europe/Athens"
@@ -281,6 +331,8 @@
 "lon": 12.4828,
 "nev": "Róma (Ciampino)",
 "orszag": "Olaszország",
+"rlat": 41.7995,
+"rlon": 12.5907,
 "wikidata": "Q220",
 "wikivoyage": "Rome",
 "zona": "Europe/Rome"
@@ -292,6 +344,8 @@
 "lon": 23.5907,
 "nev": "Kolozsvár",
 "orszag": "Románia",
+"rlat": 46.7828,
+"rlon": 23.6897,
 "wikidata": "Q100188",
 "wikivoyage": "Cluj-Napoca",
 "zona": "Europe/Bucharest"
@@ -303,6 +357,8 @@
 "lon": 12.5689,
 "nev": "Koppenhága",
 "orszag": "Dánia",
+"rlat": 55.6287,
+"rlon": 12.651,
 "wikidata": "Q1748",
 "wikivoyage": "Copenhagen",
 "zona": "Europe/Copenhagen"
@@ -314,6 +370,8 @@
 "lon": 4.3517,
 "nev": "Brüsszel (Charleroi)",
 "orszag": "Belgium",
+"rlat": 50.4695,
+"rlon": 4.4706,
 "wikidata": "Q239",
 "wikivoyage": "Brussels",
 "zona": "Europe/Brussels"
@@ -325,6 +383,8 @@
 "lon": 15.0873,
 "nev": "Catania",
 "orszag": "Olaszország",
+"rlat": 37.4702,
+"rlon": 15.0654,
 "wikidata": "Q1903",
 "wikivoyage": "Catania",
 "zona": "Europe/Rome"
@@ -336,6 +396,8 @@
 "lon": 18.1083,
 "nev": "Dubrovnik",
 "orszag": "Horvátország",
+"rlat": 42.5606,
+"rlon": 18.2617,
 "wikidata": "Q1722",
 "wikivoyage": "Dubrovnik",
 "zona": "Europe/Zagreb"
@@ -347,6 +409,8 @@
 "lon": -6.2603,
 "nev": "Dublin",
 "orszag": "Írország",
+"rlat": 53.4282,
+"rlon": -6.2465,
 "wikidata": "Q1761",
 "wikivoyage": "Dublin",
 "zona": "Europe/Dublin"
@@ -358,6 +422,8 @@
 "lon": -3.1892,
 "nev": "Edinburgh",
 "orszag": "Egyesült Királyság",
+"rlat": 55.9479,
+"rlon": -3.3618,
 "wikidata": "Q23436",
 "wikivoyage": "Edinburgh",
 "zona": "Europe/London"
@@ -369,6 +435,8 @@
 "lon": 5.4842,
 "nev": "Eindhoven",
 "orszag": "Hollandia",
+"rlat": 51.4583,
+"rlon": 5.3915,
 "wikidata": "Q9832",
 "wikivoyage": "Eindhoven",
 "zona": "Europe/Amsterdam"
@@ -380,6 +448,8 @@
 "lon": -1.15,
 "nev": "Nottingham",
 "orszag": "Egyesült Királyság",
+"rlat": 52.8266,
+"rlon": -1.3309,
 "wikidata": "Q41262",
 "wikivoyage": "Nottingham",
 "zona": "Europe/London"
@@ -391,6 +461,8 @@
 "lon": 32.8387,
 "nev": "Ankara",
 "orszag": "Törökország",
+"rlat": 40.1146,
+"rlon": 32.9927,
 "wikidata": "Q3640",
 "wikivoyage": "Ankara",
 "zona": "Europe/Istanbul"
@@ -402,6 +474,8 @@
 "lon": 44.5144,
 "nev": "Jereván",
 "orszag": "Örményország",
+"rlat": 40.152,
+"rlon": 44.3999,
 "wikidata": "Q1953",
 "wikivoyage": "Yerevan",
 "zona": "Asia/Yerevan"
@@ -413,6 +487,8 @@
 "lon": 12.4828,
 "nev": "Róma (Fiumicino)",
 "orszag": "Olaszország",
+"rlat": 41.7956,
+"rlon": 12.2503,
 "wikidata": "Q220",
 "wikivoyage": "Rome",
 "zona": "Europe/Rome"
@@ -424,6 +500,8 @@
 "lon": 10.1811,
 "nev": "Memmingen",
 "orszag": "Németország",
+"rlat": 47.9893,
+"rlon": 10.2325,
 "wikidata": "Q14825",
 "wikivoyage": "Memmingen",
 "zona": "Europe/Berlin"
@@ -435,6 +513,8 @@
 "lon": -16.9167,
 "nev": "Funchal (Madeira)",
 "orszag": "Portugália",
+"rlat": 32.6936,
+"rlon": -16.7754,
 "wikidata": "Q25444",
 "wikivoyage": "Funchal",
 "zona": "Atlantic/Madeira"
@@ -446,6 +526,8 @@
 "lon": 18.654,
 "nev": "Gdańsk",
 "orszag": "Lengyelország",
+"rlat": 54.3821,
+"rlon": 18.4647,
 "wikidata": "Q1792",
 "wikivoyage": "Gdańsk",
 "zona": "Europe/Warsaw"
@@ -457,6 +539,8 @@
 "lon": 25.6106,
 "nev": "Brassó",
 "orszag": "Románia",
+"rlat": 45.6945,
+"rlon": 25.5173,
 "wikidata": "Q82174",
 "wikivoyage": "Brașov",
 "zona": "Europe/Bucharest"
@@ -468,6 +552,8 @@
 "lon": 11.9675,
 "nev": "Göteborg",
 "orszag": "Svédország",
+"rlat": 57.6681,
+"rlon": 12.2945,
 "wikidata": "Q25287",
 "wikivoyage": "Gothenburg",
 "zona": "Europe/Stockholm"
@@ -479,6 +565,8 @@
 "lon": 6.15,
 "nev": "Genf",
 "orszag": "Svájc",
+"rlat": 46.2304,
+"rlon": 6.1068,
 "wikidata": "Q71",
 "wikivoyage": "Geneva",
 "zona": "Europe/Zurich"
@@ -490,6 +578,8 @@
 "lon": 49.8352,
 "nev": "Baku",
 "orszag": "Azerbajdzsán",
+"rlat": 40.4659,
+"rlon": 50.0522,
 "wikidata": "Q9248",
 "wikivoyage": "Baku",
 "zona": "Asia/Baku"
@@ -501,6 +591,8 @@
 "lon": 24.9375,
 "nev": "Helsinki",
 "orszag": "Finnország",
+"rlat": 60.3164,
+"rlon": 24.9647,
 "wikidata": "Q1757",
 "wikivoyage": "Helsinki",
 "zona": "Europe/Helsinki"
@@ -512,6 +604,8 @@
 "lon": 33.8117,
 "nev": "Hurghada",
 "orszag": "Egyiptom",
+"rlat": 27.1791,
+"rlon": 33.8073,
 "wikidata": "Q187284",
 "wikivoyage": "Hurghada",
 "zona": "Africa/Cairo"
@@ -523,6 +617,8 @@
 "lon": 28.9603,
 "nev": "Isztambul",
 "orszag": "Törökország",
+"rlat": 41.2627,
+"rlon": 28.7425,
 "wikidata": "Q406",
 "wikivoyage": "Istanbul",
 "zona": "Europe/Istanbul"
@@ -534,6 +630,8 @@
 "lon": -21.935,
 "nev": "Reykjavík",
 "orszag": "Izland",
+"rlat": 63.995,
+"rlon": -22.6236,
 "wikidata": "Q1764",
 "wikivoyage": "Reykjavík",
 "zona": "Atlantic/Reykjavik"
@@ -545,6 +643,8 @@
 "lon": 19.9372,
 "nev": "Krakkó",
 "orszag": "Lengyelország",
+"rlat": 50.0725,
+"rlon": 19.8015,
 "wikidata": "Q31487",
 "wikivoyage": "Kraków",
 "zona": "Europe/Warsaw"
@@ -556,6 +656,8 @@
 "lon": 33.6333,
 "nev": "Lárnaka",
 "orszag": "Ciprus",
+"rlat": 34.87,
+"rlon": 33.6093,
 "wikidata": "Q171882",
 "wikivoyage": "Larnaca",
 "zona": "Asia/Nicosia"
@@ -567,6 +669,8 @@
 "lon": -9.139,
 "nev": "Lisszabon",
 "orszag": "Portugália",
+"rlat": 38.7725,
+"rlon": -9.1302,
 "wikidata": "Q597",
 "wikivoyage": "Lisbon",
 "zona": "Europe/Lisbon"
@@ -578,6 +682,8 @@
 "lon": -15.4314,
 "nev": "Las Palmas de Gran Canaria",
 "orszag": "Spanyolország",
+"rlat": 27.9384,
+"rlon": -15.389,
 "wikidata": "Q11974",
 "wikivoyage": "Las Palmas",
 "zona": "Atlantic/Canary"
@@ -589,6 +695,8 @@
 "lon": -2.9917,
 "nev": "Liverpool",
 "orszag": "Egyesült Királyság",
+"rlat": 53.3367,
+"rlon": -2.8545,
 "wikidata": "Q24826",
 "wikivoyage": "Liverpool",
 "zona": "Europe/London"
@@ -600,6 +708,8 @@
 "lon": -0.1275,
 "nev": "London (Luton)",
 "orszag": "Egyesült Királyság",
+"rlat": 51.8801,
+"rlon": -0.3752,
 "wikidata": "Q84",
 "wikivoyage": "London",
 "zona": "Europe/London"
@@ -611,6 +721,8 @@
 "lon": 4.835,
 "nev": "Lyon",
 "orszag": "Franciaország",
+"rlat": 45.7225,
+"rlon": 5.081,
 "wikidata": "Q456",
 "wikivoyage": "Lyon",
 "zona": "Europe/Paris"
@@ -622,6 +734,8 @@
 "lon": -3.7033,
 "nev": "Madrid",
 "orszag": "Spanyolország",
+"rlat": 40.4914,
+"rlon": -3.5916,
 "wikidata": "Q2807",
 "wikivoyage": "Madrid",
 "zona": "Europe/Madrid"
@@ -633,6 +747,8 @@
 "lon": -2.2453,
 "nev": "Manchester",
 "orszag": "Egyesült Királyság",
+"rlat": 53.3667,
+"rlon": -2.2795,
 "wikidata": "Q18125",
 "wikivoyage": "Manchester",
 "zona": "Europe/London"
@@ -644,6 +760,8 @@
 "lon": 14.5125,
 "nev": "Valletta (Málta)",
 "orszag": "Málta",
+"rlat": 35.8548,
+"rlon": 14.4853,
 "wikidata": "Q23800",
 "wikivoyage": "Valletta",
 "zona": "Europe/Malta"
@@ -655,6 +773,8 @@
 "lon": 5.3764,
 "nev": "Marseille",
 "orszag": "Franciaország",
+"rlat": 43.4415,
+"rlon": 5.2211,
 "wikidata": "Q23482",
 "wikivoyage": "Marseille",
 "zona": "Europe/Paris"
@@ -666,6 +786,8 @@
 "lon": 9.19,
 "nev": "Milánó (Malpensa)",
 "orszag": "Olaszország",
+"rlat": 45.6277,
+"rlon": 8.7143,
 "wikidata": "Q490",
 "wikivoyage": "Milan",
 "zona": "Europe/Rome"
@@ -677,6 +799,8 @@
 "lon": 14.2486,
 "nev": "Nápoly",
 "orszag": "Olaszország",
+"rlat": 40.8779,
+"rlon": 14.2824,
 "wikidata": "Q2634",
 "wikivoyage": "Naples",
 "zona": "Europe/Rome"
@@ -688,6 +812,8 @@
 "lon": 7.2683,
 "nev": "Nizza",
 "orszag": "Franciaország",
+"rlat": 43.6592,
+"rlon": 7.2045,
 "wikidata": "Q33959",
 "wikivoyage": "Nice",
 "zona": "Europe/Paris"
@@ -699,6 +825,8 @@
 "lon": -1.6133,
 "nev": "Newcastle",
 "orszag": "Egyesült Királyság",
+"rlat": 55.0373,
+"rlon": -1.7098,
 "wikidata": "Q1425428",
 "wikivoyage": "Newcastle upon Tyne",
 "zona": "Europe/London"
@@ -710,6 +838,8 @@
 "lon": 11.0775,
 "nev": "Nürnberg",
 "orszag": "Németország",
+"rlat": 49.4946,
+"rlon": 11.0779,
 "wikidata": "Q2090",
 "wikivoyage": "Nuremberg",
 "zona": "Europe/Berlin"
@@ -721,6 +851,8 @@
 "lon": -8.6108,
 "nev": "Porto",
 "orszag": "Portugália",
+"rlat": 41.2365,
+"rlon": -8.6715,
 "wikidata": "Q36433",
 "wikivoyage": "Porto",
 "zona": "Europe/Lisbon"
@@ -732,6 +864,8 @@
 "lon": 26.0978,
 "nev": "Bukarest",
 "orszag": "Románia",
+"rlat": 44.5703,
+"rlon": 26.0794,
 "wikidata": "Q19660",
 "wikivoyage": "Bucharest",
 "zona": "Europe/Bucharest"
@@ -743,6 +877,8 @@
 "lon": 32.4265,
 "nev": "Páfosz",
 "orszag": "Ciprus",
+"rlat": 34.7123,
+"rlon": 32.4888,
 "wikidata": "Q180918",
 "wikivoyage": "Paphos",
 "zona": "Asia/Nicosia"
@@ -754,6 +890,8 @@
 "lon": 13.3613,
 "nev": "Palermo",
 "orszag": "Olaszország",
+"rlat": 38.1861,
+"rlon": 13.1056,
 "wikidata": "Q2656",
 "wikivoyage": "Palermo",
 "zona": "Europe/Rome"
@@ -765,6 +903,8 @@
 "lon": 14.4214,
 "nev": "Prága",
 "orszag": "Csehország",
+"rlat": 50.1078,
+"rlon": 14.2677,
 "wikidata": "Q1085",
 "wikivoyage": "Prague",
 "zona": "Europe/Prague"
@@ -776,6 +916,8 @@
 "lon": 21.1667,
 "nev": "Pristina",
 "orszag": "Koszovó",
+"rlat": 42.5746,
+"rlon": 21.0299,
 "wikidata": "Q25270",
 "wikivoyage": "Pristina",
 "zona": "Europe/Belgrade"
@@ -787,6 +929,8 @@
 "lon": 10.4,
 "nev": "Pisa",
 "orszag": "Olaszország",
+"rlat": 43.6984,
+"rlon": 10.3994,
 "wikidata": "Q13375",
 "wikivoyage": "Pisa",
 "zona": "Europe/Rome"
@@ -798,6 +942,8 @@
 "lon": -7.9811,
 "nev": "Marrákes",
 "orszag": "Marokkó",
+"rlat": 31.6012,
+"rlon": -8.0248,
 "wikidata": "Q101625",
 "wikivoyage": "Marrakech",
 "zona": "Africa/Casablanca"
@@ -809,6 +955,8 @@
 "lon": 27.92,
 "nev": "Rodosz",
 "orszag": "Görögország",
+"rlat": 36.4026,
+"rlon": 28.0909,
 "wikidata": "Q43048",
 "wikivoyage": "Rhodes",
 "zona": "Europe/Athens"
@@ -820,6 +968,8 @@
 "lon": 24.1069,
 "nev": "Riga",
 "orszag": "Lettország",
+"rlat": 56.9232,
+"rlon": 23.9781,
 "wikidata": "Q1773",
 "wikivoyage": "Riga",
 "zona": "Europe/Riga"
@@ -831,6 +981,8 @@
 "lon": 28.8353,
 "nev": "Kisinyov",
 "orszag": "Moldova",
+"rlat": 46.935,
+"rlon": 28.9359,
 "wikidata": "Q21197",
 "wikivoyage": "Chișinău",
 "zona": "Europe/Chisinau"
@@ -842,6 +994,8 @@
 "lon": 22.9356,
 "nev": "Szaloniki",
 "orszag": "Görögország",
+"rlat": 40.5247,
+"rlon": 22.9758,
 "wikidata": "Q17151",
 "wikivoyage": "Thessaloniki",
 "zona": "Europe/Athens"
@@ -853,6 +1007,8 @@
 "lon": 21.4317,
 "nev": "Szkopje",
 "orszag": "Észak-Macedónia",
+"rlat": 41.9609,
+"rlon": 21.6269,
 "wikidata": "Q384",
 "wikivoyage": "Skopje",
 "zona": "Europe/Skopje"
@@ -864,6 +1020,8 @@
 "lon": -8.6238,
 "nev": "Limerick",
 "orszag": "Írország",
+"rlat": 52.6929,
+"rlon": -8.9221,
 "wikidata": "Q133315",
 "wikivoyage": "Limerick",
 "zona": "Europe/Dublin"
@@ -875,6 +1033,8 @@
 "lon": 23.3217,
 "nev": "Szófia",
 "orszag": "Bulgária",
+"rlat": 42.69,
+"rlon": 23.4144,
 "wikidata": "Q472",
 "wikivoyage": "Sofia",
 "zona": "Europe/Sofia"
@@ -886,6 +1046,8 @@
 "lon": 16.44,
 "nev": "Split",
 "orszag": "Horvátország",
+"rlat": 43.5358,
+"rlon": 16.2984,
 "wikidata": "Q1663",
 "wikivoyage": "Split",
 "zona": "Europe/Zagreb"
@@ -897,6 +1059,8 @@
 "lon": -0.1275,
 "nev": "London (Stansted)",
 "orszag": "Egyesült Királyság",
+"rlat": 51.8901,
+"rlon": 0.2616,
 "wikidata": "Q84",
 "wikivoyage": "London",
 "zona": "Europe/London"
@@ -908,6 +1072,8 @@
 "lon": 16.3,
 "nev": "Lamezia Terme",
 "orszag": "Olaszország",
+"rlat": 38.9094,
+"rlon": 16.2454,
 "wikidata": "Q53643",
 "wikivoyage": "Lamezia Terme",
 "zona": "Europe/Rome"
@@ -919,6 +1085,8 @@
 "lon": -5.995,
 "nev": "Sevilla",
 "orszag": "Spanyolország",
+"rlat": 37.4234,
+"rlon": -5.8993,
 "wikidata": "Q8717",
 "wikivoyage": "Seville",
 "zona": "Europe/Madrid"
@@ -930,6 +1098,8 @@
 "lon": -16.25,
 "nev": "Tenerife",
 "orszag": "Spanyolország",
+"rlat": 28.0477,
+"rlon": -16.5775,
 "wikidata": "Q14328",
 "wikivoyage": "Santa Cruz de Tenerife",
 "zona": "Atlantic/Canary"
@@ -941,6 +1111,8 @@
 "lon": 24.5597,
 "nev": "Marosvásárhely",
 "orszag": "Románia",
+"rlat": 46.4672,
+"rlon": 24.4233,
 "wikidata": "Q186349",
 "wikivoyage": "Târgu Mureș",
 "zona": "Europe/Bucharest"
@@ -952,6 +1124,8 @@
 "lon": 19.8181,
 "nev": "Tirana",
 "orszag": "Albánia",
+"rlat": 41.4204,
+"rlon": 19.7142,
 "wikidata": "Q19689",
 "wikivoyage": "Tirana",
 "zona": "Europe/Tirane"
@@ -963,6 +1137,8 @@
 "lon": 18.7,
 "nev": "Tivat",
 "orszag": "Montenegró",
+"rlat": 42.412,
+"rlon": 18.7181,
 "wikidata": "Q223469",
 "wikivoyage": "Tivat",
 "zona": "Europe/Podgorica"
@@ -974,6 +1150,8 @@
 "lon": 24.745,
 "nev": "Tallinn",
 "orszag": "Észtország",
+"rlat": 59.4164,
+"rlon": 24.8012,
 "wikidata": "Q1770",
 "wikivoyage": "Tallinn",
 "zona": "Europe/Tallinn"
@@ -985,6 +1163,8 @@
 "lon": 1.4433,
 "nev": "Toulouse",
 "orszag": "Franciaország",
+"rlat": 43.632,
+"rlon": 1.3715,
 "wikidata": "Q7880",
 "wikivoyage": "Toulouse",
 "zona": "Europe/Paris"
@@ -996,6 +1176,8 @@
 "lon": 34.78,
 "nev": "Tel-Aviv",
 "orszag": "Izrael",
+"rlat": 32.0029,
+"rlon": 34.8725,
 "wikidata": "Q33935",
 "wikivoyage": "Tel Aviv",
 "zona": "Asia/Jerusalem"
@@ -1007,6 +1189,8 @@
 "lon": 7.6761,
 "nev": "Torino",
 "orszag": "Olaszország",
+"rlat": 45.1913,
+"rlon": 7.644,
 "wikidata": "Q495",
 "wikivoyage": "Turin",
 "zona": "Europe/Rome"
@@ -1018,6 +1202,8 @@
 "lon": 12.3319,
 "nev": "Velence (Treviso)",
 "orszag": "Olaszország",
+"rlat": 45.6546,
+"rlon": 12.2046,
 "wikidata": "Q641",
 "wikivoyage": "Venice",
 "zona": "Europe/Rome"
@@ -1029,6 +1215,8 @@
 "lon": 18.6752,
 "nev": "Tuzla",
 "orszag": "Bosznia-Hercegovina",
+"rlat": 44.4639,
+"rlon": 18.7102,
 "wikidata": "Q174684",
 "wikivoyage": "Tuzla",
 "zona": "Europe/Sarajevo"
@@ -1040,6 +1228,8 @@
 "lon": 12.3319,
 "nev": "Velence",
 "orszag": "Olaszország",
+"rlat": 45.5015,
+"rlon": 12.3392,
 "wikidata": "Q641",
 "wikivoyage": "Venice",
 "zona": "Europe/Rome"
@@ -1051,6 +1241,8 @@
 "lon": 16.3725,
 "nev": "Bécs",
 "orszag": "Ausztria",
+"rlat": 48.118,
+"rlon": 16.5673,
 "wikidata": "Q1741",
 "wikivoyage": "Vienna",
 "zona": "Europe/Vienna"
@@ -1062,6 +1254,8 @@
 "lon": 25.28,
 "nev": "Vilnius",
 "orszag": "Litvánia",
+"rlat": 54.6431,
+"rlon": 25.2811,
 "wikidata": "Q216",
 "wikivoyage": "Vilnius",
 "zona": "Europe/Vilnius"
@@ -1073,6 +1267,8 @@
 "lon": 21.0111,
 "nev": "Varsó",
 "orszag": "Lengyelország",
+"rlat": 52.173,
+"rlon": 20.9704,
 "wikidata": "Q270",
 "wikivoyage": "Warsaw",
 "zona": "Europe/Warsaw"
@@ -1084,6 +1280,8 @@
 "lon": 17.0325,
 "nev": "Wrocław",
 "orszag": "Lengyelország",
+"rlat": 51.1094,
+"rlon": 16.8802,
 "wikidata": "Q1799",
 "wikivoyage": "Wrocław",
 "zona": "Europe/Warsaw"
@@ -1095,6 +1293,8 @@
 "lon": 15.2275,
 "nev": "Zadar",
 "orszag": "Horvátország",
+"rlat": 44.0967,
+"rlon": 15.3534,
 "wikidata": "Q3370",
 "wikivoyage": "Zadar",
 "zona": "Europe/Zagreb"
@@ -1106,6 +1306,8 @@
 "lon": 20.75,
 "nev": "Zákinthosz",
 "orszag": "Görögország",
+"rlat": 37.7544,
+"rlon": 20.8867,
 "wikidata": "Q144880",
 "wikivoyage": "Zakynthos",
 "zona": "Europe/Athens"

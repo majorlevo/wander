@@ -37,6 +37,7 @@ class Hely:
     nyitva: Nyitva = None
     lat: Optional[float] = None
     lon: Optional[float] = None
+    elony: float = 0.0  # finomítás azonos fontosságnál (0-20 pont, pl. ismertség), hogy ne csak a közelség döntsön
 
 
 @dataclass(frozen=True)
@@ -256,7 +257,7 @@ def _nap_terv(helyek, sorrend, allapot, nap, napi_fix, napi_etk, nap_veg, szunet
                     continue  # a program végétől a fix helyéig tartó odaút nem fér bele a fix kezdetéig
                 if vedett is not None and elveszi_az_etkezest(h, vege, vedett):
                     continue
-                pont = h.fontossag * 10 - p * 0.6 - (k - t - p) * 0.5 + h.perc * 0.04
+                pont = h.fontossag * 10 + h.elony - p * 0.6 - (k - t - p) * 0.5 + h.perc * 0.04
                 if legjobb is None or pont > legjobb[0]:
                     legjobb = (pont, i, k, p, leiras, felirat, ismeretlen)
             if legjobb is None:

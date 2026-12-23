@@ -75,11 +75,11 @@ async function api(m, u, b) {
 function kell(kulcs, url) {
   const x = D[kulcs];
   if (x) return x;
-  D[kulcs] = { toltes: true };
+  D[kulcs] = { toltes: true, kulcs };
   api("GET", url).then(a => { D[kulcs] = { adat: a }; }).catch(e => { D[kulcs] = { hiba: e.message, kulcs, url }; }).finally(rajz);
   return D[kulcs];
 }
-const tolt = (x, fn) => x.toltes ? [h("p", { class: "m" }, "Betöltés…")] : x.hiba ? [hibaNode(x)] : fn(x.adat);
+const tolt = (x, fn) => x.toltes ? [h("p", { class: "m", role: "status" }, "Betöltés…", /^(napok|ma|etel|herceg):/.test(x.kulcs || "") ? h("span", null, h("br"), "Egy új városnál az első alkalom akár egy percig is tarthat: most gyűjti össze a helyeket, a nyitvatartást és a menetrendet. Utána azonnali.") : null)] : x.hiba ? [hibaNode(x)] : fn(x.adat);
 const hibaNode = x => h("div", { class: "kartya" }, h("p", { role: "alert" }, x.hiba), h("button", { class: "gomb fo", onclick: () => { delete D[x.kulcs]; rajz(); } }, "Újra"));
 const hang = sz => { $("#hang").textContent = ""; setTimeout(() => { $("#hang").textContent = sz; }, 30); };
 async function muvelet(fn) {
@@ -220,7 +220,7 @@ const LAP = {
     if (x.toltes || x.hiba) return ["Ma", tolt(x, () => [])];
     const m = x.adat, most = helyiMost(m.zona), datum = most.slice(0, 10), ido = most.slice(11, 16);
     const nap = m.terv.napok.find(n => n.datum === datum);
-    const mind = nap ? nap.elemek.filter(e => ["program", "fix", "etkezes"].includes(e.tipus)) : [];
+    const mind = nap ? nap.elemek.filter(e => ["program", "fix", "etkezes", "repter"].includes(e.tipus)) : [];
     const kov = mind.find(e => e.kezd >= ido) || null, most_van = mind.find(e => e.kezd < ido && e.veg > ido) || null;
     const etk = mind.find(e => e.tipus === "etkezes" && e.veg > ido) || null;
     const radarUzenet = m.terv.radar && !m.terv.radar.elerheto ? m.terv.radar.uzenet || "A gluténmentes radar most nem elérhető." : null;
@@ -229,7 +229,7 @@ const LAP = {
       !nap ? h("div", { class: "kartya" }, h("b", null, "Mára nincs terv"), h("p", { class: "m" }, "Az út napjai közül ez a nap kimaradt a tervből.")) : [
         most_van ? h("div", { class: "kartya kesz" }, h("p", { class: "m" }, "Most"), h("b", null, most_van.nev), h("p", { class: "m" }, `${most_van.kezd}–${most_van.veg}`)) : null,
         h("div", { class: "kartya" }, h("p", { class: "m" }, "Következő program"), kov ? [h("b", null, `${kov.kezd} · ${kov.nev}`),
-          kov.odaut ? h("p", null, "Odaút: " + kov.odaut) : null,
+          kov.odaut ? h("p", null, "Odaút: " + kov.odaut) : kov.leiras ? h("p", null, kov.leiras) : null,
           kov.tipus === "program" ? h("p", { class: "m" }, kov.ismeretlen_nyitva ? "Nyitvatartás ismeretlen, nézd meg előtte." : kov.nyitva === "kulter" ? "Kültér, bármikor." : "Nyitva " + kov.nyitva) : null,
           kov.lat != null ? h("div", { class: "sor" }, terkep(kov.nev, kov.lat, kov.lon)) : null] : h("p", null, "Mára nincs több program.")),
         h("div", { class: "kartya" }, h("p", { class: "m" }, etk ? `${etk.nev}-jelölt (${etk.kezd})` : "Étkezés"), etk ? (etk.etel ? [h("p", null, "Legközelebbi gluténmentes jelölt: ", h("b", null, etk.etel.nev), " ", h("span", { class: "m" }, `(${etk.etel.ut})`)), gmJel(etk.etel)] : h("p", { class: "m" }, radarUzenet || "Nincs közeli gluténmentes jelölt az adatban. Használd az étteremkártyát.")) : h("p", null, "Mára nincs több tervezett étkezés."))],
@@ -343,6 +343,7 @@ const FUL = {
       t.etkezes_kimaradt.length ? h("div", { class: "figy nagy", role: "alert" }, "⚠ Nem fért be az étkezés: " + t.etkezes_kimaradt.join(", ") + ". Vegyél ki programot, vagy válassz lazább tempót.") : null,
       t.napok.map(n => [h("h3", null, datS(n.datum + "T00:00")), napLista(n.elemek, u)]),
       t.kimaradt.length ? [h("h3", null, "Nem fért bele"), h("p", { class: "m" }, t.kimaradt.join(", "))] : null,
+      t.otletek && t.otletek.length ? h("details", null, h("summary", null, "További ötletek"), h("p", { class: "m" }, t.otletek.join(", "))) : null,
       h("div", { class: "sor" }, valasztGomb(u, "napok", "Ez a terv jó")),
       h("p", { class: "m" }, `Források: ${t.forrasok}. © OpenStreetMap contributors (ODbL). Menetrend: Transitous és közlekedési társaságok.`), h("p", null, kulso("https://transitous.org/sources/", "A menetrendek forrásai"))]) ];
   },
@@ -400,6 +401,7 @@ function kartyaNode(k) {
 // a napi lista: egy sor egy elem; az étkezésnél a legközelebbi jelölt a szintjével és a figyelmeztetésével együtt
 function napLista(elemek, u) {
   return elemek.map(e => {
+    if (e.tipus === "repter") return h("div", { class: "prog" }, h("time", null, e.kezd), h("div", null, h("b", null, e.nev), h("span", { class: "m" }, h("br"), e.leiras)));
     if (e.tipus === "szabad") return h("div", { class: "prog" }, h("time", null, e.kezd), h("div", null, h("span", { class: "m" }, `Szabad idő ${e.veg}-ig`)));
     const sajat = e.tipus === "fix" ? h("span", { class: "jel" }, "fix") : null;
     const ny = e.tipus === "program" ? (e.ismeretlen_nyitva ? h("span", { class: "m" }, h("br"), "nyitvatartás ismeretlen, nézd meg előtte") : h("span", { class: "m" }, h("br"), e.nyitva === "kulter" ? "kültér, bármikor" : "nyitva " + e.nyitva)) : null;

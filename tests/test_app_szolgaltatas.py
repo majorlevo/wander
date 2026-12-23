@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import app_seged as s  # noqa: E402
@@ -292,6 +293,53 @@ class NapokTest(Case):
             if e is not fix and e["tipus"] in ("program", "etkezes"):
                 self.assertTrue(e["veg"] <= "15:00" or e["kezd"] >= "17:00", e)
         self.assertEqual(self.sz.ut_reszletek(self.i)["tempo"], "feszes")  # a tempó az úthoz mentődik
+
+    def test_repteri_ut_es_a_gep_nem_kesheto_le(self):
+        """Élő próba, 2026-12-23: 11:55-ös géphez 9:20-ig várost nézett, a 64 perces reptéri utat nem számolta."""
+        t = self.sz.napok(self.i)
+        elso, utolso = self.elemek(t, "2027-01-15"), self.elemek(t, "2027-01-17")
+        be = next(e for e in elso if e["tipus"] == "repter")
+        self.assertEqual((be["nev"], be["kezd"]), ("Repülőtér → belváros", "12:45"))  # 12:15 + 30 perc kiszállás
+        self.assertIn("becslés", be["leiras"])  # elérhetőség nélkül nincs menetrend: jelölve
+        p = lambda x: int(x[:2]) * 60 + int(x[3:])
+        elso_program = next(e for e in elso if e["tipus"] in ("program", "etkezes"))
+        self.assertGreaterEqual(p(elso_program["kezd"]), p(be["kezd"]) + be["perc"] + 15)
+        ki = next(e for e in utolso if e["tipus"] == "repter")
+        self.assertEqual(p(ki["kezd"]) + ki["perc"], p("11:55") - 120)  # két órával indulás előtt kint
+        for e in utolso:
+            if e["tipus"] in ("program", "etkezes"):
+                self.assertLessEqual(p(e["veg"]), p(ki["kezd"]))
+
+    def test_ismeretlen_helyu_latnivalo_es_stadion_nem_kerul_a_tervbe(self):
+        """Élő próba: a stadion (49 nyelvű Wikipédia-cikk, koordináta nélkül) '10 perc gyalog' jelzéssel a tervbe került."""
+        t = self.sz.napok(self.i)
+        for n in t["napok"]:
+            for e in n["elemek"]:
+                if e["tipus"] == "program":
+                    self.assertIsNotNone(e.get("lat"), e["nev"])
+                    self.assertNotIn("Stadion", e["nev"])
+
+    def test_a_leghiresebb_helyek_bekerulnek(self):
+        nevek = [e["nev"] for n in self.sz.napok(self.i)["napok"] for e in n["elemek"] if e["tipus"] == "program"]
+        self.assertIn("Museum of the Second World War", nevek)
+        self.assertTrue(any("Mária" in n for n in nevek), nevek)
+
+    def test_menetrend_csak_a_tervbe_kerult_hosszu_utakhoz(self):
+        hivas = []
+
+        class Kozl:
+            aktiv = True
+
+            def utido_fuggveny(self, nap, perc):
+                def f(a, b):
+                    hivas.append((a.nev, b.nev))
+                    return 44, "S1 vonat, 44 perc"
+                return f
+        with mock.patch.object(type(self.sz), "_r", lambda x, r=self.sz._r(): mock.Mock(wraps=r, lek=r.lek, kozl=Kozl())):
+            t = self.sz.napok(self.i)
+        self.assertLessEqual(len(hivas), 12)  # legfeljebb 10 + a két reptéri út
+        self.assertEqual(len(hivas), len(set(hivas)))  # ugyanazt kétszer nem kéri
+        self.assertEqual(next(e for e in self.elemek(t, "2027-01-15") if e["tipus"] == "repter")["leiras"], "S1 vonat, 44 perc")
 
     def test_antikvarium_helykent_kerul_a_tervbe(self):
         h = self.sz.herceg(self.i)
