@@ -1,0 +1,891 @@
+{
+ "arrivalAirportCategories": null,
+ "fares": [
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "BRI",
+     "name": "Bari",
+     "seoName": "bari",
+     "city": {
+      "code": "BARI",
+      "countryCode": "it",
+      "name": "Bari"
+     }
+    },
+    "departureDate": "2027-01-19T13:45:00",
+    "arrivalDate": "2027-01-19T15:15:00",
+    "price": {
+     "value": 5472,
+     "valueMainUnit": "5472",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5190~ ~~BUD~01/19/2027 13:45~BRI~01/19/2027 15:15~~",
+    "flightNumber": "FR5190",
+    "previousPrice": null,
+    "priceUpdated": 1798035193000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "BRI",
+     "name": "Bari",
+     "seoName": "bari",
+     "city": {
+      "code": "BARI",
+      "countryCode": "it",
+      "name": "Bari"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-01-25T22:20:00",
+    "arrivalDate": "2027-01-25T23:50:00",
+    "price": {
+     "value": 5473,
+     "valueMainUnit": "5473",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5191~ ~~BRI~01/25/2027 22:20~BUD~01/25/2027 23:50~~",
+    "flightNumber": "FR5191",
+    "previousPrice": null,
+    "priceUpdated": 1798035716000
+   },
+   "summary": {
+    "price": {
+     "value": 10945,
+     "valueMainUnit": "10945",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 6
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "MXP",
+     "name": "Milan Malpensa",
+     "seoName": "milan-malpensa",
+     "city": {
+      "code": "MILAN",
+      "countryCode": "it",
+      "macCode": "MIL",
+      "name": "Milan"
+     }
+    },
+    "departureDate": "2027-01-12T19:45:00",
+    "arrivalDate": "2027-01-12T21:30:00",
+    "price": {
+     "value": 5472,
+     "valueMainUnit": "5472",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~8325~ ~~BUD~01/12/2027 19:45~MXP~01/12/2027 21:30~~",
+    "flightNumber": "FR8325",
+    "previousPrice": null,
+    "priceUpdated": 1798029117000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "MXP",
+     "name": "Milan Malpensa",
+     "seoName": "milan-malpensa",
+     "city": {
+      "code": "MILAN",
+      "countryCode": "it",
+      "macCode": "MIL",
+      "name": "Milan"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-01-19T22:05:00",
+    "arrivalDate": "2027-01-19T23:45:00",
+    "price": {
+     "value": 6203,
+     "valueMainUnit": "6203",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~8326~ ~~MXP~01/19/2027 22:05~BUD~01/19/2027 23:45~~",
+    "flightNumber": "FR8326",
+    "previousPrice": null,
+    "priceUpdated": 1798035860000
+   },
+   "summary": {
+    "price": {
+     "value": 11675,
+     "valueMainUnit": "11675",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 7
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "BGY",
+     "name": "Milan Bergamo",
+     "seoName": "milan-bergamo",
+     "city": {
+      "code": "BERGAMO",
+      "countryCode": "it",
+      "name": "Bergamo"
+     }
+    },
+    "departureDate": "2027-01-21T08:35:00",
+    "arrivalDate": "2027-01-21T10:15:00",
+    "price": {
+     "value": 5473,
+     "valueMainUnit": "5473",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~2108~ ~~BUD~01/21/2027 08:35~BGY~01/21/2027 10:15~~",
+    "flightNumber": "FR2108",
+    "previousPrice": null,
+    "priceUpdated": 1798035837000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "BGY",
+     "name": "Milan Bergamo",
+     "seoName": "milan-bergamo",
+     "city": {
+      "code": "BERGAMO",
+      "countryCode": "it",
+      "name": "Bergamo"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-01-25T07:55:00",
+    "arrivalDate": "2027-01-25T09:30:00",
+    "price": {
+     "value": 7298,
+     "valueMainUnit": "7298",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~3164~ ~~BGY~01/25/2027 07:55~BUD~01/25/2027 09:30~~",
+    "flightNumber": "FR3164",
+    "previousPrice": null,
+    "priceUpdated": 1798035647000
+   },
+   "summary": {
+    "price": {
+     "value": 12771,
+     "valueMainUnit": "12771",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 4
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "BLQ",
+     "name": "Bologna",
+     "seoName": "bologna",
+     "city": {
+      "code": "BOLOGNA",
+      "countryCode": "it",
+      "name": "Bologna"
+     }
+    },
+    "departureDate": "2027-01-30T13:40:00",
+    "arrivalDate": "2027-01-30T15:10:00",
+    "price": {
+     "value": 5473,
+     "valueMainUnit": "5473",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~3827~ ~~BUD~01/30/2027 13:40~BLQ~01/30/2027 15:10~~",
+    "flightNumber": "FR3827",
+    "previousPrice": null,
+    "priceUpdated": 1798035837000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "BLQ",
+     "name": "Bologna",
+     "seoName": "bologna",
+     "city": {
+      "code": "BOLOGNA",
+      "countryCode": "it",
+      "name": "Bologna"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-02-05T15:45:00",
+    "arrivalDate": "2027-02-05T17:15:00",
+    "price": {
+     "value": 7663,
+     "valueMainUnit": "7663",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~3826~ ~~BLQ~02/05/2027 15:45~BUD~02/05/2027 17:15~~",
+    "flightNumber": "FR3826",
+    "previousPrice": null,
+    "priceUpdated": 1798036811000
+   },
+   "summary": {
+    "price": {
+     "value": 13136,
+     "valueMainUnit": "13136",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 6
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "CIA",
+     "name": "Rome Ciampino",
+     "seoName": "rome-ciampino",
+     "city": {
+      "code": "ROME",
+      "countryCode": "it",
+      "macCode": "ROM",
+      "name": "Rome"
+     }
+    },
+    "departureDate": "2027-01-29T17:20:00",
+    "arrivalDate": "2027-01-29T19:00:00",
+    "price": {
+     "value": 6202,
+     "valueMainUnit": "6202",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~6515~ ~~BUD~01/29/2027 17:20~CIA~01/29/2027 19:00~~",
+    "flightNumber": "FR6515",
+    "previousPrice": null,
+    "priceUpdated": 1798030156000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "CIA",
+     "name": "Rome Ciampino",
+     "seoName": "rome-ciampino",
+     "city": {
+      "code": "ROME",
+      "countryCode": "it",
+      "macCode": "ROM",
+      "name": "Rome"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-02-03T07:50:00",
+    "arrivalDate": "2027-02-03T09:30:00",
+    "price": {
+     "value": 7663,
+     "valueMainUnit": "7663",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~8246~ ~~CIA~02/03/2027 07:50~BUD~02/03/2027 09:30~~",
+    "flightNumber": "FR8246",
+    "previousPrice": null,
+    "priceUpdated": 1798036845000
+   },
+   "summary": {
+    "price": {
+     "value": 13865,
+     "valueMainUnit": "13865",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 5
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "CTA",
+     "name": "Catania",
+     "seoName": "catania",
+     "city": {
+      "code": "CATANIA",
+      "countryCode": "it",
+      "name": "Catania"
+     }
+    },
+    "departureDate": "2027-01-22T19:10:00",
+    "arrivalDate": "2027-01-22T21:15:00",
+    "price": {
+     "value": 8758,
+     "valueMainUnit": "8758",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~6068~ ~~BUD~01/22/2027 19:10~CTA~01/22/2027 21:15~~",
+    "flightNumber": "FR6068",
+    "previousPrice": null,
+    "priceUpdated": 1798035217000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "CTA",
+     "name": "Catania",
+     "seoName": "catania",
+     "city": {
+      "code": "CATANIA",
+      "countryCode": "it",
+      "name": "Catania"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-01-29T21:45:00",
+    "arrivalDate": "2027-01-29T23:50:00",
+    "price": {
+     "value": 5473,
+     "valueMainUnit": "5473",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~6069~ ~~CTA~01/29/2027 21:45~BUD~01/29/2027 23:50~~",
+    "flightNumber": "FR6069",
+    "previousPrice": null,
+    "priceUpdated": 1798035414000
+   },
+   "summary": {
+    "price": {
+     "value": 14231,
+     "valueMainUnit": "14231",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 7
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "PSA",
+     "name": "Pisa",
+     "seoName": "pisa",
+     "city": {
+      "code": "PISA",
+      "countryCode": "it",
+      "name": "Pisa"
+     }
+    },
+    "departureDate": "2027-02-13T08:00:00",
+    "arrivalDate": "2027-02-13T09:40:00",
+    "price": {
+     "value": 5473,
+     "valueMainUnit": "5473",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5023~ ~~BUD~02/13/2027 08:00~PSA~02/13/2027 09:40~~",
+    "flightNumber": "FR5023",
+    "previousPrice": null,
+    "priceUpdated": 1798028424000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "PSA",
+     "name": "Pisa",
+     "seoName": "pisa",
+     "city": {
+      "code": "PISA",
+      "countryCode": "it",
+      "name": "Pisa"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-02-19T17:15:00",
+    "arrivalDate": "2027-02-19T18:50:00",
+    "price": {
+     "value": 8758,
+     "valueMainUnit": "8758",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5024~ ~~PSA~02/19/2027 17:15~BUD~02/19/2027 18:50~~",
+    "flightNumber": "FR5024",
+    "previousPrice": null,
+    "priceUpdated": 1798035805000
+   },
+   "summary": {
+    "price": {
+     "value": 14231,
+     "valueMainUnit": "14231",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 6
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "CAG",
+     "name": "Cagliari",
+     "seoName": "cagliari",
+     "city": {
+      "code": "CAGLIARI",
+      "countryCode": "it",
+      "name": "Cagliari"
+     }
+    },
+    "departureDate": "2027-01-16T20:00:00",
+    "arrivalDate": "2027-01-16T22:10:00",
+    "price": {
+     "value": 7298,
+     "valueMainUnit": "7298",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5248~ ~~BUD~01/16/2027 20:00~CAG~01/16/2027 22:10~~",
+    "flightNumber": "FR5248",
+    "previousPrice": null,
+    "priceUpdated": 1798039090000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "CAG",
+     "name": "Cagliari",
+     "seoName": "cagliari",
+     "city": {
+      "code": "CAGLIARI",
+      "countryCode": "it",
+      "name": "Cagliari"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-01-23T17:30:00",
+    "arrivalDate": "2027-01-23T19:35:00",
+    "price": {
+     "value": 7298,
+     "valueMainUnit": "7298",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~5249~ ~~CAG~01/23/2027 17:30~BUD~01/23/2027 19:35~~",
+    "flightNumber": "FR5249",
+    "previousPrice": null,
+    "priceUpdated": 1798028439000
+   },
+   "summary": {
+    "price": {
+     "value": 14596,
+     "valueMainUnit": "14596",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 7
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "NAP",
+     "name": "Naples",
+     "seoName": "naples",
+     "city": {
+      "code": "NAPLES",
+      "countryCode": "it",
+      "name": "Naples"
+     }
+    },
+    "departureDate": "2027-02-06T14:40:00",
+    "arrivalDate": "2027-02-06T16:20:00",
+    "price": {
+     "value": 6203,
+     "valueMainUnit": "6203",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~4103~ ~~BUD~02/06/2027 14:40~NAP~02/06/2027 16:20~~",
+    "flightNumber": "FR4103",
+    "previousPrice": null,
+    "priceUpdated": 1798036796000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "NAP",
+     "name": "Naples",
+     "seoName": "naples",
+     "city": {
+      "code": "NAPLES",
+      "countryCode": "it",
+      "name": "Naples"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-02-13T16:45:00",
+    "arrivalDate": "2027-02-13T18:25:00",
+    "price": {
+     "value": 8758,
+     "valueMainUnit": "8758",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~4104~ ~~NAP~02/13/2027 16:45~BUD~02/13/2027 18:25~~",
+    "flightNumber": "FR4104",
+    "previousPrice": null,
+    "priceUpdated": 1798036763000
+   },
+   "summary": {
+    "price": {
+     "value": 14961,
+     "valueMainUnit": "14961",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 7
+   }
+  },
+  {
+   "outbound": {
+    "departureAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Italy",
+     "iataCode": "PMO",
+     "name": "Palermo",
+     "seoName": "palermo",
+     "city": {
+      "code": "PALERMO",
+      "countryCode": "it",
+      "name": "Palermo"
+     }
+    },
+    "departureDate": "2027-02-27T05:45:00",
+    "arrivalDate": "2027-02-27T07:45:00",
+    "price": {
+     "value": 6568,
+     "valueMainUnit": "6568",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~2020~ ~~BUD~02/27/2027 05:45~PMO~02/27/2027 07:45~~",
+    "flightNumber": "FR2020",
+    "previousPrice": null,
+    "priceUpdated": 1798036397000
+   },
+   "inbound": {
+    "departureAirport": {
+     "countryName": "Italy",
+     "iataCode": "PMO",
+     "name": "Palermo",
+     "seoName": "palermo",
+     "city": {
+      "code": "PALERMO",
+      "countryCode": "it",
+      "name": "Palermo"
+     }
+    },
+    "arrivalAirport": {
+     "countryName": "Hungary",
+     "iataCode": "BUD",
+     "name": "Budapest",
+     "seoName": "budapest",
+     "city": {
+      "code": "BUDAPEST",
+      "countryCode": "hu",
+      "name": "Budapest"
+     }
+    },
+    "departureDate": "2027-03-06T08:15:00",
+    "arrivalDate": "2027-03-06T10:15:00",
+    "price": {
+     "value": 9123,
+     "valueMainUnit": "9123",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "flightKey": "FR~2019~ ~~PMO~03/06/2027 08:15~BUD~03/06/2027 10:15~~",
+    "flightNumber": "FR2019",
+    "previousPrice": null,
+    "priceUpdated": 1798036857000
+   },
+   "summary": {
+    "price": {
+     "value": 15691,
+     "valueMainUnit": "15691",
+     "valueFractionalUnit": "00",
+     "currencyCode": "HUF",
+     "currencySymbol": "Ft"
+    },
+    "previousPrice": null,
+    "newRoute": false,
+    "tripDurationDays": 7
+   }
+  }
+ ],
+ "nextPage": 1,
+ "size": 10
+}

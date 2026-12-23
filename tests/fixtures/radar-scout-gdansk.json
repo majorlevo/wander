@@ -1,0 +1,16 @@
+{"verzio": 1, "uti_cel": "Gdańsk", "orszag": "pl", "forras_elerheto": true, "megjegyzes": null,
+ "helyek": [
+  {"id": 11, "nev": "Chleb z Natury", "lat": 54.38065, "lon": 18.60418, "varos": "Gdańsk", "tipus": "bakery",
+   "weboldal": "https://pelda.example/chleb", "osm": "https://www.openstreetmap.org/node/1", "szint": 4, "szint_max": 4,
+   "jelentes": "dedikált vagy tanúsított, ellenőrző jellel", "figyelmeztetes": "Nem ígéret: hívd fel a helyet, és kérdezz rá.",
+   "bizonyitek": [{"cimke": "Dedikált gluténmentes", "ki": "registry", "datum": "2026-11-02", "forras": "https://pelda.example/lista"}],
+   "sajat_naplo_szamit": false},
+  {"id": 12, "nev": "Hola Tapas", "lat": 54.35007, "lon": 18.65162, "varos": "Gdańsk", "tipus": "restaurant",
+   "weboldal": "http://nem-https.example/", "osm": null, "szint": 2, "szint_max": 4, "jelentes": "pozitív jelek",
+   "figyelmeztetes": "Nem megerősített: legfeljebb egy független forrás áll mögötte. Hívd fel, és kérdezz rá.",
+   "bizonyitek": [], "sajat_naplo_szamit": false},
+  {"id": 13, "nev": "Trattoria Sano", "lat": 54.40062, "lon": 18.57542, "varos": "Gdańsk", "tipus": "restaurant",
+   "weboldal": null, "osm": null, "szint": 3, "szint_max": 4, "jelentes": "két forrás egybevág", "bizonyitek": []},
+  {"id": 14, "nev": "Hibás hely szint nélkül", "lat": 54.3, "lon": 18.6, "varos": "Gdańsk", "tipus": "cafe"}
+ ],
+ "rejtett": 7, "megjeloles": "© OpenStreetMap contributors (ODbL)"}

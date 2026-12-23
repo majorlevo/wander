@@ -1,0 +1,158 @@
+{
+ "GDN": [
+  {
+   "katalogus_nev": "Kashubian",
+   "magyar": "kasub"
+  }
+ ],
+ "KRK": [
+  {
+   "katalogus_nev": "Polish Podhale dialect (Góralski)",
+   "magyar": "podhalei gurál"
+  }
+ ],
+ "BGY": [
+  {
+   "katalogus_nev": "Italian Bergamasque",
+   "magyar": "bergamói"
+  },
+  {
+   "katalogus_nev": "Italian Milanese",
+   "magyar": "milánói"
+  }
+ ],
+ "BRI": [
+  {
+   "katalogus_nev": "Italian Apulo-Barese",
+   "magyar": "bari"
+  }
+ ],
+ "CIA": [
+  {
+   "katalogus_nev": "Italian Romanesco",
+   "magyar": "római"
+  }
+ ],
+ "BER": [
+  {
+   "katalogus_nev": "German Berlinish",
+   "magyar": "berlini"
+  }
+ ],
+ "CRL": [
+  {
+   "katalogus_nev": "Walloon",
+   "magyar": "vallon"
+  },
+  {
+   "katalogus_nev": "Flemish Brabantian from Brussels",
+   "magyar": "brüsszeli"
+  }
+ ],
+ "CTA": [
+  {
+   "katalogus_nev": "Italian Sicilian",
+   "magyar": "szicíliai"
+  }
+ ],
+ "CAG": [
+  {
+   "katalogus_nev": "Sardinian Campidanesu",
+   "magyar": "szárd (campidanesu)"
+  }
+ ],
+ "AHO": [
+  {
+   "katalogus_nev": "Catalan Algherese",
+   "magyar": "algherói katalán"
+  },
+  {
+   "katalogus_nev": "Sardinian Logudorese",
+   "magyar": "szárd (logudorese)"
+  },
+  {
+   "katalogus_nev": "Sardinian Sassarese",
+   "magyar": "szárd (sassarese)"
+  }
+ ],
+ "EDI": [
+  {
+   "katalogus_nev": "Scots",
+   "magyar": "skót"
+  },
+  {
+   "katalogus_nev": "Gaelic Scottish",
+   "magyar": "skót gael"
+  }
+ ],
+ "DUB": [
+  {
+   "katalogus_nev": "Gaelic Irish",
+   "magyar": "ír"
+  }
+ ],
+ "BCN": [
+  {
+   "katalogus_nev": "Catalan",
+   "magyar": "katalán"
+  }
+ ],
+ "ALC": [
+  {
+   "katalogus_nev": "Catalan Valencian",
+   "magyar": "valenciai"
+  }
+ ],
+ "AGP": [
+  {
+   "katalogus_nev": "Spanish Andalusian",
+   "magyar": "andalúz"
+  }
+ ],
+ "BLQ": [
+  {
+   "katalogus_nev": "Italian Bolonese",
+   "magyar": "bolognai"
+  },
+  {
+   "katalogus_nev": "Italian Emiliano Modenese",
+   "magyar": "modenai"
+  }
+ ],
+ "NAP": [
+  {
+   "katalogus_nev": "Italian Neapolitan",
+   "magyar": "nápolyi"
+  },
+  {
+   "katalogus_nev": "Italian Neapolitan Picentino dialect",
+   "magyar": "nápolyi (picentinói)"
+  },
+  {
+   "katalogus_nev": "Italian Neapolitan Puteolano dialect",
+   "magyar": "nápolyi (pozzuoli)"
+  }
+ ],
+ "BRS": [
+  {
+   "katalogus_nev": "Welsh",
+   "magyar": "walesi"
+  }
+ ],
+ "BVA": [
+  {
+   "katalogus_nev": "Picard",
+   "magyar": "pikárd"
+  }
+ ],
+ "ATH": [
+  {
+   "katalogus_nev": "Greek ancient",
+   "magyar": "ógörög"
+  },
+  {
+   "katalogus_nev": "Greek (Pontic Greek)",
+   "magyar": "pontoszi görög"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "utazas-tervezo"
+version = "0.1.0"
+description = "Gluténmentes utazás- és csomagolás-összerakó (offline, stdlib Python 3.12)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = []
+
+[project.scripts]
+utazas-tervezo = "utazas_tervezo.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+utazas_tervezo = ["schema.sql", "schema_2.sql", "schema_3.sql", "schema_4.sql", "kisherceg_varosok.json", "varosok.json", "app/static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,343 @@
+{
+ "properties": [
+  {
+   "position": 1,
+   "property_id": 87118,
+   "name": "Hotel Hanza",
+   "link": "https://www.booking.com/hotel/pl/hotelhanzagdansk.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Old Town, Gdańsk",
+   "address": "Tokarska 6",
+   "distance": "0.4 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3509164676008,
+    "longitude": 18.6572098731995
+   },
+   "rating": 9.0,
+   "rating_text": "Wonderful",
+   "reviews": 1609,
+   "location_rating": 9.8,
+   "price": "HUF 39,845",
+   "extracted_price": 39845,
+   "currency": "HUF",
+   "price_per_night": "HUF 19,920",
+   "extracted_price_per_night": 19920,
+   "taxes_and_fees": "HUF 3,190",
+   "extracted_taxes_and_fees": 3190,
+   "rooms": [
+    {
+     "name": "Double or Twin Room",
+     "beds": 2,
+     "bed_options": [
+      {
+       "twin_bed": 2
+      },
+      {
+       "queen_bed": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "position": 2,
+   "property_id": 1254737,
+   "name": "PURO Gdańsk Stare Miasto",
+   "link": "https://www.booking.com/hotel/pl/puro-gdansk-stare-miasto.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Old Town, Gdańsk",
+   "address": "Stągiewna 26",
+   "distance": "0.6 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3474792,
+    "longitude": 18.6584635
+   },
+   "rating": 9.1,
+   "rating_text": "Wonderful",
+   "reviews": 6947,
+   "location_rating": 9.8,
+   "price": "HUF 63,915",
+   "extracted_price": 63915,
+   "currency": "HUF",
+   "price_per_night": "HUF 31,960",
+   "extracted_price_per_night": 31960,
+   "taxes_and_fees": "HUF 5,115",
+   "extracted_taxes_and_fees": 5115,
+   "rooms": [
+    {
+     "name": "Twin Room",
+     "beds": 1,
+     "bed_options": [
+      {
+       "twin_bed": 1
+      }
+     ]
+    }
+   ],
+   "eco_certified": true
+  },
+  {
+   "position": 3,
+   "property_id": 4828099,
+   "name": "Fama Residence Gdańsk Old Town",
+   "link": "https://www.booking.com/hotel/pl/fama-residence.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Condo hotel",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Old Town, Gdańsk",
+   "address": "81/83 Długa",
+   "distance": "0.2 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.349702,
+    "longitude": 18.648419
+   },
+   "rating": 9.1,
+   "rating_text": "Wonderful",
+   "reviews": 2787,
+   "location_rating": 9.8,
+   "price": "HUF 44,230",
+   "extracted_price": 44230,
+   "currency": "HUF",
+   "price_per_night": "HUF 21,655",
+   "extracted_price_per_night": 21655,
+   "taxes_and_fees": "HUF 3,470",
+   "extracted_taxes_and_fees": 3470,
+   "rooms": [
+    {
+     "name": "Economy Double or Twin Room",
+     "beds": 1,
+     "bed_options": [
+      {
+       "queen_bed": 1
+      },
+      {
+       "twin_bed": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "position": 4,
+   "property_id": 17356204,
+   "name": "Hotel Experior Grand - Destigo Hotels",
+   "link": "https://www.booking.com/hotel/pl/experior-grand-destigo-hotels.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 5,
+   "preferred_partner": true,
+   "newly_opened": true,
+   "location": "Old Town, Gdańsk",
+   "address": "Chmielna 110 Klatka C",
+   "distance": "0.6 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3481892905167,
+    "longitude": 18.659361002893
+   },
+   "rating": 9.6,
+   "rating_text": "Exceptional",
+   "reviews": 27,
+   "location_rating": 10.0,
+   "price": "HUF 80,875",
+   "extracted_price": 80875,
+   "currency": "HUF",
+   "old_price": "HUF 105,715",
+   "extracted_old_price": 105715,
+   "price_per_night": "HUF 40,435",
+   "extracted_price_per_night": 40435,
+   "taxes_and_fees": "HUF 8,125",
+   "extracted_taxes_and_fees": 8125,
+   "deals": [
+    "Early 2027 Deal"
+   ],
+   "rooms": [
+    {
+     "name": "Superior Double Room",
+     "beds": 1,
+     "bed_options": [
+      {
+       "queen_bed": 1
+      }
+     ]
+    }
+   ],
+   "availability": "We have 5 left at this price"
+  },
+  {
+   "position": 5,
+   "property_id": 11440559,
+   "name": "The Cloud One Gdansk, part of the Motel One Group",
+   "link": "https://www.booking.com/hotel/pl/motel-one-gdansk.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 3,
+   "preferred_partner": true,
+   "location": "Centrum, Gdańsk",
+   "address": "Stągiewna 27, 80-750 Gdansk",
+   "distance": "0.6 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3477123123861,
+    "longitude": 18.6579756522537
+   },
+   "rating": 9.2,
+   "rating_text": "Wonderful",
+   "reviews": 8478,
+   "location_rating": 9.9,
+   "price": "HUF 49,795",
+   "extracted_price": 49795,
+   "currency": "HUF",
+   "price_per_night": "HUF 24,900",
+   "extracted_price_per_night": 24900,
+   "taxes_and_fees": "HUF 5,640",
+   "extracted_taxes_and_fees": 5640,
+   "rooms": [
+    {
+     "name": "Small Double Room",
+     "beds": 1,
+     "bed_options": [
+      {
+       "queen_bed": 1
+      }
+     ]
+    }
+   ],
+   "eco_certified": true
+  },
+  {
+   "position": 6,
+   "property_id": 4323341,
+   "name": "Radisson Hotel & Apartments Gdansk",
+   "link": "https://www.booking.com/hotel/pl/radisson-hotel-and-apartments-gdansk.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Old Town, Gdańsk",
+   "address": "Chmielna 10-25, Wyspa Spichrzów",
+   "distance": "0.5 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3484379548663,
+    "longitude": 18.6578285304413
+   },
+   "rating": 8.6,
+   "rating_text": "Excellent",
+   "reviews": 12551,
+   "location_rating": 9.7,
+   "price": "HUF 61,295",
+   "extracted_price": 61295,
+   "currency": "HUF",
+   "old_price": "HUF 68,105",
+   "extracted_old_price": 68105,
+   "price_per_night": "HUF 30,645",
+   "extracted_price_per_night": 30645,
+   "taxes_and_fees": "HUF 6,560",
+   "extracted_taxes_and_fees": 6560,
+   "rooms": [
+    {
+     "name": "Studio Apartment - Separate Building",
+     "type": "Entire studio",
+     "beds": 1,
+     "bed_options": [
+      {
+       "queen_bed": 1
+      }
+     ],
+     "bathrooms": 1,
+     "size": "215 ft²"
+    }
+   ],
+   "availability": "We have 7 left at this price",
+   "eco_certified": true
+  },
+  {
+   "position": 7,
+   "property_id": 2298303,
+   "name": "Craft Beer Central Hotel",
+   "link": "https://www.booking.com/hotel/pl/central-gdansk.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Hotel",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Centrum, Gdańsk",
+   "address": "Podwale Grodzkie 4",
+   "distance": "0.2 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3542379,
+    "longitude": 18.6443384
+   },
+   "rating": 9.2,
+   "rating_text": "Wonderful",
+   "reviews": 2478,
+   "location_rating": 9.5,
+   "price": "HUF 69,125",
+   "extracted_price": 69125,
+   "currency": "HUF",
+   "old_price": "HUF 85,340",
+   "extracted_old_price": 85340,
+   "price_per_night": "HUF 34,565",
+   "extracted_price_per_night": 34565,
+   "taxes_and_fees": "HUF 7,185",
+   "extracted_taxes_and_fees": 7185,
+   "rooms": [
+    {
+     "name": "Comfort Double Room",
+     "beds": 1,
+     "bed_options": [
+      {
+       "queen_bed": 1
+      }
+     ]
+    }
+   ],
+   "availability": "We have 5 left at this price"
+  },
+  {
+   "position": 8,
+   "property_id": 16703229,
+   "name": "Casa Blush II by Flatbook Premium Apartments - River View, Bathtub & Old Town",
+   "link": "https://www.booking.com/hotel/pl/flatbook-granaria-ii-apartments110d.html?checkin=2027-01-15&checkout=2027-01-17&group_adults=2&no_rooms=1&group_children=0&lang=en-us&selected_currency=HUF",
+   "type": "Apartment",
+   "hotel_class": 4,
+   "preferred_partner": true,
+   "location": "Old Town, Gdańsk",
+   "address": "Chmielna 110d",
+   "distance": "0.5 miles from downtown",
+   "gps_coordinates": {
+    "latitude": 54.3494592,
+    "longitude": 18.6586128
+   },
+   "rating": 9.3,
+   "rating_text": "Wonderful",
+   "reviews": 48,
+   "location_rating": 9.8,
+   "price": "HUF 96,770",
+   "extracted_price": 96770,
+   "currency": "HUF",
+   "old_price": "HUF 119,165",
+   "extracted_old_price": 119165,
+   "price_per_night": "HUF 22,740",
+   "extracted_price_per_night": 22740,
+   "taxes_and_fees": "HUF 5,295",
+   "extracted_taxes_and_fees": 5295,
+   "deals": [
+    "Limited-time Deal"
+   ],
+   "rooms": [
+    {
+     "name": "Studio",
+     "type": "Entire studio",
+     "beds": 2,
+     "bed_options": [
+      {
+       "sofa_bed": 1,
+       "queen_bed": 1
+      }
+     ],
+     "bathrooms": 1,
+     "size": "323 ft²"
+    }
+   ],
+   "availability": "We have 1 left at this price"
+  }
+ ]
+}

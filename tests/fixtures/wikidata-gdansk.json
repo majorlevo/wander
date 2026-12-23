@@ -1,0 +1,2238 @@
+{
+ "entities": {
+  "Q182385": {
+   "id": "Q182385",
+   "labels": {
+    "hu": {
+     "language": "hu",
+     "value": "Stadion Energa Gdańsk"
+    },
+    "en": {
+     "language": "en",
+     "value": "Gdańsk Arena"
+    }
+   },
+   "sitelinks": {
+    "arwiki": {
+     "site": "arwiki"
+    },
+    "astwiki": {
+     "site": "astwiki"
+    },
+    "azbwiki": {
+     "site": "azbwiki"
+    },
+    "azwiki": {
+     "site": "azwiki"
+    },
+    "banwiki": {
+     "site": "banwiki"
+    },
+    "be_x_oldwiki": {
+     "site": "be_x_oldwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "bgwiki": {
+     "site": "bgwiki"
+    },
+    "cawiki": {
+     "site": "cawiki"
+    },
+    "ckbwiki": {
+     "site": "ckbwiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "dawiki": {
+     "site": "dawiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "etwiki": {
+     "site": "etwiki"
+    },
+    "euwiki": {
+     "site": "euwiki"
+    },
+    "fawiki": {
+     "site": "fawiki"
+    },
+    "fiwiki": {
+     "site": "fiwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "glwiki": {
+     "site": "glwiki"
+    },
+    "hewiki": {
+     "site": "hewiki"
+    },
+    "hrwiki": {
+     "site": "hrwiki"
+    },
+    "huwiki": {
+     "site": "huwiki"
+    },
+    "idwiki": {
+     "site": "idwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "jawiki": {
+     "site": "jawiki"
+    },
+    "kawiki": {
+     "site": "kawiki"
+    },
+    "kkwiki": {
+     "site": "kkwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "ltwiki": {
+     "site": "ltwiki"
+    },
+    "mrwiki": {
+     "site": "mrwiki"
+    },
+    "mswiki": {
+     "site": "mswiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "nowiki": {
+     "site": "nowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ptwiki": {
+     "site": "ptwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "simplewiki": {
+     "site": "simplewiki"
+    },
+    "srwiki": {
+     "site": "srwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "tawiki": {
+     "site": "tawiki"
+    },
+    "trwiki": {
+     "site": "trwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "uzwiki": {
+     "site": "uzwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q253930": {
+   "id": "Q253930",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Żuraw in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "azwiki": {
+     "site": "azwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "fiwiki": {
+     "site": "fiwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q455096": {
+   "id": "Q455096",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Sołdek"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "fawiki": {
+     "site": "fawiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    }
+   }
+  },
+  "Q479323": {
+   "id": "Q479323",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "St Catherine's Church"
+    }
+   },
+   "sitelinks": {
+    "afwiki": {
+     "site": "afwiki"
+    },
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q534403": {
+   "id": "Q534403",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "European Solidarity Centre"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "bgwiki": {
+     "site": "bgwiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q557202": {
+   "id": "Q557202",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Kotwiczników Tower"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q715753": {
+   "id": "Q715753",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Artus Court"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "lvwiki": {
+     "site": "lvwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q734863": {
+   "id": "Q734863",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Great Mill in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q783294": {
+   "id": "Q783294",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Neptune's Fountain"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "hewiki": {
+     "site": "hewiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q825098": {
+   "id": "Q825098",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Westerplatte Monument"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q933004": {
+   "id": "Q933004",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Żuławska Gate in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q933903": {
+   "id": "Q933903",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "St. Mary's Basilica in Gdańsk"
+    },
+    "hu": {
+     "language": "hu",
+     "value": "Szűz Mária-templom"
+    }
+   },
+   "sitelinks": {
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "azwiki": {
+     "site": "azwiki"
+    },
+    "be_x_oldwiki": {
+     "site": "be_x_oldwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "bgwiki": {
+     "site": "bgwiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eowiki": {
+     "site": "eowiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "fiwiki": {
+     "site": "fiwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "huwiki": {
+     "site": "huwiki"
+    },
+    "idwiki": {
+     "site": "idwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "jawiki": {
+     "site": "jawiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "mkwiki": {
+     "site": "mkwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "ocwiki": {
+     "site": "ocwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "shwiki": {
+     "site": "shwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q1236685": {
+   "id": "Q1236685",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Oliwa Cathedral"
+    }
+   },
+   "sitelinks": {
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "fiwiki": {
+     "site": "fiwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "idwiki": {
+     "site": "idwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "mkwiki": {
+     "site": "mkwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q1311573": {
+   "id": "Q1311573",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Railway directory in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1409002": {
+   "id": "Q1409002",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Wisłoujście Fortress"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "uzwiki": {
+     "site": "uzwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q1426552": {
+   "id": "Q1426552",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Golden Gate"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "simplewiki": {
+     "site": "simplewiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q1622912": {
+   "id": "Q1622912",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Mansion of the Society of Saint George in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1623993": {
+   "id": "Q1623993",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "High Gate in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1669899": {
+   "id": "Q1669899",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint John church in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1740933": {
+   "id": "Q1740933",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "St. Hyacinth Tower in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "ndswiki": {
+     "site": "ndswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1796127": {
+   "id": "Q1796127",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Royal Chapel in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    }
+   }
+  },
+  "Q1934431": {
+   "id": "Q1934431",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Stągwie Mleczne, Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q1968661": {
+   "id": "Q1968661",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "National Museum in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kkwiki": {
+     "site": "kkwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "sqwiki": {
+     "site": "sqwiki"
+    },
+    "trwiki": {
+     "site": "trwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q1988692": {
+   "id": "Q1988692",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Lowland Gate in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q2067591": {
+   "id": "Q2067591",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "House of tortures in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q2135657": {
+   "id": "Q2135657",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Gdańsk Main Town Hall"
+    }
+   },
+   "sitelinks": {
+    "azwiki": {
+     "site": "azwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "euwiki": {
+     "site": "euwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "kawiki": {
+     "site": "kawiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "lvwiki": {
+     "site": "lvwiki"
+    },
+    "mkwiki": {
+     "site": "mkwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q2253051": {
+   "id": "Q2253051",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Swan Tower in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q2309434": {
+   "id": "Q2309434",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Golden House in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    }
+   }
+  },
+  "Q2350832": {
+   "id": "Q2350832",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Gaol Tower in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q2499641": {
+   "id": "Q2499641",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Uphagen's House"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q2513858": {
+   "id": "Q2513858",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Association of Polish Artists and Designers"
+    }
+   },
+   "sitelinks": {
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q4384936": {
+   "id": "Q4384936",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Zoo Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "plwikinews": {
+     "site": "plwikinews"
+    }
+   }
+  },
+  "Q4845346": {
+   "id": "Q4845346",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "National Maritime Museum in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "arzwiki": {
+     "site": "arzwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "cebwiki": {
+     "site": "cebwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "tlwiki": {
+     "site": "tlwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q9166719": {
+   "id": "Q9166719",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Bastion Żubr"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9166809": {
+   "id": "Q9166809",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Corner Tower in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9166834": {
+   "id": "Q9166834",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Straw Tower in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9209358": {
+   "id": "Q9209358",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "House of the abbots of Pelplin"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9266554": {
+   "id": "Q9266554",
+   "labels": {},
+   "sitelinks": {
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9305195": {
+   "id": "Q9305195",
+   "labels": {},
+   "sitelinks": {
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9333621": {
+   "id": "Q9333621",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Matemblewo Church in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9350800": {
+   "id": "Q9350800",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Fort Jazuicki"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9385509": {
+   "id": "Q9385509",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "monumental water forge of Oliwa"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q9386143": {
+   "id": "Q9386143",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Zakręt Pięciu Gwizdków"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q10982578": {
+   "id": "Q10982578",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint James church in Gdańsk Oliwa"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q11129717": {
+   "id": "Q11129717",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Museum of World War II in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "be_x_oldwiki": {
+     "site": "be_x_oldwiki"
+    },
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "brwiki": {
+     "site": "brwiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "csbwiki": {
+     "site": "csbwiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "dewikinews": {
+     "site": "dewikinews"
+    },
+    "elwiki": {
+     "site": "elwiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eowiki": {
+     "site": "eowiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "hywiki": {
+     "site": "hywiki"
+    },
+    "iowiki": {
+     "site": "iowiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "lvwiki": {
+     "site": "lvwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "nowiki": {
+     "site": "nowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q11746569": {
+   "id": "Q11746569",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Barbara church in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    }
+   }
+  },
+  "Q11746615": {
+   "id": "Q11746615",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Bridget Church"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "idwiki": {
+     "site": "idwiki"
+    },
+    "itwiki": {
+     "site": "itwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "svwiki": {
+     "site": "svwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q11746651": {
+   "id": "Q11746651",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Elisabeth of Hungary church in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q11746939": {
+   "id": "Q11746939",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Josephs church"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q11747294": {
+   "id": "Q11747294",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Nicholas Church"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "idwiki": {
+     "site": "idwiki"
+    },
+    "nlwiki": {
+     "site": "nlwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "rowiki": {
+     "site": "rowiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q11753140": {
+   "id": "Q11753140",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Old Lighthouse in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    }
+   }
+  },
+  "Q11786904": {
+   "id": "Q11786904",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Archeological Museum in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "frwiki": {
+     "site": "frwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ukwiki": {
+     "site": "ukwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q11786937": {
+   "id": "Q11786937",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Amber Museum in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "fiwiki": {
+     "site": "fiwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "slwiki": {
+     "site": "slwiki"
+    }
+   }
+  },
+  "Q11787268": {
+   "id": "Q11787268",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Museum of Tower Clocks"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q16019849": {
+   "id": "Q16019849",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Center for worker protection of Gdansk shipyard"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q16485461": {
+   "id": "Q16485461",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Saint Gertrude Bastion in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q20810794": {
+   "id": "Q20810794",
+   "labels": {},
+   "sitelinks": {
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "ruwiki": {
+     "site": "ruwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    }
+   }
+  },
+  "Q24945334": {
+   "id": "Q24945334",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Brzeźno Pier"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "cswiki": {
+     "site": "cswiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q24946311": {
+   "id": "Q24946311",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Gate No 2 of the Gdańsk Shipyard"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q30609098": {
+   "id": "Q30609098",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Museum of the Polish Post in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "bewiki": {
+     "site": "bewiki"
+    },
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "kowiki": {
+     "site": "kowiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    },
+    "skwiki": {
+     "site": "skwiki"
+    },
+    "viwiki": {
+     "site": "viwiki"
+    },
+    "zhwiki": {
+     "site": "zhwiki"
+    }
+   }
+  },
+  "Q48841199": {
+   "id": "Q48841199",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "International Amber Association"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q96185160": {
+   "id": "Q96185160",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "Gdańsk Castle"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    },
+    "dewiki": {
+     "site": "dewiki"
+    },
+    "enwiki": {
+     "site": "enwiki"
+    },
+    "eswiki": {
+     "site": "eswiki"
+    },
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q111830692": {
+   "id": "Q111830692",
+   "labels": {},
+   "sitelinks": {
+    "plwiki": {
+     "site": "plwiki"
+    }
+   }
+  },
+  "Q115547498": {
+   "id": "Q115547498",
+   "labels": {
+    "en": {
+     "language": "en",
+     "value": "M3 crane in Gdańsk"
+    }
+   },
+   "sitelinks": {
+    "commonswiki": {
+     "site": "commonswiki"
+    }
+   }
+  }
+ }
+}

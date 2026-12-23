@@ -1,0 +1,265 @@
+{
+ "best_flights": [
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 10:35"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-15 12:15"
+     },
+     "duration": 100,
+     "airplane": "Boeing 737",
+     "airline": "Ryanair",
+     "travel_class": "Economy",
+     "flight_number": "FR 4411",
+     "legroom": "76 cm",
+     "plane_and_crew_by": "Ryanair Sun"
+    }
+   ],
+   "total_duration": 100,
+   "price": 10944,
+   "type": "Round trip"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 17:20"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-15 18:55"
+     },
+     "duration": 95,
+     "airplane": "Airbus A321neo",
+     "airline": "Wizz Air",
+     "travel_class": "Economy",
+     "flight_number": "W6 1690"
+    }
+   ],
+   "total_duration": 95,
+   "price": 15612,
+   "type": "Round trip"
+  }
+ ],
+ "other_flights": [
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 12:55"
+     },
+     "arrival_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 14:10"
+     },
+     "duration": 75,
+     "airplane": "Embraer 190",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 536",
+     "legroom": "76 cm"
+    },
+    {
+     "departure_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 14:55"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-15 15:50"
+     },
+     "duration": 55,
+     "airplane": "Embraer 190",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 3839",
+     "legroom": "76 cm"
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 45,
+     "name": "Varsó-Chopin repülőtér",
+     "id": "WAW"
+    }
+   ],
+   "total_duration": 175,
+   "price": 58100,
+   "type": "Round trip"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 18:00"
+     },
+     "arrival_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 19:15"
+     },
+     "duration": 75,
+     "airplane": "Embraer 190",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 538",
+     "legroom": "76 cm"
+    },
+    {
+     "departure_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 19:55"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-15 20:50"
+     },
+     "duration": 55,
+     "airplane": "Embraer 190",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 3825",
+     "legroom": "76 cm"
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 40,
+     "name": "Varsó-Chopin repülőtér",
+     "id": "WAW"
+    }
+   ],
+   "total_duration": 170,
+   "price": 58100,
+   "type": "Round trip"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 20:20"
+     },
+     "arrival_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 21:35"
+     },
+     "duration": 75,
+     "airplane": "Embraer 175",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 532",
+     "legroom": "76 cm"
+    },
+    {
+     "departure_airport": {
+      "name": "Varsó-Chopin repülőtér",
+      "id": "WAW",
+      "time": "2027-01-15 23:10"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-16 00:10"
+     },
+     "duration": 60,
+     "airplane": "Embraer 190",
+     "airline": "LOT",
+     "travel_class": "Economy",
+     "flight_number": "LO 3827",
+     "legroom": "76 cm"
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 95,
+     "name": "Varsó-Chopin repülőtér",
+     "id": "WAW"
+    }
+   ],
+   "total_duration": 230,
+   "price": 58100,
+   "type": "Round trip"
+  },
+  {
+   "flights": [
+    {
+     "departure_airport": {
+      "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+      "id": "BUD",
+      "time": "2027-01-15 06:30"
+     },
+     "arrival_airport": {
+      "name": "Amszterdam-Schiphol repülőtér",
+      "id": "AMS",
+      "time": "2027-01-15 08:45"
+     },
+     "duration": 135,
+     "airplane": "Airbus A321neo",
+     "airline": "KLM",
+     "travel_class": "Economy",
+     "flight_number": "KL 1362",
+     "legroom": "74 cm"
+    },
+    {
+     "departure_airport": {
+      "name": "Amszterdam-Schiphol repülőtér",
+      "id": "AMS",
+      "time": "2027-01-15 09:35"
+     },
+     "arrival_airport": {
+      "name": "Gdansk Lech Walesa Airport",
+      "id": "GDN",
+      "time": "2027-01-15 11:15"
+     },
+     "duration": 100,
+     "airplane": "Embraer 195 E2",
+     "airline": "KLM",
+     "travel_class": "Economy",
+     "flight_number": "KL 1303",
+     "legroom": "74 cm",
+     "plane_and_crew_by": "KLM Cityhopper"
+    }
+   ],
+   "layovers": [
+    {
+     "duration": 50,
+     "name": "Amszterdam-Schiphol repülőtér",
+     "id": "AMS"
+    }
+   ],
+   "total_duration": 285,
+   "price": 64300,
+   "type": "Round trip"
+  }
+ ],
+ "price_insights": {
+  "lowest_price": 10944,
+  "price_level": "low",
+  "typical_price_range": [
+   20500,
+   68000
+  ]
+ }
+}

@@ -1,0 +1,671 @@
+{
+ "properties": [
+  {
+   "type": "vacation rental",
+   "name": "Körmendi Apartman - Two-Bedroom Apartment",
+   "link": "https://www.bluepillow.com/search/59438ad97c00cb0e643583de?dest=bkng&cat=Apartment&lat=46.56348&lng=20.63304&language=en",
+   "property_token": "ChkQsv7C0avlwJkVGg0vZy8xMXNzZ2J3YnQyEAI",
+   "gps_coordinates": {
+    "latitude": 46.563480377197266,
+    "longitude": 20.633039474487305
+   },
+   "check_in_time": "12:00",
+   "check_out_time": "10:00",
+   "rate_per_night": {
+    "display_price": "14 038 Ft",
+    "extracted_display_price": 14038,
+    "lowest": "14 038 Ft",
+    "extracted_lowest": 14038
+   },
+   "total_rate": {
+    "display_price": "28 075 Ft",
+    "extracted_display_price": 28075,
+    "lowest": "28 075 Ft",
+    "extracted_lowest": 28075
+   },
+   "prices": [
+    {
+     "source": "Bluepillow.mx",
+     "logo": "https://www.gstatic.com/travel-hotels/branding/190ff319-d0fd-4c45-bfc8-bad6f5f395f2.png",
+     "num_guests": 2,
+     "rate_per_night": {
+      "display_price": "14 038 Ft",
+      "extracted_display_price": 14038,
+      "lowest": "14 038 Ft",
+      "extracted_lowest": 14038
+     },
+     "free_cancellation": true,
+     "free_cancellation_until_date": "jún. 15.",
+     "free_cancellation_until_time": "2:00"
+    }
+   ],
+   "nearby_places": [
+    {
+     "name": "Orosháza felső",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "6 p"
+      }
+     ]
+    },
+    {
+     "name": "Debrecen Nemzetközi Repülőtér (DEB)",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "2 ó 27 p"
+      },
+      {
+       "type": "Public transport",
+       "duration": "4 ó 46 p"
+      }
+     ]
+    },
+    {
+     "name": "Fehér Hattyú Panzió & Étterem",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "8 p"
+      }
+     ]
+    }
+   ],
+   "overall_rating": 5,
+   "reviews": 8,
+   "location_rating": 3.8,
+   "amenities": [
+    "Gyerekágy",
+    "Lift",
+    "Fűtés",
+    "Beltéri medence",
+    "Konyha",
+    "Mikrohullámú sütő",
+    "Tűzhely",
+    "Belső udvar",
+    "Füstmentes",
+    "Kábeltévé",
+    "Kerekesszékkel megközelíthető",
+    "Díjmentes parkolás"
+   ],
+   "excluded_amenities": [
+    "Nincs reptéri transzfer",
+    "Nincs szabadtéri medence",
+    "Nincs Wi-Fi"
+   ],
+   "health_and_safety": {
+    "groups": [
+     {
+      "title": "Minimized contact",
+      "list": [
+       {
+        "title": "No-contact check-in and check-out",
+        "available": true
+       }
+      ]
+     }
+    ]
+   },
+   "essential_info": [
+    "Teljes apartman",
+    "4 fő részére",
+    "2 hálószoba",
+    "1 fürdőszoba",
+    "3 ágy"
+   ],
+   "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChkQsv7C0avlwJkVGg0vZy8xMXNzZ2J3YnQyEAI",
+   "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChkQsv7C0avlwJkVGg0vZy8xMXNzZ2J3YnQyEAI"
+  },
+  {
+   "type": "vacation rental",
+   "name": "Das Blaue Haus- A Kék Ház",
+   "link": "https://www.bluepillow.com/search/6949a5185c042e01bacd8691?dest=bkng&cat=Apartment&p_id=589df3537c00cb10c8da33e5&language=en",
+   "property_token": "ChkQhYy5iPTG_q5xGg0vZy8xMXl5ZjZ4NnJsEAI",
+   "gps_coordinates": {
+    "latitude": 45.83237838745117,
+    "longitude": 18.18600082397461
+   },
+   "rate_per_night": {
+    "display_price": "14 159 Ft",
+    "extracted_display_price": 14159,
+    "lowest": "14 159 Ft",
+    "extracted_lowest": 14159
+   },
+   "total_rate": {
+    "display_price": "28 318 Ft",
+    "extracted_display_price": 28318,
+    "lowest": "28 318 Ft",
+    "extracted_lowest": 28318
+   },
+   "prices": [
+    {
+     "source": "Bluepillow.mx",
+     "logo": "https://www.gstatic.com/travel-hotels/branding/190ff319-d0fd-4c45-bfc8-bad6f5f395f2.png",
+     "num_guests": 2,
+     "rate_per_night": {
+      "display_price": "14 159 Ft",
+      "extracted_display_price": 14159,
+      "lowest": "14 159 Ft",
+      "extracted_lowest": 14159
+     },
+     "free_cancellation": true,
+     "free_cancellation_until_date": "jún. 15.",
+     "free_cancellation_until_time": "2:00"
+    }
+   ],
+   "nearby_places": [
+    {
+     "name": "Kovácshida, községháza",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "7 p"
+      }
+     ]
+    },
+    {
+     "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "2 ó 43 p"
+      },
+      {
+       "type": "Public transport",
+       "duration": "5 ó 26 p"
+      }
+     ]
+    },
+    {
+     "name": "Pajta Csárda",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "1 p"
+      }
+     ]
+    }
+   ],
+   "location_rating": 3.7,
+   "amenities": [
+    "Légkondicionált",
+    "Gyerekbarát",
+    "Pezsgőfürdő",
+    "Beltéri medence",
+    "Vasalódeszka",
+    "Konyha",
+    "Füstmentes",
+    "Kábeltévé",
+    "Mosógép",
+    "Díjmentes parkolás",
+    "Díjmentes Wi-Fi"
+   ],
+   "excluded_amenities": [
+    "Nincs reptéri transzfer",
+    "Nincs szabadtéri medence"
+   ],
+   "essential_info": [
+    "Teljes apartman",
+    "4 fő részére",
+    "2 hálószoba",
+    "2 fürdőszoba"
+   ],
+   "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChkQhYy5iPTG_q5xGg0vZy8xMXl5ZjZ4NnJsEAI",
+   "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChkQhYy5iPTG_q5xGg0vZy8xMXl5ZjZ4NnJsEAI"
+  },
+  {
+   "type": "hotel",
+   "name": "Portobello Wellness & Yacht Hotel",
+   "link": "http://portobello.hu/",
+   "property_token": "ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE",
+   "gps_coordinates": {
+    "latitude": 47.794397,
+    "longitude": 18.7385234
+   },
+   "check_in_time": "14:00",
+   "check_out_time": "11:00",
+   "rate_per_night": {
+    "display_price": "59 470 Ft",
+    "extracted_display_price": 59470,
+    "lowest": "59 470 Ft",
+    "extracted_lowest": 59470
+   },
+   "total_rate": {
+    "display_price": "118 940 Ft",
+    "extracted_display_price": 118940,
+    "lowest": "118 940 Ft",
+    "extracted_lowest": 118940
+   },
+   "nearby_places": [
+    {
+     "name": "Aquasziget Esztergom",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "1 p"
+      }
+     ]
+    },
+    {
+     "name": "Esztergom, Rákóczi tér",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "5 p"
+      }
+     ]
+    },
+    {
+     "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "1 ó 16 p"
+      },
+      {
+       "type": "Public transport",
+       "duration": "2 ó 14 p"
+      }
+     ]
+    },
+    {
+     "name": "Mediterraneo Étterem",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "4 p"
+      }
+     ]
+    }
+   ],
+   "hotel_class": "4 csillagos szálloda",
+   "extracted_hotel_class": 4,
+   "overall_rating": 4.6,
+   "reviews": 2146,
+   "ratings": [
+    {
+     "stars": 5,
+     "count": 1599
+    },
+    {
+     "stars": 4,
+     "count": 381
+    },
+    {
+     "stars": 3,
+     "count": 91
+    },
+    {
+     "stars": 2,
+     "count": 40
+    },
+    {
+     "stars": 1,
+     "count": 35
+    }
+   ],
+   "location_rating": 4.3,
+   "reviews_breakdown": [
+    {
+     "name": "Gyógyfürdő",
+     "total_mentioned": 13,
+     "positive": 8,
+     "negative": 1,
+     "neutral": 4,
+     "category_token": "imwtBHica1yRnFiSmp5fVDl5cXBBIuNa98rDm9Mr0w7vKUo5OhEA2OYOtw",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=imwtBHica1yRnFiSmp5fVDl5cXBBIuNa98rDm9Mr0w7vKUo5OhEA2OYOtw&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    },
+    {
+     "name": "Wellness",
+     "total_mentioned": 14,
+     "positive": 9,
+     "negative": 1,
+     "neutral": 4,
+     "category_token": "sp9xBHica1yRnFiSmp5fVDl5RXhqTk5eanExI5wFAM_4DQY",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=sp9xBHica1yRnFiSmp5fVDl5RXhqTk5eanExI5wFAM_4DQY&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    },
+    {
+     "name": "Családbarát",
+     "total_mentioned": 12,
+     "positive": 9,
+     "negative": 1,
+     "neutral": 2,
+     "category_token": "_xDzYHica1yRnFiSmp5fVDl5vVtibmZOpUJaUWZqXkpOJeNa5-LEnMMLU5ISiw4vLAEAivoSrw",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=_xDzYHica1yRnFiSmp5fVDl5vVtibmZOpUJaUWZqXkpOJeNa5-LEnMMLU5ISiw4vLAEAivoSrw&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    },
+    {
+     "name": "Tulajdon",
+     "total_mentioned": 21,
+     "positive": 19,
+     "negative": 0,
+     "neutral": 2,
+     "category_token": "hmVyUXica1yRnFiSmp5fVDl5RUBRfkFqUUkl44qQ0pzErJT8PADRPQ0S",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=hmVyUXica1yRnFiSmp5fVDl5RUBRfkFqUUkl44qQ0pzErJT8PADRPQ0S&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    },
+    {
+     "name": "Fitnesz",
+     "total_mentioned": 11,
+     "positive": 8,
+     "negative": 0,
+     "neutral": 3,
+     "category_token": "CalS3Hica1yRnFiSmp5fVDl5uVtmSV5qcTEjlFEFALV7DCk",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=CalS3Hica1yRnFiSmp5fVDl5uVtmSV5qcTEjlFEFALV7DCk&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    },
+    {
+     "name": "Étkezés",
+     "total_mentioned": 9,
+     "positive": 8,
+     "negative": 1,
+     "neutral": 0,
+     "category_token": "5w38HXica1yRnFiSmp5fVDl5o1t-fopCYl6KglNqWWpRYnoqw8rDnSXZqVWHVxYDAF6xEXo",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=5w38HXica1yRnFiSmp5fVDl5o1t-fopCYl6KglNqWWpRYnoqw8rDnSXZqVWHVxYDAF6xEXo&engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+    }
+   ],
+   "amenities": [
+    "Free breakfast",
+    "Free Wi-Fi",
+    "Free parking",
+    "Pools",
+    "Hot tub",
+    "Air conditioning",
+    "Pet-friendly",
+    "Spa",
+    "Bar",
+    "Restaurant",
+    "Room service",
+    "Airport shuttle",
+    "Full-service laundry",
+    "Accessible",
+    "Kid-friendly"
+   ],
+   "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE",
+   "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChkIlKDc78CVifd8Gg0vZy8xMWNrdmg2NmRyEAE"
+  },
+  {
+   "type": "hotel",
+   "name": "Aquaworld Resort Budapest",
+   "link": "http://aquaworldresort.hu/",
+   "property_token": "ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ",
+   "gps_coordinates": {
+    "latitude": 47.601086099999996,
+    "longitude": 19.112265
+   },
+   "check_in_time": "15:00",
+   "check_out_time": "11:00",
+   "rate_per_night": {
+    "display_price": "72 466 Ft",
+    "extracted_display_price": 72466,
+    "lowest": "72 466 Ft",
+    "extracted_lowest": 72466
+   },
+   "total_rate": {
+    "display_price": "144 933 Ft",
+    "extracted_display_price": 144933,
+    "lowest": "144 933 Ft",
+    "extracted_lowest": 144933
+   },
+   "nearby_places": [
+    {
+     "name": "Dunakeszi alsó",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "8 p"
+      }
+     ]
+    },
+    {
+     "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "32 p"
+      },
+      {
+       "type": "Public transport",
+       "duration": "1 ó 36 p"
+      }
+     ]
+    },
+    {
+     "name": "Melange Cafe & Bistro",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "9 p"
+      }
+     ]
+    }
+   ],
+   "hotel_class": "4 csillagos szálloda",
+   "extracted_hotel_class": 4,
+   "overall_rating": 4.5,
+   "reviews": 21587,
+   "ratings": [
+    {
+     "stars": 5,
+     "count": 14461
+    },
+    {
+     "stars": 4,
+     "count": 4587
+    },
+    {
+     "stars": 3,
+     "count": 1435
+    },
+    {
+     "stars": 2,
+     "count": 466
+    },
+    {
+     "stars": 1,
+     "count": 638
+    }
+   ],
+   "location_rating": 2.8,
+   "reviews_breakdown": [
+    {
+     "name": "Családbarát",
+     "total_mentioned": 508,
+     "positive": 419,
+     "negative": 55,
+     "neutral": 34,
+     "category_token": "_xDzYHica1yRnFiSmp5fVDl5vVtibmZOpUJaUWZqXkpOJeNa5-LEnMMLU5ISiw4vLAEAivoSrw",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=_xDzYHica1yRnFiSmp5fVDl5vVtibmZOpUJaUWZqXkpOJeNa5-LEnMMLU5ISiw4vLAEAivoSrw&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    },
+    {
+     "name": "Fitnesz",
+     "total_mentioned": 477,
+     "positive": 321,
+     "negative": 103,
+     "neutral": 53,
+     "category_token": "CalS3Hica1yRnFiSmp5fVDl5uVtmSV5qcTEjlFEFALV7DCk",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=CalS3Hica1yRnFiSmp5fVDl5uVtmSV5qcTEjlFEFALV7DCk&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    },
+    {
+     "name": "Wellness",
+     "total_mentioned": 260,
+     "positive": 190,
+     "negative": 44,
+     "neutral": 26,
+     "category_token": "sp9xBHica1yRnFiSmp5fVDl5RXhqTk5eanExI5wFAM_4DQY",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=sp9xBHica1yRnFiSmp5fVDl5RXhqTk5eanExI5wFAM_4DQY&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    },
+    {
+     "name": "Gyógyfürdő",
+     "total_mentioned": 197,
+     "positive": 145,
+     "negative": 32,
+     "neutral": 20,
+     "category_token": "imwtBHica1yRnFiSmp5fVDl5cXBBIuNa98rDm9Mr0w7vKUo5OhEA2OYOtw",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=imwtBHica1yRnFiSmp5fVDl5cXBBIuNa98rDm9Mr0w7vKUo5OhEA2OYOtw&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    },
+    {
+     "name": "Medence",
+     "total_mentioned": 151,
+     "positive": 126,
+     "negative": 15,
+     "neutral": 10,
+     "category_token": "GXsazXica1yRnFiSmp5fVDl5SUB-fg7jct_UlNS85FQAkTcKsg",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=GXsazXica1yRnFiSmp5fVDl5SUB-fg7jct_UlNS85FQAkTcKsg&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    },
+    {
+     "name": "Étkezés",
+     "total_mentioned": 266,
+     "positive": 170,
+     "negative": 70,
+     "neutral": 26,
+     "category_token": "AwlPKXica1yRnFiSmp5fVDl5o1t-fopCYl6KglNqWWpRYnoq48rDnSXZqVWHVxYDAF68EXs",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=AwlPKXica1yRnFiSmp5fVDl5o1t-fopCYl6KglNqWWpRYnoq48rDnSXZqVWHVxYDAF68EXs&engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+    }
+   ],
+   "amenities": [
+    "Free breakfast",
+    "Free Wi-Fi",
+    "Free parking",
+    "Pools",
+    "Hot tub",
+    "Air conditioning",
+    "Pet-friendly",
+    "Fitness center",
+    "Spa",
+    "Bar",
+    "Restaurant",
+    "Room service",
+    "Full-service laundry",
+    "Accessible",
+    "Business center",
+    "Kid-friendly"
+   ],
+   "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ",
+   "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChgI5__Z_q7UhcVUGgwvZy8xaGc0dHB6bjcQAQ"
+  },
+  {
+   "type": "hotel",
+   "name": "Thermal Hotel Harkány",
+   "link": "https://hotelaquamed.hu/",
+   "property_token": "ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB",
+   "gps_coordinates": {
+    "latitude": 45.857404800000005,
+    "longitude": 18.2413527
+   },
+   "check_in_time": "14:00",
+   "check_out_time": "10:00",
+   "rate_per_night": {
+    "display_price": "16 400 Ft",
+    "extracted_display_price": 16400,
+    "lowest": "16 400 Ft",
+    "extracted_lowest": 16400
+   },
+   "total_rate": {
+    "display_price": "32 800 Ft",
+    "extracted_display_price": 32800,
+    "lowest": "32 800 Ft",
+    "extracted_lowest": 32800
+   },
+   "nearby_places": [
+    {
+     "name": "Máriagyűdi Bazilika",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "10 p"
+      }
+     ]
+    },
+    {
+     "name": "Budapest Liszt Ferenc Nemzetközi Repülőtér",
+     "transportations": [
+      {
+       "type": "Taxi",
+       "duration": "2 ó 41 p"
+      },
+      {
+       "type": "Public transport",
+       "duration": "4 ó 26 p"
+      }
+     ]
+    },
+    {
+     "name": "Dráva Étterem Harkány",
+     "transportations": [
+      {
+       "type": "Walking",
+       "duration": "8 p"
+      }
+     ]
+    }
+   ],
+   "overall_rating": 4.1,
+   "reviews": 1354,
+   "ratings": [
+    {
+     "stars": 5,
+     "count": 639
+    },
+    {
+     "stars": 4,
+     "count": 382
+    },
+    {
+     "stars": 3,
+     "count": 181
+    },
+    {
+     "stars": 2,
+     "count": 75
+    },
+    {
+     "stars": 1,
+     "count": 77
+    }
+   ],
+   "location_rating": 3.2,
+   "reviews_breakdown": [
+    {
+     "name": "Wellness",
+     "total_mentioned": 5,
+     "positive": 2,
+     "negative": 0,
+     "neutral": 3,
+     "category_token": "7tfjx3ica1yRnFiSmp5fVDl5RXhqTk5eanExA5wFAM_uDQU",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=7tfjx3ica1yRnFiSmp5fVDl5RXhqTk5eanExA5wFAM_uDQU&engine=google_hotels_reviews&hl=en&property_token=ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB"
+    },
+    {
+     "name": "Gyógyfürdő",
+     "total_mentioned": 5,
+     "positive": 2,
+     "negative": 0,
+     "neutral": 3,
+     "category_token": "qFyPGHica1yRnFiSmp5fVDl5cXBBIsNa98rDm9Mr0w7vKUo5OhEA2NcOtg",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=qFyPGHica1yRnFiSmp5fVDl5cXBBIsNa98rDm9Mr0w7vKUo5OhEA2NcOtg&engine=google_hotels_reviews&hl=en&property_token=ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB"
+    },
+    {
+     "name": "Tulajdon",
+     "total_mentioned": 5,
+     "positive": 2,
+     "negative": 3,
+     "neutral": 0,
+     "category_token": "z7iONXica1yRnFiSmp5fVDl5RUBRfkFqUUklw4qQ0pzErJT8PADRMw0R",
+     "serpapi_link": "https://serpapi.com/search.json?category_token=z7iONXica1yRnFiSmp5fVDl5RUBRfkFqUUklw4qQ0pzErJT8PADRMw0R&engine=google_hotels_reviews&hl=en&property_token=ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB"
+    }
+   ],
+   "amenities": [
+    "Breakfast",
+    "Free Wi-Fi",
+    "Free parking",
+    "Pools",
+    "Pet-friendly",
+    "Spa",
+    "Bar",
+    "Restaurant",
+    "Full-service laundry",
+    "Kid-friendly"
+   ],
+   "serpapi_google_hotels_reviews_link": "https://serpapi.com/search.json?engine=google_hotels_reviews&hl=en&property_token=ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB",
+   "serpapi_google_hotels_photos_link": "https://serpapi.com/search.json?engine=google_hotels_photos&property_token=ChcIwoKZhaiUg65hGgsvZy8xdHRxMHg5ZBAB"
+  }
+ ]
+}
