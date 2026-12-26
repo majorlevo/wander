@@ -31,6 +31,10 @@ from home_common.fetch import DailyCounter, QuotaExceeded, Source
 FORRAS_ID = "ryanair"
 ALAP_URL = "https://services-api.ryanair.com/farfnd/v4/roundTripFares"
 NAPI_KORLAT = 10
+# egyirányú árak (kaland, körút): a napi keretből ennyi; a többi az oda-vissza forgatásé
+EGYIRANYU_URL = "https://services-api.ryanair.com/farfnd/v4/oneWayFares"
+EGYIRANYU_NAPI = 4
+EGYIRANYU_HETEK = tuple(range(2, 10))  # ennyi héttel előre kérdez, hétnapos ablakokban
 HONNAN = "BUD"
 GYORSITOTAR_MASODPERC = 12 * 3600
 # A teljes-dec.json fixture szerint a BUD-ról elérhető országok (a Ryanair kisbetűs kódjával); a forgatás ezen megy végig.
@@ -355,3 +359,66 @@ def frissit_es_tarol(fetcher: CachedFetcher, forgatas: Forgatas, tarolo, *, ma: 
     és nem írja felül az újabbat. Visszaad: (ajánlatok, jegyzetek, számok)."""
     return _frissit(fetcher, forgatas, ma=ma, kezd_nap=kezd_nap, veg_nap=veg_nap, ejszaka=ejszaka, legfeljebb=legfeljebb,
                     tarolo=tarolo, potlas=potlas)
+
+
+# -- egyirányú árak -------------------------------------------------------------------
+def egyiranyu_ertelmez(adat: Mapping[str, Any], lekerve: str) -> list[dict]:
+    """A `oneWayFares` válasz sorai a tár alakjában; a hiányos (időpont vagy forint-ár nélküli) elem kimarad."""
+    ki = []
+    for f in adat.get("fares") or []:
+        try:
+            o = f["outbound"]
+            honnan, hova = o["departureAirport"]["iataCode"], o["arrivalAirport"]["iataCode"]
+            indul, erkezik = _perc(o.get("departureDate")), _perc(o.get("arrivalDate"))
+            ar_obj = o.get("price") or (f.get("summary") or {}).get("price") or {}
+            ertek = ar_obj.get("value")
+            if indul is None or isinstance(ertek, bool) or not isinstance(ertek, (int, float)) or ar_obj.get("currencyCode") != "HUF":
+                continue
+            ki.append({"honnan": honnan, "hova": hova, "indul": indul, "erkezik": erkezik, "ar": int(round(ertek)), "penznem": "HUF",
+                       "jarat": o.get("flightNumber") or None, "lekerve": lekerve})
+        except (KeyError, TypeError, AttributeError):
+            continue
+    return ki
+
+
+def egyiranyu_lekerdez(fetcher: CachedFetcher, repter: str, tol: date, ig: date) -> tuple[list[dict], bool]:
+    """Egy reptér legolcsóbb egyirányú járatai célonként az ablakban. Visszaad: (sorok, régi)."""
+    p = {"departureAirportIataCode": str(repter).strip().upper(), "outboundDepartureDateFrom": tol.isoformat(),
+         "outboundDepartureDateTo": ig.isoformat(), "currency": "HUF"}
+    r = fetcher.get(EGYIRANYU_URL, FORRAS_ID, p, ttl_s=GYORSITOTAR_MASODPERC)
+    return egyiranyu_ertelmez(r.json(), r.fetched_at), r.stale
+
+
+def egyiranyu_gyujt(fetcher: CachedFetcher, mutato_utvonal: "str | Path", tarolo, *, repterek: Sequence[str], ma: date,
+                    legfeljebb: int = EGYIRANYU_NAPI) -> tuple[int, list[str]]:
+    """Napokra elosztott forgatás: futásonként egy BUD-os és a többi helyen sorban a többi reptér, mindegyik a saját
+    hét-mutatójával. A napi korlátot a forrás számlálója őrzi; hibánál a mutató nem lép. Visszaad: (mentett sorok, jegyzetek)."""
+    utvonal = Path(mutato_utvonal)
+    try:
+        m = json.loads(utvonal.read_text(encoding="utf-8"))
+        bud, masik = int(m["bud"]), int(m["masik"])
+    except (OSError, ValueError, KeyError, TypeError):
+        bud, masik = 0, 0
+    egysegek = [(r, h) for h in EGYIRANYU_HETEK for r in repterek if r != HONNAN]
+    db, jegyzet = 0, []
+    for i in range(max(0, legfeljebb)):
+        if i and not egysegek:
+            break
+        repter, het = (HONNAN, EGYIRANYU_HETEK[bud % len(EGYIRANYU_HETEK)]) if i == 0 else egysegek[masik % len(egysegek)]
+        tol = ma + timedelta(weeks=het)
+        try:
+            sorok, regi = egyiranyu_lekerdez(fetcher, repter, tol, tol + timedelta(days=6))
+        except QuotaExceeded as exc:
+            jegyzet.append(f"leállt: {exc}")
+            break
+        except Exception as exc:
+            jegyzet.append(f"{repter}: {type(exc).__name__}")
+            break
+        if sorok:
+            db += tarolo.egyiranyu_ment(FORRAS_ID, sorok)
+        if regi:
+            jegyzet.append(f"{repter}: régi adat; a frissítés itt megállt")
+            break
+        bud, masik = (bud + 1, masik) if i == 0 else (bud, masik + 1)
+        _atomi_iras(utvonal, {"bud": bud, "masik": masik})
+    return db, jegyzet

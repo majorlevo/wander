@@ -2,13 +2,18 @@
 <html lang="hu"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f3f5f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1118" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-title" content="Wander">
 <title>Wander</title>
 <link rel="stylesheet" href="/app.css"><link rel="icon" href="/ikon.svg" type="image/svg+xml">
+<link rel="manifest" href="/wander.webmanifest"><link rel="apple-touch-icon" href="/ikon-180.png">
 </head><body>
-<header><button class="vissza" id="vissza" aria-label="Vissza" hidden>←</button><h1 id="cim" tabindex="-1">Wander</h1><button class="kerek" id="kik" hidden></button></header>
+<header><a class="haven" data-haven>‹ Haven</a><button class="vissza" id="vissza" aria-label="Vissza" hidden>←</button><h1 id="cim" tabindex="-1">Wander</h1><button class="kerek" id="kik" hidden></button></header>
 <main id="m"><p class="m">Betöltés…</p></main>
 <div class="also" id="also" hidden><div></div></div>
 <div id="hang" class="hang" aria-live="polite"></div>
 <noscript><p class="figy">A Wander működéséhez JavaScript kell.</p></noscript>
 <script src="/app.js"></script>
+<script src="/haven.js"></script>
 </body></html>

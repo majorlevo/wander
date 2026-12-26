@@ -10,11 +10,12 @@ import sys
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Mapping, Sequence
+from zoneinfo import ZoneInfo
 
 from . import __version__
 from .cards import LANGUAGE_CODES, list_cards
 from .models import ACTIVITIES, SEASONS, TRANSPORTS, TripSpec
-from . import pontozas
+from . import kaland, pontozas
 from .forras import ryanair, serpapi
 from .planner import build_trip_plan, write_trip_outputs
 from .radar import RADAR_ENV
@@ -135,8 +136,14 @@ def otletek_elo(env: Mapping[str, str], ma: date, homerseklet_ut: str | None, ki
 
     _, ry_jegyzet, _ = ryanair.frissit_es_tarol(
         CachedFetcher(fetcher, cache, stale_if_error=True), ryanair.Forgatas(adat / "ryanair-forgatas.json"), tarolo, ma=ma,
-        potlas=ryanair.PotlasiSor(adat / "ryanair-potlas.json"))
+        potlas=ryanair.PotlasiSor(adat / "ryanair-potlas.json"), legfeljebb=ryanair.NAPI_KORLAT - ryanair.EGYIRANYU_NAPI)
     jegyzetek += [f"Ryanair: {j}" for j in ry_jegyzet]
+    # egyirányú árak a kalandhoz és a körúthoz, ugyanabból a napi keretből
+    repterek = kaland.repterek(tarolo.ajanlatok(ma=ma.isoformat()))
+    db, egy_jegyzet = ryanair.egyiranyu_gyujt(CachedFetcher(fetcher, cache, stale_if_error=True), adat / "ryanair-egyiranyu.json",
+                                              tarolo, repterek=repterek, ma=ma)
+    ki(f"Egyirányú árak: {db} frissült ({len(repterek)} reptér forog)")
+    jegyzetek += [f"Ryanair egyirányú: {j}" for j in egy_jegyzet]
 
     kliens = serpapi.Kliens(fetcher, cache, kulcs)
     heti = serpapi.heti_deals_szamlalo(adat / "serpapi-heti-deals.json", ora=ora)
@@ -167,6 +174,47 @@ def otletek_elo(env: Mapping[str, str], ma: date, homerseklet_ut: str | None, ki
                + f"  ·  ár lekérve: {a.lekerve}")
     for j in jegyzetek:
         ki(f"Jegyzet: {j}")
+    return 0
+
+
+def utvonal_gyujt(env: Mapping[str, str], max_db: int, *, ora=None, transport=None, fetcher_kw=None,
+                  ki=print, hiba=lambda s: print(s, file=sys.stderr)) -> int:
+    """0: rendben (akkor is, ha nincs szabad keret); 1: hiba miatt megállt (a régi adat marad); 2: beállítási hiba."""
+    from home_common.fetch import DailyCounter, Fetcher, Source, utc_now
+    from . import utvonal
+    from .forras import kozlekedes as koz
+    from .tarolo import Tarolo
+    ora = ora or utc_now
+    adatk = env.get(ADATKONYVTAR_ENV)
+    ugynok = koz.ugynok(env.get(koz.ELERHETOSEG_KORNYEZETI_VALTOZO) or "")
+    if not adatk or not ugynok:
+        hiba(f"Hiba: a {ADATKONYVTAR_ENV} és a {koz.ELERHETOSEG_KORNYEZETI_VALTOZO} környezeti változó is kell")
+        return 2
+    adat = Path(adatk).expanduser()
+    kvota = DailyCounter(adat / "keretek" / "transitous.json", koz.NAPI_KORLAT, clock=ora)
+    kw = {"timeout_s": 60.0, "max_bytes": 15_000_000, "retries": 1, "now": ora, **(fetcher_kw or {})}
+    if transport is not None:
+        kw["transport"] = transport
+    fetcher = Fetcher(ugynok, {koz.FORRAS_ID: Source(koz.FORRAS_ID, koz.ALAP_URL, quota=kvota)}, **kw)
+    ma = ora().astimezone(ZoneInfo(utvonal.BUDAPEST)).date()
+    try:
+        varosok = json.loads((Path(__file__).resolve().parent / "varosok.json").read_text(encoding="utf-8"))
+        terkep = utvonal.Terkep(varosok)
+        tarolo = Tarolo(adat / "utazas.sqlite")
+        tar = utvonal.Menetidok(adat / utvonal.ADATFAJL, ora=ora)
+        parok = utvonal.fontossagi_lista(terkep, tarolo.ajanlatok(ma=ma.isoformat()))
+        if kvota.halted():
+            hiba(f"Útvonal: a forrás mára leállt ({kvota.halted()})")
+            return 1
+        szabad = max(0, min(max_db, kvota.remaining() - utvonal.TARTALEK))
+        db, hatra, gond = utvonal.gyujt(fetcher, tar, terkep, parok, ma, szabad)
+    except (OSError, ValueError, sqlite3.Error, RuntimeError) as exc:
+        hiba(f"Hiba: az útvonal-gyűjtés nem futott le ({type(exc).__name__})")
+        return 1
+    ki(f"Útvonal: {db} menetidő frissült, {hatra} vár még (mai maradék keret: {kvota.remaining()})")
+    if gond:
+        hiba(f"Útvonal: megállt hiba miatt: {gond}")
+        return 1
     return 0
 
 
@@ -228,6 +276,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_otl.add_argument("--lekerve", default=None, help="A fixture lekérésének ideje (alap: a fájl módosítási ideje)")
     p_otl.add_argument("--out", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
 
+    # szunetek-frissit
+    p_szun = sub.add_parser("szunetek-frissit", help="Az európai iskolai szünetek kézi frissítése (OpenHolidays API, ODbL)")
+    p_szun.add_argument("--ev", type=int, default=2027, help="Naptári év (alap: 2027)")
+    p_szun.add_argument("--ki", default=None, help="Kimeneti fájl (alap: a csomag szunetek.json-ja)")
+    p_szun.add_argument("--out", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+
+    # utvonal-gyujt
+    p_kal = sub.add_parser("kaland", help="A soron lévő kaland-ajánlat (adatkönyvtár: UTAZAS_ADATKONYVTAR; hálózat nélkül)")
+    p_kal.add_argument("--kartya", action="store_true", help="A reggeli kártya fájlja és JSON-ja: kéthetente egy, hetente csak sokkal olcsóbb")
+    p_kal.add_argument("--out", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+
+    p_utv = sub.add_parser("utvonal-gyujt", help="A hiányzó és lejárt menetidők gyűjtése a tárolt ajánlatok alapján (Transitous)")
+    p_utv.add_argument("--max", type=int, default=60, help="Legfeljebb ennyi kérés (alap: 60); a napi keretből 100 a felületé marad")
+    p_utv.add_argument("--out", default=argparse.SUPPRESS, help=argparse.SUPPRESS)
+
     # app
     p_app = sub.add_parser("app", help="A Wander app indítása (az adatkönyvtár: UTAZAS_ADATKONYVTAR; kulcs, radar, elérhetőség nélkül is indul)")
     p_app.add_argument("--host", default="127.0.0.1", help="Figyelő cím (alap: 127.0.0.1)")
@@ -282,6 +345,16 @@ def main(argv: Sequence[str] | None = None) -> int:
             return otletek_elo(os.environ, ma, args.homerseklet)
         return otletek_szaraz(args.fixture, ma, args.homerseklet, args.lekerve)
 
+    if args.command == "szunetek-frissit":
+        from .forras import szunetek
+        try:
+            szunetek.frissit(args.ev, date.today(), fajl=Path(args.ki) if args.ki else szunetek.FAJL)
+        except szunetek.SzunetHiba as exc:
+            print(f"Hiba: {exc}. A meglévő fájl változatlan.", file=sys.stderr)
+            return 1
+        print("Kész.")
+        return 0
+
     if args.command == "cards":
         codes = [c.strip() for c in args.lang.split(",") if c.strip()] if args.lang else None
         try:
@@ -294,6 +367,22 @@ def main(argv: Sequence[str] | None = None) -> int:
         cards_path.write_text(render_cards_html(selected, trip_dest=args.dest), encoding="utf-8")
         print(f"Kártyák kiírva ({len(selected)} nyelv): {cards_path}")
         return 0
+
+    if args.command == "kaland":
+        adatk = os.environ.get(ADATKONYVTAR_ENV)
+        if not adatk:
+            print(f"Hiba: a {ADATKONYVTAR_ENV} környezeti változó nincs beállítva.", file=sys.stderr)
+            return 2
+        from .app.szolgaltatas import Szolgaltatas
+        sz = Szolgaltatas(adatk, env=os.environ)
+        try:
+            print(json.dumps(sz.kaland_kartya() if args.kartya else sz.kaland_ajanlat(), ensure_ascii=False))
+        finally:
+            sz.close()
+        return 0
+
+    if args.command == "utvonal-gyujt":
+        return utvonal_gyujt(os.environ, args.max)
 
     if args.command == "app":
         from .app.szerver import fut

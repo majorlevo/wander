@@ -405,6 +405,8 @@ class Szallas:
     tavolsag_km: Optional[float]  # a város közepétől
     csillag: Optional[int]
     lekerve: str
+    lat: Optional[float] = None
+    lon: Optional[float] = None
 
 
 def tavolsag_km(a: tuple[float, float], b: tuple[float, float]) -> float:
@@ -416,6 +418,13 @@ def tavolsag_km(a: tuple[float, float], b: tuple[float, float]) -> float:
 
 def _szam(x: Any) -> Optional[float]:
     return float(x) if isinstance(x, (int, float)) and not isinstance(x, bool) else None
+
+
+def _gps(p: Mapping[str, Any]) -> tuple:
+    g = p.get("gps_coordinates")
+    if not isinstance(g, Mapping):
+        return None, None
+    return _szam(g.get("latitude")), _szam(g.get("longitude"))
 
 
 def _p_tavolsag(p: Mapping[str, Any], kozeppont: tuple[float, float]) -> Optional[float]:
@@ -456,7 +465,7 @@ def szallas_ertelmez(adat: Mapping[str, Any], lekerve: str, kozeppont: tuple[flo
         db = _egesz(p.get("reviews"))
         ki.append(Szallas(p["name"], p.get("link"), p.get("type"), ar, ado, ar + (ado or 0), ado is None,
                           p.get("currency") or PENZNEM, _szam(p.get("rating")), db, round(t, 2),
-                          _egesz(p.get("hotel_class")), lekerve))
+                          _egesz(p.get("hotel_class")), lekerve, *_gps(p)))
     return ki
 
 

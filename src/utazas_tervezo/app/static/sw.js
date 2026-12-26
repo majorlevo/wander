@@ -1,8 +1,8 @@
 "use strict";
 // A Wander service workere: a héj (oldal, stílus, script) és minden megnyitott API-válasz internet nélkül is megjelenik.
 // Az adat "mentett adat, <idő>" jelzéssel megy ki (X-Wander-Mentett); iráshoz (POST) nincs offline mód.
-const HEJ = "wander-hej-v1", ADAT = "wander-adat-v1";
-const HEJ_FAJLOK = ["/", "/app.css", "/app.js", "/ikon.svg"];
+const HEJ = "wander-hej-v3", ADAT = "wander-adat-v1";
+const HEJ_FAJLOK = ["/", "/app.css", "/app.js", "/ikon.svg", "/haven.js"];
 
 self.addEventListener("install", e => e.waitUntil(caches.open(HEJ).then(c => c.addAll(HEJ_FAJLOK)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(

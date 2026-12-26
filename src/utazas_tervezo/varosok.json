@@ -1311,5 +1311,604 @@
 "wikidata": "Q144880",
 "wikivoyage": "Zakynthos",
 "zona": "Europe/Athens"
+},
+"FLR": {
+"angol": "Florence",
+"cc": "it",
+"lat": 43.7714,
+"lon": 11.2542,
+"nev": "Firenze",
+"orszag": "Olaszország",
+"rlat": 43.8086,
+"rlon": 11.2028,
+"wikidata": "Q2044",
+"wikivoyage": "Florence",
+"zona": "Europe/Rome",
+"repterek": [
+"FLR",
+"PSA",
+"BLQ"
+]
+},
+"VRN": {
+"angol": "Verona",
+"cc": "it",
+"lat": 45.4386,
+"lon": 10.9928,
+"nev": "Verona",
+"orszag": "Olaszország",
+"rlat": 45.3964,
+"rlon": 10.8881,
+"wikidata": "Q2028",
+"wikivoyage": "Verona",
+"zona": "Europe/Rome",
+"repterek": [
+"VRN",
+"VCE",
+"BGY"
+]
+},
+"SAY": {
+"angol": "Siena",
+"cc": "it",
+"lat": 43.3183,
+"lon": 11.3314,
+"nev": "Siena",
+"orszag": "Olaszország",
+"rlat": 43.8086,
+"rlon": 11.2028,
+"wikidata": "Q2751",
+"wikivoyage": "Siena",
+"zona": "Europe/Rome",
+"repterek": [
+"FLR",
+"PSA"
+]
+},
+"QPA": {
+"angol": "Padua",
+"cc": "it",
+"lat": 45.4078,
+"lon": 11.8733,
+"nev": "Padova",
+"orszag": "Olaszország",
+"rlat": 45.5015,
+"rlon": 12.3392,
+"wikidata": "Q617",
+"wikivoyage": "Padua",
+"zona": "Europe/Rome",
+"repterek": [
+"VCE",
+"TSF"
+]
+},
+"LCV": {
+"angol": "Lucca",
+"cc": "it",
+"lat": 43.85,
+"lon": 10.5167,
+"nev": "Lucca",
+"orszag": "Olaszország",
+"rlat": 43.6984,
+"rlon": 10.3994,
+"wikidata": "Q13373",
+"wikivoyage": "Lucca",
+"zona": "Europe/Rome",
+"repterek": [
+"PSA",
+"FLR"
+]
+},
+"TRS": {
+"angol": "Trieste",
+"cc": "it",
+"lat": 45.6503,
+"lon": 13.7703,
+"nev": "Trieszt",
+"orszag": "Olaszország",
+"rlat": 45.8212,
+"rlon": 13.4856,
+"wikidata": "Q546",
+"wikivoyage": "Trieste",
+"zona": "Europe/Rome",
+"repterek": [
+"TRS",
+"VCE",
+"TSF"
+]
+},
+"GOA": {
+"angol": "Genoa",
+"cc": "it",
+"lat": 44.4072,
+"lon": 8.9339,
+"nev": "Genova",
+"orszag": "Olaszország",
+"rlat": 44.4135,
+"rlon": 8.8376,
+"wikidata": "Q1449",
+"wikivoyage": "Genoa",
+"zona": "Europe/Rome",
+"repterek": [
+"GOA",
+"MXP",
+"BGY"
+]
+},
+"SZG": {
+"angol": "Salzburg",
+"cc": "at",
+"lat": 47.8,
+"lon": 13.045,
+"nev": "Salzburg",
+"orszag": "Ausztria",
+"rlat": 47.7944,
+"rlon": 13.0033,
+"wikidata": "Q34713",
+"wikivoyage": "Salzburg",
+"zona": "Europe/Vienna",
+"repterek": [
+"SZG",
+"MUC",
+"VIE"
+]
+},
+"GRZ": {
+"angol": "Graz",
+"cc": "at",
+"lat": 47.0708,
+"lon": 15.4386,
+"nev": "Graz",
+"orszag": "Ausztria",
+"rlat": 46.9931,
+"rlon": 15.4392,
+"wikidata": "Q13298",
+"wikivoyage": "Graz",
+"zona": "Europe/Vienna",
+"repterek": [
+"GRZ",
+"VIE"
+]
+},
+"LNZ": {
+"angol": "Linz",
+"cc": "at",
+"lat": 48.3058,
+"lon": 14.2864,
+"nev": "Linz",
+"orszag": "Ausztria",
+"rlat": 48.2353,
+"rlon": 14.1881,
+"wikidata": "Q41329",
+"wikivoyage": "Linz",
+"zona": "Europe/Vienna",
+"repterek": [
+"LNZ",
+"VIE"
+]
+},
+"INN": {
+"angol": "Innsbruck",
+"cc": "at",
+"lat": 47.2683,
+"lon": 11.3933,
+"nev": "Innsbruck",
+"orszag": "Ausztria",
+"rlat": 47.2603,
+"rlon": 11.3439,
+"wikidata": "Q1735",
+"wikivoyage": "Innsbruck",
+"zona": "Europe/Vienna",
+"repterek": [
+"INN",
+"MUC"
+]
+},
+"LJU": {
+"angol": "Ljubljana",
+"cc": "si",
+"lat": 46.0514,
+"lon": 14.5061,
+"nev": "Ljubljana",
+"orszag": "Szlovénia",
+"rlat": 46.2244,
+"rlon": 14.4561,
+"wikidata": "Q437",
+"wikivoyage": "Ljubljana",
+"zona": "Europe/Ljubljana",
+"repterek": [
+"LJU",
+"TRS"
+]
+},
+"ZAG": {
+"angol": "Zagreb",
+"cc": "hr",
+"lat": 45.8131,
+"lon": 15.9772,
+"nev": "Zágráb",
+"orszag": "Horvátország",
+"rlat": 45.7431,
+"rlon": 16.0689,
+"wikidata": "Q1435",
+"wikivoyage": "Zagreb",
+"zona": "Europe/Zagreb"
+},
+"RJK": {
+"angol": "Rijeka",
+"cc": "hr",
+"lat": 45.3333,
+"lon": 14.4333,
+"nev": "Fiume",
+"orszag": "Horvátország",
+"rlat": 45.2169,
+"rlon": 14.5703,
+"wikidata": "Q1647",
+"wikivoyage": "Rijeka",
+"zona": "Europe/Zagreb",
+"repterek": [
+"RJK",
+"ZAG"
+]
+},
+"BRQ": {
+"angol": "Brno",
+"cc": "cz",
+"lat": 49.1953,
+"lon": 16.6083,
+"nev": "Brno",
+"orszag": "Csehország",
+"rlat": 49.1514,
+"rlon": 16.6939,
+"wikidata": "Q14960",
+"wikivoyage": "Brno",
+"zona": "Europe/Prague",
+"repterek": [
+"BRQ",
+"VIE",
+"PRG"
+]
+},
+"OLO": {
+"angol": "Olomouc",
+"cc": "cz",
+"lat": 49.5939,
+"lon": 17.2508,
+"nev": "Olomouc",
+"orszag": "Csehország",
+"rlat": 49.1514,
+"rlon": 16.6939,
+"wikidata": "Q81137",
+"wikivoyage": "Olomouc",
+"zona": "Europe/Prague",
+"repterek": [
+"BRQ",
+"PRG"
+]
+},
+"MUC": {
+"angol": "Munich",
+"cc": "de",
+"lat": 48.1375,
+"lon": 11.575,
+"nev": "München",
+"orszag": "Németország",
+"rlat": 48.3538,
+"rlon": 11.7861,
+"wikidata": "Q1726",
+"wikivoyage": "Munich",
+"zona": "Europe/Berlin",
+"repterek": [
+"MUC",
+"FMM"
+]
+},
+"FRA": {
+"angol": "Frankfurt",
+"cc": "de",
+"lat": 50.1106,
+"lon": 8.6822,
+"nev": "Frankfurt",
+"orszag": "Németország",
+"rlat": 50.0333,
+"rlon": 8.5705,
+"wikidata": "Q1794",
+"wikivoyage": "Frankfurt",
+"zona": "Europe/Berlin"
+},
+"HAM": {
+"angol": "Hamburg",
+"cc": "de",
+"lat": 53.55,
+"lon": 10,
+"nev": "Hamburg",
+"orszag": "Németország",
+"rlat": 53.6304,
+"rlon": 9.9882,
+"wikidata": "Q1055",
+"wikivoyage": "Hamburg",
+"zona": "Europe/Berlin"
+},
+"CGN": {
+"angol": "Cologne",
+"cc": "de",
+"lat": 50.9422,
+"lon": 6.9578,
+"nev": "Köln",
+"orszag": "Németország",
+"rlat": 50.8659,
+"rlon": 7.1427,
+"wikidata": "Q365",
+"wikivoyage": "Cologne",
+"zona": "Europe/Berlin"
+},
+"STR": {
+"angol": "Stuttgart",
+"cc": "de",
+"lat": 48.7775,
+"lon": 9.18,
+"nev": "Stuttgart",
+"orszag": "Németország",
+"rlat": 48.6899,
+"rlon": 9.222,
+"wikidata": "Q1022",
+"wikivoyage": "Stuttgart",
+"zona": "Europe/Berlin"
+},
+"AMS": {
+"angol": "Amsterdam",
+"cc": "nl",
+"lat": 52.3667,
+"lon": 4.8833,
+"nev": "Amszterdam",
+"orszag": "Hollandia",
+"rlat": 52.3081,
+"rlon": 4.7642,
+"wikidata": "Q727",
+"wikivoyage": "Amsterdam",
+"zona": "Europe/Amsterdam",
+"repterek": [
+"AMS",
+"EIN"
+]
+},
+"RTM": {
+"angol": "Rotterdam",
+"cc": "nl",
+"lat": 51.92,
+"lon": 4.48,
+"nev": "Rotterdam",
+"orszag": "Hollandia",
+"rlat": 51.95,
+"rlon": 4.4333,
+"wikidata": "Q34370",
+"wikivoyage": "Rotterdam",
+"zona": "Europe/Amsterdam",
+"repterek": [
+"RTM",
+"EIN",
+"AMS"
+]
+},
+"HAG": {
+"angol": "The Hague",
+"cc": "nl",
+"lat": 52.08,
+"lon": 4.31,
+"nev": "Hága",
+"orszag": "Hollandia",
+"rlat": 51.95,
+"rlon": 4.4333,
+"wikidata": "Q36600",
+"wikivoyage": "The Hague",
+"zona": "Europe/Amsterdam",
+"repterek": [
+"RTM",
+"EIN",
+"AMS"
+]
+},
+"ZRH": {
+"angol": "Zurich",
+"cc": "ch",
+"lat": 47.3769,
+"lon": 8.5417,
+"nev": "Zürich",
+"orszag": "Svájc",
+"rlat": 47.4581,
+"rlon": 8.5481,
+"wikidata": "Q72",
+"wikivoyage": "Zürich",
+"zona": "Europe/Zurich",
+"repterek": [
+"ZRH",
+"BSL"
+]
+},
+"BEG": {
+"angol": "Belgrade",
+"cc": "rs",
+"lat": 44.8178,
+"lon": 20.4569,
+"nev": "Belgrád",
+"orszag": "Szerbia",
+"rlat": 44.8194,
+"rlon": 20.3069,
+"wikidata": "Q3711",
+"wikivoyage": "Belgrade",
+"zona": "Europe/Belgrade"
+},
+"QND": {
+"angol": "Novi Sad",
+"cc": "rs",
+"lat": 45.2644,
+"lon": 19.8317,
+"nev": "Újvidék",
+"orszag": "Szerbia",
+"rlat": 44.8194,
+"rlon": 20.3069,
+"wikidata": "Q55630",
+"wikivoyage": "Novi Sad",
+"zona": "Europe/Belgrade",
+"repterek": [
+"BEG"
+]
+},
+"SJJ": {
+"angol": "Sarajevo",
+"cc": "ba",
+"lat": 43.8564,
+"lon": 18.4131,
+"nev": "Szarajevó",
+"orszag": "Bosznia-Hercegovina",
+"rlat": 43.8261,
+"rlon": 18.3374,
+"wikidata": "Q11194",
+"wikivoyage": "Sarajevo",
+"zona": "Europe/Sarajevo"
+},
+"OMO": {
+"angol": "Mostar",
+"cc": "ba",
+"lat": 43.3436,
+"lon": 17.8075,
+"nev": "Mostar",
+"orszag": "Bosznia-Hercegovina",
+"rlat": 43.2828,
+"rlon": 17.8458,
+"wikidata": "Q93347",
+"wikivoyage": "Mostar",
+"zona": "Europe/Sarajevo",
+"repterek": [
+"OMO",
+"SPU",
+"DBV"
+]
+},
+"LUX": {
+"angol": "Luxembourg",
+"cc": "lu",
+"lat": 49.6114,
+"lon": 6.13,
+"nev": "Luxembourg",
+"orszag": "Luxemburg",
+"rlat": 49.6233,
+"rlon": 6.2044,
+"wikidata": "Q1842",
+"wikivoyage": "Luxembourg (city)",
+"zona": "Europe/Luxembourg"
+},
+"OSL": {
+"angol": "Oslo",
+"cc": "no",
+"lat": 59.9133,
+"lon": 10.7389,
+"nev": "Oslo",
+"orszag": "Norvégia",
+"rlat": 60.2028,
+"rlon": 11.0839,
+"wikidata": "Q585",
+"wikivoyage": "Oslo",
+"zona": "Europe/Oslo"
+},
+"ANR": {
+"angol": "Antwerp",
+"cc": "be",
+"lat": 51.2211,
+"lon": 4.3997,
+"nev": "Antwerpen",
+"orszag": "Belgium",
+"rlat": 51.1894,
+"rlon": 4.4603,
+"wikidata": "Q12892",
+"wikivoyage": "Antwerp",
+"zona": "Europe/Brussels",
+"repterek": [
+"ANR",
+"BRU",
+"CRL"
+]
+},
+"GNE": {
+"angol": "Ghent",
+"cc": "be",
+"lat": 51.0536,
+"lon": 3.7253,
+"nev": "Gent",
+"orszag": "Belgium",
+"rlat": 50.9014,
+"rlon": 4.4844,
+"wikidata": "Q1296",
+"wikivoyage": "Ghent",
+"zona": "Europe/Brussels",
+"repterek": [
+"BRU",
+"CRL"
+]
+},
+"CDG": {
+"angol": "Paris",
+"cc": "fr",
+"lat": 48.8567,
+"lon": 2.3522,
+"nev": "Párizs (Charles de Gaulle)",
+"orszag": "Franciaország",
+"rlat": 49.0097,
+"rlon": 2.5478,
+"wikidata": "Q90",
+"wikivoyage": "Paris",
+"zona": "Europe/Paris"
+},
+"ORY": {
+"angol": "Paris",
+"cc": "fr",
+"lat": 48.8567,
+"lon": 2.3522,
+"nev": "Párizs (Orly)",
+"orszag": "Franciaország",
+"rlat": 48.7233,
+"rlon": 2.3794,
+"wikidata": "Q90",
+"wikivoyage": "Paris",
+"zona": "Europe/Paris"
+},
+"LHR": {
+"angol": "London",
+"cc": "gb",
+"lat": 51.5072,
+"lon": -0.1275,
+"nev": "London (Heathrow)",
+"orszag": "Egyesült Királyság",
+"rlat": 51.4775,
+"rlon": -0.4614,
+"wikidata": "Q84",
+"wikivoyage": "London",
+"zona": "Europe/London"
+},
+"LGW": {
+"angol": "London",
+"cc": "gb",
+"lat": 51.5072,
+"lon": -0.1275,
+"nev": "London (Gatwick)",
+"orszag": "Egyesült Királyság",
+"rlat": 51.1472,
+"rlon": -0.1903,
+"wikidata": "Q84",
+"wikivoyage": "London",
+"zona": "Europe/London"
+},
+"BRU": {
+"angol": "Brussels",
+"cc": "be",
+"lat": 50.8467,
+"lon": 4.3517,
+"nev": "Brüsszel (Zaventem)",
+"orszag": "Belgium",
+"rlat": 50.9014,
+"rlon": 4.4844,
+"wikidata": "Q239",
+"wikivoyage": "Brussels",
+"zona": "Europe/Brussels"
 }
 }

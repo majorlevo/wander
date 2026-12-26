@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 import json
 import math
 import urllib.error
@@ -159,6 +161,7 @@ def _add(
 def generate_packing_list(
     spec: TripSpec,
     weather: WeatherSummary | None = None,
+    gm: bool = True,
 ) -> PackingList:
     """Determinisztikus, kategorizált csomagoláslista előállítása."""
     items: dict[str, PackingItem] = {}
@@ -400,6 +403,11 @@ def generate_packing_list(
 
     # Rendezés kategória, majd fontosság, majd név szerint
     cat_rank = {c: idx for idx, c in enumerate(CATEGORY_ORDER)}
+    if not gm:  # nincs gluténmentes utas: a gluténmentes készlet kimarad, a többi tételről a megjegyzés is
+        items = {k: (replace(v, note="") if "celiac" in v.tags or "liáki" in v.note or "lutén" in v.note else v)
+                 for k, v in items.items() if not k.startswith("gf-") and v.category != CAT_GF}
+        items = {k: (replace(v, name=v.name.replace(" + GM-radar linkek", "")) if "GM" in v.name else v) for k, v in items.items()}
+
     ordered = sorted(
         items.values(),
         key=lambda it: (cat_rank.get(it.category, 99), not it.essential, it.name.lower()),

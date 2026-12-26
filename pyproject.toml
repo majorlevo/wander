@@ -17,7 +17,7 @@ utazas-tervezo = "utazas_tervezo.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-utazas_tervezo = ["schema.sql", "schema_2.sql", "schema_3.sql", "schema_4.sql", "kisherceg_varosok.json", "varosok.json", "homerseklet.json", "app/static/*"]
+utazas_tervezo = ["schema.sql", "schema_2.sql", "schema_3.sql", "schema_4.sql", "schema_5.sql", "orszagok.json", "kisherceg_varosok.json", "varosok.json", "homerseklet.json", "munkanaptar.json", "szunetek.json", "app/static/*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -1,0 +1,227 @@
+{
+"at": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"be": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"de": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"es": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"fi": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"fr": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"gr": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"it": {
+"penznem": "euró",
+"aljzat": "L és F aljzat: a lapos európai dugó jó, a vastag (Schuko) nem mindenhova",
+"atalakito": false
+},
+"lt": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"lv": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"nl": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"pt": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"si": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"sk": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"ee": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"hr": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"me": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"al": {
+"penznem": "albán lek",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"am": {
+"penznem": "örmény dram",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"az": {
+"penznem": "azeri manat",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"ba": {
+"penznem": "konvertibilis márka",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"bg": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"ch": {
+"penznem": "svájci frank",
+"aljzat": "J aljzat: a lapos európai dugó jó, a vastag (Schuko) nem",
+"atalakito": true
+},
+"cy": {
+"penznem": "euró",
+"aljzat": "G aljzat (brit): átalakító kell",
+"atalakito": true
+},
+"cz": {
+"penznem": "cseh korona",
+"aljzat": "E aljzat: a magyar dugó jó",
+"atalakito": false
+},
+"dk": {
+"penznem": "dán korona",
+"aljzat": "K aljzat: a lapos európai dugó jó",
+"atalakito": false
+},
+"eg": {
+"penznem": "egyiptomi font",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"gb": {
+"penznem": "angol font",
+"aljzat": "G aljzat (brit): átalakító kell",
+"atalakito": true
+},
+"ie": {
+"penznem": "euró",
+"aljzat": "G aljzat (brit): átalakító kell",
+"atalakito": true
+},
+"il": {
+"penznem": "sékel",
+"aljzat": "H aljzat: a lapos európai dugó többnyire jó",
+"atalakito": false
+},
+"is": {
+"penznem": "izlandi korona",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"lu": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"ma": {
+"penznem": "marokkói dirham",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"md": {
+"penznem": "moldáv lej",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"mk": {
+"penznem": "macedón dénár",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"mt": {
+"penznem": "euró",
+"aljzat": "G aljzat (brit): átalakító kell",
+"atalakito": true
+},
+"no": {
+"penznem": "norvég korona",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"pl": {
+"penznem": "zloty",
+"aljzat": "E aljzat: a magyar dugó jó",
+"atalakito": false
+},
+"ro": {
+"penznem": "román lej",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"rs": {
+"penznem": "szerb dinár",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"se": {
+"penznem": "svéd korona",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"tr": {
+"penznem": "török líra",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"xk": {
+"penznem": "euró",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"ua": {
+"penznem": "hrivnya",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+},
+"hu": {
+"penznem": "forint",
+"aljzat": "C vagy F dugó (mint itthon)",
+"atalakito": false
+}
+}

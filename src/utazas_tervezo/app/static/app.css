@@ -1,5 +1,5 @@
-:root{--bg:#f3f5f9;--fg:#161b26;--line:#cfd6e3;--mute:#5d677b;--surface:#fff;--accent:#2f6bff;--accent-fg:#fff;--ok:#177a45;--warn:#8a5f00;--warn-bg:#fff4d9;--lock:#e6f5ec;--keret:#838da1}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1118;--fg:#eef1f8;--line:#2c3550;--mute:#98a2b8;--surface:#171c27;--accent:#5b8dff;--accent-fg:#0b1020;--ok:#4fd08a;--warn:#f0b429;--warn-bg:#2b2413;--lock:#14271d;--keret:#6a7694}}
+:root{--bg:#f3f5f9;--fg:#161b26;--line:#cfd6e3;--mute:#586276;--surface:#fff;--accent:#1f5ae0;--accent-fg:#fff;--ok:#157a42;--warn:#805700;--warn-bg:#fff4d9;--lock:#e6f5ec;--keret:#838da1}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1118;--fg:#eef1f8;--line:#2c3550;--mute:#98a2b8;--surface:#171c27;--accent:#6c99ff;--accent-fg:#0b1020;--ok:#38c172;--warn:#f0b429;--warn-bg:#2b2413;--lock:#14271d;--keret:#6a7694}}
 *{box-sizing:border-box}html{font-size:100%;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit}button{cursor:pointer}
@@ -27,7 +27,7 @@ p{margin:4px 0 12px}.m{color:var(--mute);font-size:.875rem}.ok{color:var(--ok);f
 .gomb.fo{background:var(--accent);border-color:var(--accent);color:var(--accent-fg);font-weight:600}
 .gomb[disabled]{opacity:.55;cursor:not-allowed}
 nav.ful{display:flex;flex-wrap:nowrap;position:sticky;top:0;background:var(--bg);padding:8px 0;margin:8px 0;z-index:2}
-nav.ful button{flex:1 1 0;min-width:0;min-height:44px;border:0;background:none;padding:0 1px;border-bottom:3px solid transparent;color:var(--mute);font-size:.875rem;position:relative}
+nav.ful button{flex:1 1 auto;white-space:nowrap;min-width:0;min-height:44px;border:0;background:none;padding:0 1px;border-bottom:3px solid transparent;color:var(--mute);font-size:.875rem;position:relative}
 nav.ful button.kesz::before{content:"✓";position:absolute;top:0;left:0;right:0;font-size:.75rem;line-height:1;color:var(--ok);font-weight:700}
 nav.ful button[aria-selected=true]{color:var(--fg);border-color:var(--accent);font-weight:600}
 @media(max-width:299px){.jegy{grid-template-columns:1fr}.jegy .ar{max-width:none;border-left:0;border-top:2px dashed var(--line);text-align:left}}
@@ -49,3 +49,14 @@ summary{min-height:44px;display:flex;align-items:center;color:var(--accent);curs
 li{margin:6px 0}label.pipa{display:flex;gap:12px;align-items:center;min-height:44px}label.pipa input{width:22px;height:22px;accent-color:var(--accent);flex:none}
 .kartyaszoveg h4{margin:10px 0 4px;font-size:1rem}.kartyaszoveg ul{padding-left:1.2rem;margin:4px 0}
 .csoport{margin:12px 0 4px}label.mezo0{margin:0}.jobbra{text-align:right}
+.idoszak p{margin:2px 0 6px}.idoszak .figy{margin:6px 0}
+.idonap p{margin:4px 0 6px}.retegek{margin:4px 0 6px;padding-left:1.1rem}.retegek li{margin:2px 0}
+.jegy .utsor{display:block;font-size:.875rem;margin-top:4px}.valtozat p{margin:2px 0 4px}.valtozat .figy{margin:6px 0 0}
+.haven{display:inline-flex;align-items:center;min-height:44px;min-width:44px;color:var(--accent);font-weight:600;text-decoration:none;white-space:nowrap}
+.haven:has(+ #vissza:not([hidden])),.haven:not([href]){display:none}
+.szakasz{margin:0 0 10px;padding:0 4px 0 12px;border-left:3px dotted var(--keret)}.szakasz summary{color:var(--fg);gap:10px}
+.varossor>label{flex:1 1 9rem}.varossor>label+label{flex:0 0 5rem}.varossor>button{align-self:flex-end;margin-bottom:10px}
+.osszeg .m{display:block}
+.kaland a{color:var(--accent)}
+label.mezo textarea{width:100%;border:1px solid var(--keret);border-radius:10px;background:var(--surface);padding:10px 12px;font:inherit;color:inherit}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

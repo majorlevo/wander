@@ -10,7 +10,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Mapping, Optional
 
-from .api import BIZTONSAGI, MAX_TORZS, Api, Valasz, hiba_valasz, hostok_env
+from .api import BIZTONSAGI, Api, Valasz, hiba_valasz, hostok_env, torzs_korlat
 from .szolgaltatas import Szolgaltatas
 
 log = logging.getLogger("wander")
@@ -60,7 +60,7 @@ class _Kezelo(BaseHTTPRequestHandler):
                 if not re.fullmatch(r"\d{1,9}", hossz):
                     self._kuld(hiba_valasz(400, "A kérés hossza hibás."))
                     return
-                if int(hossz) > MAX_TORZS:
+                if int(hossz) > torzs_korlat(self.path):
                     self._kuld(hiba_valasz(413, "A kérés túl nagy."))
                     return
                 torzs = self.rfile.read(int(hossz))
@@ -95,6 +95,7 @@ def fut(env: Mapping[str, str], host: str, port: int) -> int:
         print(f"Hiba: a {ADATK_ENV} környezeti változó nincs beállítva (az adatkönyvtár helye).", file=sys.stderr)
         return 2
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
+    env = {"UTAZAS_HAZTARTAS": "~/.local/share/haztartas/haztartas.json", **env}
     szolg = Szolgaltatas(Path(adatk), env=env)
     srv = epit(szolg, host, port)
     a = szolg.allapot()

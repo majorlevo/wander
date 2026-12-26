@@ -158,6 +158,44 @@ def legjobb_ut(valasz: Mapping[str, Any], indulas: Optional[datetime] = None, zo
 
 
 # ---------------------------------------------------------------------------
+# jellemző menetidő (az útvonal-modulhoz): egy hosszabb ablak leggyorsabb útja, várakozás nélkül
+# ---------------------------------------------------------------------------
+JELLEMZO_ABLAK_MP = 12 * 3600
+LEHETETLEN_PERC = 24 * 60
+
+
+def jellemzo_params(a_lat: float, a_lon: float, b_lat: float, b_lon: float, kero: datetime) -> dict:
+    """A kérés paraméterei: csak két pont és egy időpont (zónás `kero`)."""
+    return {"fromPlace": f"{a_lat:.4f},{a_lon:.4f}", "toPlace": f"{b_lat:.4f},{b_lon:.4f}",
+            "time": kero.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "arriveBy": "false",
+            "searchWindow": str(JELLEMZO_ABLAK_MP), "detailedTransfers": "false",
+            "maxPreTransitTime": str(GYALOG_MEGALLOIG_MP), "maxPostTransitTime": str(GYALOG_MEGALLOIG_MP)}
+
+
+def _foldi_utak(valasz: Mapping[str, Any]) -> list:
+    """A válasz útjai repülő nélkül (a Transitousban repülőjárat is lehet)."""
+    zona = ZoneInfo("Europe/Budapest")
+    nyers = list(valasz.get("itineraries") or []) + list(valasz.get("direct") or [])
+    ki = [_ut_epit(it, None, zona) for it in nyers
+          if not any(str(l.get("mode", "")).upper() == "AIRPLANE" for l in it.get("legs") or [])]
+    return [u for u in ki if u and u.perc <= LEHETETLEN_PERC]
+
+
+def leggyorsabb(valasz: Mapping[str, Any]) -> Optional[tuple]:
+    """(perc, járművek leírása) az ablak leggyorsabb útjára; None, ha nincs út. Árat a Transitous nem ad."""
+    utak = _foldi_utak(valasz)
+    if not utak:
+        return None
+    u = min(utak, key=lambda u: (u.perc, u.leiras))
+    return u.perc, "gyalog" if u.gyalog else u.leiras.rsplit(", ", 1)[0]
+
+
+def elso_indulas(valasz: Mapping[str, Any]) -> Optional[datetime]:
+    """A legkorábbi induló jármű ideje (zónás); None, ha nincs."""
+    return min((u.indulas for u in _foldi_utak(valasz) if not u.gyalog), default=None)
+
+
+# ---------------------------------------------------------------------------
 # lekérés és adapter
 # ---------------------------------------------------------------------------
 def _becsles(a: Optional[napiterv.Hely], b: napiterv.Hely, alap: napiterv.Utido) -> tuple:

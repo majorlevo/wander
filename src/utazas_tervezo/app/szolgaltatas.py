@@ -15,6 +15,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import sqlite3
 import threading
 from datetime import date, datetime, timedelta
 from importlib import resources
@@ -25,28 +26,32 @@ from zoneinfo import ZoneInfo
 from home_common.cache import Cache, CachedFetcher
 from home_common.fetch import DailyCounter, FetchError, Fetcher, QuotaExceeded, Source, format_ts, utc_now
 
-from .. import CELIAC_DISCLAIMER, TRANSLATION_NOTICE_HU, __version__, kisherceg, linkek, napiterv, packing, pontozas
+from .. import CELIAC_DISCLAIMER, TRANSLATION_NOTICE_HU, __version__, haztartas, idonezet, kisherceg, linkek, napiterv, packing, pontozas, ruha, szabadsag, utvonal
 from ..cards import get_card
-from ..forras import helyek as hy, kozlekedes as koz, lekerok as lk, serpapi as sp
+from ..forras import elorejelzes as ej, helyek as hy, kozlekedes as koz, lekerok as lk, serpapi as sp
 from ..models import TripSpec
 from ..tarolo import Tarolo
+from .foglalas_ut import FoglalasMixin
+from .folyam_ut import FolyamMixin
+from .kaland_ut import KalandMixin
+from .korut_ut import KorutMixin
+from .naptar_ut import NaptarMixin
+from .kozos import (BUDAPEST, MAX_UT_NAP, Hiba, NincsMeg, _D, _datum, _datumido, _egesz, _hh_perc, _hhmm, _https, _perc,
+                    _perc_hhmm, _szoveg, _telefon, repter)
 
 ADATK_ENV = "UTAZAS_ADATKONYVTAR"
 HOMERSEKLET_ENV = "UTAZAS_HOMERSEKLET"
 KISHERCEG_ENV = kisherceg.KATALOGUS_ENV
 MELEG_ETEL = frozenset({"restaurant", "fast_food", "pub", "food_court"})
-BUDAPEST = "Europe/Budapest"
 RESZEK = ("ut", "szallas", "napok")
 TEMPOK = ("laza", "kozepes", "feszes")
-MAX_UT_NAP = 21
 ATSZAMOLT_TRANSIT_KORLAT = 10  # egy terv legfeljebb ennyi Transitous-kérést indíthat (a két reptéri út felett); a többi becslés
 UJRATERVEZES = 3
 KISZALLAS = 30  # perc a leszállástól a repülőtér kijáratáig
 CSOMAG_LE = 15  # perc a szálláson, mielőtt az első program indul
+FOLDI_RAHAGYAS = 30  # perc: ennyivel a vonat vagy busz indulása előtt ér véget a nap
 JELOLT_NAPONTA = {"laza": 6, "kozepes": 9, "feszes": 13}  # ennyi legismertebb hely kerül szóba; a többi csak ötlet
 OTLET_MAX = 12
-_DT = re.compile(r"^\d{4}-\d\d-\d\dT\d\d:\d\d$")
-_D = re.compile(r"^\d{4}-\d\d-\d\d$")
 _IATA = re.compile(r"^[A-Z]{3}$")
 _AZON = re.compile(r"^[A-Za-z0-9_.:-]{1,48}$")
 ETEL_TIPUSOK = frozenset({"restaurant", "cafe", "fast_food", "pub", "food_court", "bistro", "ice_cream"})
@@ -57,84 +62,11 @@ BOLT_SZAVAK = {"pl": ("antykwariat", "księgarnia"), "de": ("antiquariat", "buch
                "it": ("libreria antiquaria", "libreria")}
 ALAP_BOLT_SZAVAK = ("antiquarian bookshop", "bookstore")
 ARANY_NELKUL = 10 ** 9
+POGGYASZ = {"FR": ("Ryanair", "40×30×20 cm", "https://www.ryanair.com/"), "W4": ("Wizz Air", "40×30×20 cm", "https://wizzair.com/"),
+            "W6": ("Wizz Air", "40×30×20 cm", "https://wizzair.com/")}
 
 
-class Hiba(Exception):
-    """Hiba a hívó felé: `status` HTTP-állapot, `uzenet` érthető magyar mondat (személyes adat nélkül)."""
-    status = 400
-
-    def __init__(self, uzenet: str, status: Optional[int] = None) -> None:
-        super().__init__(uzenet)
-        self.uzenet = uzenet
-        if status is not None:
-            self.status = status
-
-
-class NincsMeg(Hiba):
-    status = 404
-
-
-def _hhmm(perc: int) -> str:
-    return f"{perc // 60:02d}:{perc % 60:02d}"
-
-
-def _perc(ido: str) -> int:
-    return int(ido[11:13]) * 60 + int(ido[14:16])
-
-
-def _hh_perc(szoveg: Any) -> Optional[int]:
-    if isinstance(szoveg, str) and re.fullmatch(r"([01]\d|2[0-3]):[0-5]\d", szoveg):
-        return int(szoveg[:2]) * 60 + int(szoveg[3:5])
-    return None
-
-
-def _datum(szoveg: Any) -> Optional[date]:
-    if isinstance(szoveg, str) and _D.match(szoveg):
-        try:
-            return date.fromisoformat(szoveg)
-        except ValueError:
-            return None
-    return None
-
-
-def _datumido(szoveg: Any) -> Optional[datetime]:
-    if isinstance(szoveg, str) and _DT.match(szoveg):
-        try:
-            return datetime.fromisoformat(szoveg)
-        except ValueError:
-            return None
-    return None
-
-
-def _https(url: Any) -> Optional[str]:
-    return url if isinstance(url, str) and url.startswith("https://") and len(url) <= 500 and url.isascii() \
-        and not any(c.isspace() for c in url) else None
-
-
-def _szoveg(x: Any, max_hossz: int, mezo: str, kotelezo: bool = False) -> Optional[str]:
-    if x is None or x == "":
-        if kotelezo:
-            raise Hiba(f"A(z) {mezo} megadása kötelező.")
-        return None
-    if not isinstance(x, str):
-        raise Hiba(f"A(z) {mezo} szöveg legyen.")
-    x = " ".join(x.split())
-    if not x and kotelezo:
-        raise Hiba(f"A(z) {mezo} megadása kötelező.")
-    if len(x) > max_hossz:
-        raise Hiba(f"A(z) {mezo} legfeljebb {max_hossz} karakter lehet.")
-    return x or None
-
-
-def _egesz(x: Any, mezo: str, lo: int, hi: int) -> int:
-    if isinstance(x, str) and re.fullmatch(r"\s*\d[\d\s.]*(Ft)?\s*", x, re.IGNORECASE):
-        x = int(re.sub(r"[\s.]|Ft", "", x, flags=re.IGNORECASE))
-    if isinstance(x, bool) or not isinstance(x, int) or not lo <= x <= hi:
-        raise Hiba(f"A(z) {mezo} számmal legyen megadva ({lo}–{hi}).")
-    return x
-
-
-class Szolgaltatas:
+class Szolgaltatas(NaptarMixin, FolyamMixin, FoglalasMixin, KalandMixin, KorutMixin):
     def __init__(self, adatk: "str | Path", *, env: Optional[Mapping[str, str]] = None,
                  ora: Callable[[], datetime] = utc_now, transport: Any = None, fetcher_kw: Optional[Mapping] = None,
                  katalogus: Optional[Sequence[Mapping]] = None, homerseklet: Optional[Callable[[str, int], Optional[float]]] = None) -> None:
@@ -151,19 +83,27 @@ class Szolgaltatas:
         except sp.NincsKulcs:
             self.kulcs = None
         self.radar_url = lk.radar_url_env(self.env)
+        self.radar_link = _https(self.env.get("UTAZAS_RADAR_LINK"))  # ahová a telefon megy: itthoni és távoli cím
+        self.radar_link_tavoli = _https(self.env.get("UTAZAS_RADAR_LINK_TAVOLI"))
         self.elerhetoseg = (self.env.get(koz.ELERHETOSEG_KORNYEZETI_VALTOZO) or "").strip() or None
         self.sp_forras = sp.forras(self.adatk / "serpapi-havi-szamlalo.json", ora=ora)
         kw = dict(fetcher_kw or {})
         if transport is not None:
             kw["transport"] = transport
         kw.setdefault("now", ora)
-        forrasok = {**lk.forrasok(self.adatk, radar_url=self.radar_url, ora=ora), sp.FORRAS_ID: self.sp_forras}
+        forrasok = {**lk.forrasok(self.adatk, radar_url=self.radar_url, ora=ora), sp.FORRAS_ID: self.sp_forras,
+                    **ej.forrasok(self.adatk, ora=ora)}
         self.fetcher = Fetcher(f"utazas-tervezo/{__version__}", forrasok, **kw)
+        self.terkep = utvonal.Terkep(self.varosok)
         self.kozl_fetcher: Optional[Fetcher] = None
+        self.utv_fetcher: Optional[Fetcher] = None
         ugynok = koz.ugynok(self.elerhetoseg)
         if ugynok:
             kvota = DailyCounter(self.adatk / "keretek" / "transitous.json", koz.NAPI_KORLAT, clock=ora)
-            self.kozl_fetcher = Fetcher(ugynok, {koz.FORRAS_ID: Source(koz.FORRAS_ID, koz.ALAP_URL, quota=kvota)}, **kw)
+            forras = {koz.FORRAS_ID: Source(koz.FORRAS_ID, koz.ALAP_URL, quota=kvota)}
+            self.kozl_fetcher = Fetcher(ugynok, forras, **kw)
+            # az útvonalhoz: ne lógjon a kattintás, és a hosszú utak válasza nagy lehet
+            self.utv_fetcher = Fetcher(ugynok, forras, **{**kw, "timeout_s": 8.0, "retries": 0, "max_bytes": 15_000_000})
         self._t = threading.local()
 
     # -- erőforrások (szálanként, lustán) ----------------------------------------------
@@ -177,6 +117,8 @@ class Szolgaltatas:
             r.cache = Cache(self.adatk / "gyorsitotar.sqlite", ttl_s=24 * 3600, clock=self.ora)
             cf = CachedFetcher(self.fetcher, r.cache, stale_if_error=True)
             r.lek = lk.Lekerok(cf, radar_url=self.radar_url)
+            r.ido = ej.Idojaras(cf, r.cache, ora=self.ora)
+            r.ido_tarolt = ej.Idojaras(cf, r.cache, csak_tarolt=True, ora=self.ora)
             r.kliens = sp.Kliens(self.fetcher, r.cache, self.kulcs) if self.kulcs else None
             r.kozl = koz.Kozlekedes(CachedFetcher(self.kozl_fetcher, r.cache, stale_if_error=True) if self.kozl_fetcher else None,
                                     elerhetoseg_szoveg=self.elerhetoseg)
@@ -192,7 +134,21 @@ class Szolgaltatas:
         if r is not None:
             r.tarolo.close()
             r.cache.close()
+            if getattr(r, "menet", None) is not None:
+                r.menet.close()
             self._t.r = None
+
+    def _menet(self) -> "utvonal.Menetidok":
+        r = self._r()
+        if getattr(r, "menet", None) is None:
+            r.menet = utvonal.Menetidok(self.adatk / utvonal.ADATFAJL, ora=self.ora)
+        return r.menet
+
+    def _menetek(self) -> dict:
+        try:
+            return self._menet().mind()
+        except (sqlite3.Error, OSError):  # sérült menetidő-fájl ne vigye el az ötleteket
+            return {}
 
     # -- közös segédek ------------------------------------------------------------------
     def ma(self) -> date:
@@ -236,15 +192,20 @@ class Szolgaltatas:
         fok = self.fok(a.cel, int(a.oi[5:7]))
         if fok is not None:  # hiányzó hőmérséklet: a mező kimarad
             d["fok"] = fok
+        ut_ido = utvonal.kartya(self.terkep, self._menetek(), a)
+        if ut_ido:
+            d["ut_ido"] = ut_ido
         return d
 
-    def otletek(self, *, ho: int = 0, ej: int = 0, max_ar: Optional[int] = None, fok: float = 0, rend: str = "arany",
+    def otletek(self, *, tol: str = "", ig: str = "", ho: int = 0, ej: int = 0, max_ar: Optional[int] = None, fok: float = 0, rend: str = "arany",
                 limit: int = 30) -> dict:
         ma = self.ma()
         lista = []
         for a in pontozas.egyesit(self.tarolo.ajanlatok(ma=ma.isoformat())):
             d = self._aj_dict(a)
             if ho and int(a.oi[5:7]) != ho:
+                continue
+            if tol and a.oi[:10] < tol or ig and a.vi[:10] > ig:
                 continue
             if ej == 2 and a.ejszaka > 3 or ej == 4 and a.ejszaka < 4:
                 continue
@@ -264,7 +225,36 @@ class Szolgaltatas:
             lista.sort(key=lambda d: (d["ar"] if d["ar"] is not None else ARANY_NELKUL, d["cel"], d["oi"]))
         else:
             lista.sort(key=arany)
-        return {"ma": ma.isoformat(), "db": len(lista), "utak": lista[:limit], "levagva": len(lista) > limit}
+        foldon = [{**x, "orszag": self.varosok[x["iata"]]["orszag"]} for x in utvonal.foldon(self.terkep, self._menetek())]
+        return {"ma": ma.isoformat(), "db": len(lista), "utak": lista[:limit], "levagva": len(lista) > limit, "foldon": foldon}
+
+    def hogyan(self, cel: str) -> dict:
+        """Az összes mód egy célvárosba egymás mellett. A hiányzó menetidőkből pár kérést indít (részeredmény lehet)."""
+        if not _IATA.match(cel or "") or cel not in self.varosok:
+            raise Hiba("Válassz várost a listából.")
+        ma, t = self.ma(), self.terkep
+        kod = t.varos_kod[cel]
+        ajanlatok = pontozas.egyesit(self.tarolo.ajanlatok(ma=ma.isoformat()))
+        tar = self._menet()
+        parok = utvonal.hianyzo_parok(t, kod, ajanlatok)
+        uzenet = None
+        if self.utv_fetcher is None:
+            uzenet = "A menetrend-lekérés ki van kapcsolva."
+        else:  # késői érkezés a közvetlen gépnél: konkrét időpontra is rákérdezünk
+            keso = []
+            for k in t.repterek(kod):
+                a = utvonal.valaszt_ajanlatot([x for x in ajanlatok if x.cel == k])
+                if a is not None and utvonal.keson(a.oe):
+                    keso.append((utvonal.erkezo(t, k, kod), a.oe, self.varosok[k]["zona"]))
+            uzenet = utvonal.kattintas(self.utv_fetcher, tar, t, parok, ma, keso)
+        van = tar.mind()
+        lista = sorted(utvonal.pareto(utvonal.valtozatok(t, van, kod, ajanlatok)),
+                       key=lambda x: (x.ido is None, x.ido or 0, x.hiany is not None, x.ar))
+        return {"cel": cel, "varos": t.nev(kod),
+                "valtozatok": [{**x.adat, "mod": x.mod, "ido": x.ido, "ar": None if x.mod == "fold" else x.ar,
+                                "vonatjegy": x.hiany is not None, "ora": None if x.ora is None else round(x.ora),
+                                "ejszaka": x.ejszaka} for x in lista],
+                "hianyzik": sum(k not in van for k in parok), "uzenet": uzenet}
 
     def hetiharom(self) -> dict:
         ma = self.ma()
@@ -299,8 +289,65 @@ class Szolgaltatas:
         return {"cel": cel, "varos": v["nev"] if v else None,
                 "idoszakok": [{**self._aj_dict(a), "het": het, "kulonbseg": a.ar - legolcsobb} for het, a in sor], "db": len(sor)}
 
+    # -- szabadságtervező ------------------------------------------------------------------
+    def szabadsag(self, *, nap: int = 20, hosszu: int = 1, kellemes: bool = True) -> dict:
+        """A csomagban tárolt naptárból és szünetadatból; internetet nem hív. Az ismert ajánlat csak tájékoztatás."""
+        gyoker = resources.files("utazas_tervezo")
+        nyers = json.loads(gyoker.joinpath("munkanaptar.json").read_text(encoding="utf-8"))
+        szun = json.loads(gyoker.joinpath("szunetek.json").read_text(encoding="utf-8"))
+        n, tomeg, ma = szabadsag.naptar(nyers), szabadsag.Tomeg(szun), self.ma()
+        ajanlatok = [a for a in pontozas.egyesit(self.tarolo.ajanlatok(ma=ma.isoformat()))
+                     if a.ar is not None and a.ejszaka >= 2]
+
+        def kifejt(p: szabadsag.Idoszak) -> dict:
+            pct, hiany = tomeg.idoszak(p)
+            tol, ig = p.kezdet.isoformat(), p.veg.isoformat()
+            d = {"kezdet": tol, "veg": ig, "osszes": p.osszes, "kivett": [x.isoformat() for x in p.kivett],
+                 "szorzo": round(p.szorzo, 2), "unnepek": szabadsag.hetkoznapi_unnepek(n, p),
+                 "tomeg": {"fokozat": szabadsag.fokozat(pct), "szazalek": pct, "hianyzo": list(hiany)}}
+            jok = [a for a in ajanlatok if tol <= a.oi[:10] and a.vi[:10] <= ig]
+            if jok:
+                a = min(jok, key=lambda a: (a.ar, a.oi, a.cel))
+                v = self.varos(a.cel)
+                d["ajanlat"] = {"varos": v["nev"] if v else a.varos, "oi": a.oi, "vi": a.vi, "ar": a.ar, "lekerve": a.lekerve}
+            return d
+
+        terv = szabadsag.eves_terv(n, tomeg, ma, nap, hosszu, kellemes)
+        felhasznalt = sum(len(p.kivett) for p in terv)
+        return {"ma": ma.isoformat(), "ev": n.ev, "nap": nap, "hosszu": hosszu, "kellemes": kellemes,
+                "hosszu_kapott": sum(p.osszes >= szabadsag.HOSSZU_NAP[0] for p in terv),
+                "felhasznalt": felhasznalt, "maradek": nap - felhasznalt,
+                "pihenonap": sum(p.osszes for p in terv), "terv": [kifejt(p) for p in terv],
+                "idoszakok": [kifejt(p) for p in szabadsag.legjobb(n, tomeg, ma)],
+                "munkarend_megjelent": bool(nyers.get("munkarend_megjelent")),
+                "bizonytalan": [d.isoformat() for d in sorted(n.ellenorizendo)],
+                "nincs_adat": list(szun.get("nincs_adat", [])),
+                "forras": {"szunetek": szun.get("forras"), "licenc": szun.get("licenc"), "lekerve": szun.get("lekerve")}}
+
     # -- személyek ---------------------------------------------------------------------------
+    def _haztartas_szinkron(self) -> "tuple[list[int], bool]":
+        """A háztartás tagjai a mentett személyek közé kerülnek (név szerint); a gluténmentes jelölést csak szigorítja.
+        (tagok azonosítói, hibás-e a fájl)."""
+        tagok, hibas = haztartas.olvas(self.env)
+        t = self.tarolo
+        nevek = {u["nev"].casefold(): u for u in t.utasok()}
+        idk = []
+        for tag in tagok:
+            u = nevek.get(tag["nev"].casefold())
+            if u is None:
+                idk.append(t.utas_hozzaad(tag["nev"], gluten=tag["gm"]))
+                continue
+            if tag["gm"] and not u["gluten"]:
+                t.utas_gluten(u["id"], True)
+            idk.append(u["id"])
+        return idk, hibas
+
+    def _alap_utasok(self) -> list[int]:
+        idk, hibas = self._haztartas_szinkron()
+        return idk or ([u["id"] for u in self.tarolo.utasok()] if hibas else [])
+
     def szemelyek(self) -> dict:
+        self._haztartas_szinkron()
         return {"szemelyek": [{"id": u["id"], "nev": u["nev"], "eletkor": u["eletkor"],
                                "gluten": None if u["gluten"] is None else bool(u["gluten"]), "tempo": u["tempo"]}
                               for u in self.tarolo.utasok()]}
@@ -342,9 +389,11 @@ class Szolgaltatas:
         return sorted(set(idk))
 
     def ut_letrehoz(self, adat: Mapping) -> dict:
-        idk = self._utasok_ellenoriz(adat.get("utasok"))
+        idk = self._utasok_ellenoriz(adat.get("utasok")) or self._alap_utasok()
         t = self.tarolo
         ma_ido = format_ts(self.ora())
+        if "megallok" in adat:
+            return self.korut_letrehoz(adat, idk)
         if isinstance(adat.get("ajanlat"), Mapping):
             k = adat["ajanlat"]
             cel, oi, vi = k.get("cel"), k.get("oi"), k.get("vi")
@@ -355,8 +404,19 @@ class Szolgaltatas:
                 raise NincsMeg("Ez az ajánlat már nincs a tárolóban.")
             a = pontozas.egyesit(tal)[0]
             v = self.varos(a.cel)
-            van = next((u for u in t.utak() if u["cel"] == a.cel and u["kezdet"] == (a.oe or a.oi)[:10] and u["veg"] == a.vi[:10]), None)
+            elonezet = adat.get("elonezet") is True
+            ugyanaz = lambda u: u["cel"] == a.cel and u["kezdet"] == (a.oe or a.oi)[:10] and u["veg"] == a.vi[:10]  # noqa: E731
+            van = next((u for u in t.utak() if ugyanaz(u)), None)
             if van is not None:  # ugyanarra az útra nem készül második: a meglévő nyílik meg
+                return self.ut_reszletek(van["id"])
+            van = next((u for u in t.elonezetek() if ugyanaz(u)), None)
+            if van is not None:  # a korábbi előnézet nyílik meg, a mostani árral és társasággal
+                for e in t.elemek(van["id"]):
+                    if e["tipus"] == "utazas" and not e["rogzitett"] and a.ar is not None and e["ar"] != a.ar:
+                        t.ar_frissit(e["id"], a.ar, a.lekerve)
+                t.utasok_beallit(van["id"], idk)
+                if not elonezet:
+                    t.ut_ment(van["id"])
                 return self.ut_reszletek(van["id"])
             ut_id = t.ut_letrehoz(v["nev"] if v else a.varos, a.cel, (a.oe or a.oi)[:10], a.vi[:10])
             jarat = {"oi": a.oi, "oe": a.oe, "vi": a.vi, "ve": a.ve, "jaratok": list(a.jaratok),
@@ -378,6 +438,9 @@ class Szolgaltatas:
                 raise Hiba("A hazaindulás legyen az érkezés után.")
             if (haza.date() - erk.date()).days > MAX_UT_NAP:
                 raise Hiba(f"Legfeljebb {MAX_UT_NAP} napos utat tervezek.")
+            van = next((u for u in t.utak() if u["cel"] == cel and u["kezdet"] == erk.date().isoformat() and u["veg"] == haza.date().isoformat()), None)
+            if van is not None:  # ugyanaz az út kétszer: a meglévő nyílik meg
+                return self.ut_reszletek(van["id"])
             ut_id = t.ut_letrehoz(v["nev"], cel, erk.date().isoformat(), haza.date().isoformat())
             jarat = {"oi": adat["erkezes"], "oe": adat["erkezes"], "vi": adat["hazaindulas"], "ve": None, "jaratok": [None, None],
                      "legitarsasag": None, "penznem": None, "kezi": True}
@@ -388,6 +451,8 @@ class Szolgaltatas:
                 self._szallas_rogzit(ut_id, sz, ma_ido)
         t.megkotes_allit(ut_id, "jarat", json.dumps(jarat, ensure_ascii=False))
         t.utasok_beallit(ut_id, idk)
+        if adat.get("elonezet") is True and isinstance(adat.get("ajanlat"), Mapping):  # a kézi jegy megadása már mentés
+            t.ut_elonezetbe(ut_id)
         return self.ut_reszletek(ut_id)
 
     def _jarat(self, mk: Mapping[str, str]) -> dict:
@@ -396,14 +461,40 @@ class Szolgaltatas:
         except ValueError:
             return {}
 
-    def _ut_alap(self, ut_id: int) -> dict:
-        """Az út nyers adatai: út-sor, állapot, járat, elemek, város, utasok."""
+    def _ut_alap(self, ut_id: int, megallo: Optional[int] = None) -> dict:
+        """Az út nyers adatai: út-sor, állapot, járat, elemek, város, utasok. Körútnál egy megálló látszat-útja (a megadott,
+        különben a mai vagy az első); a teljes körút: `_ut_egesz`."""
+        a = self._ut_egesz(ut_id)
+        return self._megallo_alap(a, megallo) if len(a["megallok"]) > 1 else a
+
+    def _ut_egesz(self, ut_id: int) -> dict:
         ut = self._ut_vagy_404(ut_id)
         mk = self.tarolo.megkotesek(ut_id)
         elemek = self.tarolo.elemek(ut_id)
         utasok = self.tarolo.ut_utasai(ut_id)
         return {"ut": ut, "mk": mk, "jarat": self._jarat(mk), "elemek": elemek, "varos": self.varos(ut["cel"]),
-                "utasok": utasok, "fo": max(1, len(utasok))}
+                "utasok": utasok, "fo": max(1, len(utasok)), "megallok": self.tarolo.megallok(ut_id)}
+
+    def _gm_kell(self, idk: Sequence[int]) -> bool:
+        _, hibas = haztartas.olvas(self.env)
+        return haztartas.gm_kell(hibas, [self.tarolo.utas(i) for i in idk])
+
+    def _tudnivalo(self, v: Mapping, legitarsasag: Optional[str]) -> dict:
+        """Pénznem, aljzat és a díjmentes kis táska mérete: rögzített táblából, nem lekérésből."""
+        o = json.loads(resources.files("utazas_tervezo").joinpath("orszagok.json").read_text(encoding="utf-8")).get(v.get("cc") or "")
+        ki = dict(o or {})
+        t = POGGYASZ.get(legitarsasag or "")
+        if t:
+            ki["poggyasz"] = {"legitarsasag": t[0], "meret": t[1], "link": t[2]}
+        return ki
+
+    def _utkozesek(self, ut: Mapping) -> list[dict]:
+        """A többi mentett út, amelynek a napjai ezzel átfednek (ugyanaz a város is jelölve)."""
+        if not (ut["kezdet"] and ut["veg"]):
+            return []
+        return [{"id": u["id"], "cim": u["cim"], "kezdet": u["kezdet"], "veg": u["veg"], "ugyanaz": u["cel"] == ut["cel"]}
+                for u in self.tarolo.utak() if u["id"] != ut["id"] and u["kezdet"] and u["veg"]
+                and u["kezdet"] < ut["veg"] and ut["kezdet"] < u["veg"]]
 
     def _tempo(self, alap: Mapping) -> str:
         t = alap["mk"].get("tempo")
@@ -413,7 +504,11 @@ class Szolgaltatas:
         return min(sz, key=TEMPOK.index) if sz else "kozepes"
 
     def ut_reszletek(self, ut_id: int) -> dict:
-        a = self._ut_alap(ut_id)
+        a = self._ut_egesz(ut_id)
+        if len(a["megallok"]) > 1:
+            d = self.korut_reszletek(a)
+            d.update({"teendok": self.teendok(a["ut"], a["utasok"]), "utkozes": self._utkozesek(a["ut"]), "gm_utas": self._gm_kell(a["utasok"]), "megyunk": a["mk"].get("megyunk") == "1"})
+            return d
         ut, j, v, mk, fo = a["ut"], a["jarat"], a["varos"], a["mk"], a["fo"]
         utaz = next((e for e in a["elemek"] if e["tipus"] == "utazas"), None)
         szall = next((e for e in reversed(a["elemek"]) if e["tipus"] == "szallas"), None)
@@ -445,7 +540,7 @@ class Szolgaltatas:
                     antik.append({"azon": kulcs[6:], **json.loads(ertek)})
                 except ValueError:
                     continue
-        d = {"id": ut["id"], "cim": ut["cim"], "cel": ut["cel"], "orszag": (v or {}).get("orszag"), "zona": (v or {}).get("zona", BUDAPEST),
+        d = {"teendok": self.teendok(a["ut"], a["utasok"]), "megyunk": mk.get("megyunk") == "1", "elonezet": bool(ut["elonezet"]), "id": ut["id"], "cim": ut["cim"], "cel": ut["cel"], "orszag": (v or {}).get("orszag"), "zona": (v or {}).get("zona", BUDAPEST),
              "kezdet": ut["kezdet"], "veg": ut["veg"], "oi": j.get("oi"), "oe": oe, "vi": vi, "ve": j.get("ve"),
              "jaratok": j.get("jaratok"), "legitarsasag": j.get("legitarsasag"), "kezi": bool(j.get("kezi")),
              "ejszaka": (date.fromisoformat(ki) - date.fromisoformat(be)).days if be and ki else None,
@@ -457,10 +552,17 @@ class Szolgaltatas:
                         "ismeretlen_ar": ismeretlen, "fo": fo},
              "keret": self.keret()}
         if v and be:
-            d["linkek"] = linkek.mind(ut["cel"], hely, be, ki, fo)
+            d["linkek"] = linkek.mind(repter(v, ut["cel"]), hely, be, ki, fo)
+        if v and self.radar_link:
+            d["radar_link"] = linkek.radar(self.radar_link, hely)
+            d["radar_link_tavoli"] = linkek.radar(self.radar_link_tavoli, hely)
         fok = self.fok(ut["cel"], int(be[5:7])) if ut["cel"] and be else None
         if fok is not None:
             d["fok"] = fok
+        if v:
+            d["tudnivalo"] = self._tudnivalo(v, j.get("legitarsasag"))
+        d["utkozes"] = self._utkozesek(ut)
+        d["gm_utas"] = self._gm_kell(a["utasok"])
         return d
 
     def utak(self) -> dict:
@@ -471,7 +573,19 @@ class Szolgaltatas:
             ma = self.ora().astimezone(zona).date().isoformat()
             ki.append({"id": u["id"], "cim": u["cim"], "cel": u["cel"], "kezdet": u["kezdet"], "veg": u["veg"], "zona": (v or {}).get("zona", BUDAPEST),
                        "ma_van": bool(u["kezdet"] and u["veg"] and u["kezdet"] <= ma <= u["veg"]), "elmult": bool(u["veg"] and u["veg"] < ma)})
-        return {"utak": ki}
+        eltett = [{k: u[k] for k in ("id", "cim", "kezdet", "veg")} for u in self.tarolo.eltett_utak()]
+        return {"utak": ki, "eltett": eltett}
+
+    def ut_ment(self, ut_id: int) -> dict:
+        self._ut_vagy_404(ut_id)
+        self.tarolo.ut_ment(ut_id)
+        return self.ut_reszletek(ut_id)
+
+    def ut_visszahoz(self, ut_id: int) -> dict:
+        if not any(u["id"] == ut_id for u in self.tarolo.eltett_utak()):
+            raise NincsMeg("Nincs ilyen eltett út.")
+        self.tarolo.ut_visszahoz(ut_id)
+        return self.utak()
 
     def ut_archival(self, ut_id: int) -> dict:
         self._ut_vagy_404(ut_id)
@@ -479,7 +593,7 @@ class Szolgaltatas:
         return self.utak()
 
     # -- választás, fix program, utasok, csomag ---------------------------------------------------
-    def _szallas_rogzit(self, ut_id: int, adat: Mapping, most: str) -> None:
+    def _szallas_rogzit(self, ut_id: int, adat: Mapping, most: str, megallo: Optional[dict] = None) -> None:
         ar = _egesz(adat.get("ar"), "teljes ár", 100, 99_999_999) if adat.get("ar") not in (None, "") else None
         if ar is None:
             raise Hiba("Írd be a teljes árat számmal, például 60000.")
@@ -491,20 +605,43 @@ class Szolgaltatas:
         ar_ideje = adat.get("ar_ideje") if forras == "booking" and isinstance(adat.get("ar_ideje"), str) \
             and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", adat["ar_ideje"]) else most
         t = self.tarolo
+        megallo = megallo or (t.megallok(ut_id) or [None])[0]
         for e in t.elemek(ut_id):
-            if e["tipus"] == "szallas":
+            if e["tipus"] == "szallas" and (megallo is None or e["megallo_id"] == megallo["id"]):
                 t.archivald("elem", e["id"])
         eid = t.elem_hozzaad(ut_id, "szallas", nev, ar=ar, ar_ideje=ar_ideje, forras=forras, link=link or None)
         t.rogzit(eid, True)
+        if megallo:
+            t.elem_allit(eid, megallo_id=megallo["id"])
+        self._szallas_hely_ment(ut_id, eid, adat, megallo)
+
+    def _szallas_hely_ment(self, ut_id: int, elem_id: int, adat: Mapping, megallo: Optional[dict] = None) -> None:
+        """A szállás helye: koordinátából (javaslat), különben a megadott címből. Ha egyik sincs, a központ marad."""
+        v = self.varos(megallo["cel"] if megallo else self.tarolo.ut(ut_id)["cel"])
+        if v is None:
+            return
+        cim = _szoveg(adat.get("cim"), 200, "cím")
+        lat, lon = adat.get("lat"), adat.get("lon")
+        pont = None
+        if all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in (lat, lon)) and -90 <= lat <= 90 and -180 <= lon <= 180:
+            pont = (float(lat), float(lon))
+        elif cim:
+            pont = self._cim_hely(cim, v)
+        if pont:
+            self.tarolo.megkotes_allit(ut_id, f"szallashely:{elem_id}", json.dumps({"lat": pont[0], "lon": pont[1], "cim": cim}, ensure_ascii=False))
 
     def valaszt(self, ut_id: int, adat: Mapping) -> dict:
-        a = self._ut_alap(ut_id)
         t = self.tarolo
         resz, igen = adat.get("resz"), adat.get("igen", True)
+        a = self._ut_alap(ut_id, adat.get("megallo") if isinstance(adat.get("megallo"), int) else None)
         if not isinstance(igen, bool):
             raise Hiba("Az igen/nem érték hibás.")
         most = format_ts(self.ora())
-        if resz == "ut":
+        if resz == "megyunk":
+            self.megyunk_allit(ut_id, igen)
+        elif resz == "szakasz":
+            self.szakasz_valaszt(self._ut_egesz(ut_id), adat, igen)
+        elif resz == "ut":
             utaz = next((e for e in a["elemek"] if e["tipus"] == "utazas"), None)
             if utaz is None:
                 raise NincsMeg("Ehhez az úthoz nincs utazás-elem.")
@@ -527,7 +664,7 @@ class Szolgaltatas:
             t.rogzit(utaz["id"], igen)
         elif resz == "szallas":
             if igen:
-                self._szallas_rogzit(ut_id, adat, most)
+                self._szallas_rogzit(ut_id, adat, most, a.get("megallo"))
             else:
                 for e in a["elemek"]:
                     if e["tipus"] == "szallas":
@@ -557,10 +694,15 @@ class Szolgaltatas:
             t.megkotes_allit(ut_id, f"megvan:{azon}", "1" if igen else None)
         else:
             raise Hiba("Ismeretlen rész.")
+        if igen or adat.get("oe"):  # az első valódi választás (vagy a pontos jegyidő megadása) menti az utat
+            t.ut_ment(ut_id)
         return self.ut_reszletek(ut_id)
 
     def fix_hozzaad(self, ut_id: int, adat: Mapping) -> dict:
-        a = self._ut_alap(ut_id)
+        a = self._ut_egesz(ut_id)
+        if len(a["megallok"]) > 1:  # a nap megállója dönti el, mikor érkezünk és indulunk
+            jok = [m for m in a["megallok"] if m["tol"] <= str(adat.get("nap")) <= m["ig"]]
+            a = {**self._megallo_alap(a, (jok or a["megallok"])[-1]["id"]), "ut": a["ut"]}
         nev = _szoveg(adat.get("nev"), 80, "program neve") or "Fix program"
         nap = _datum(adat.get("nap"))
         k, v = _hh_perc(adat.get("kezd")), _hh_perc(adat.get("veg"))
@@ -582,10 +724,11 @@ class Szolgaltatas:
                 raise Hiba("Ekkorra már van fix programod.")
         self.tarolo.elem_hozzaad(ut_id, "program", nev, kezdet=f"{nap.isoformat()}T{_hhmm(k)}", veg=f"{nap.isoformat()}T{_hhmm(v)}",
                                        rogzitett=True, forras="fix")
+        self.tarolo.ut_ment(ut_id)
         return self.ut_reszletek(ut_id)
 
     def fix_ki(self, ut_id: int, elem_id: int) -> dict:
-        a = self._ut_alap(ut_id)
+        a = self._ut_egesz(ut_id)
         e = next((e for e in a["elemek"] if e["id"] == elem_id and e["tipus"] == "program" and e["rogzitett"]), None)
         if e is None:
             raise NincsMeg("Nincs ilyen fix program.")
@@ -599,19 +742,32 @@ class Szolgaltatas:
         return self.ut_reszletek(ut_id)
 
     def csomag_lista(self, ut_id: int) -> dict:
-        a = self._ut_alap(ut_id)
+        a = self._ut_egesz(ut_id)
         ut = a["ut"]
         elso, utolso = _datum(ut["kezdet"]), _datum(ut["veg"])
         if not (elso and utolso):
             raise Hiba("Az úthoz nincs dátum.")
-        fok = self.fok(ut["cel"], elso.month) if ut["cel"] else None
-        spec = TripSpec(ut["cim"], elso, max(1, min(90, (utolso - elso).days + 1)), "repulo", temp_c=fok)
+        korut = len(a["megallok"]) > 1
+        celok = [m["cel"] for m in a["megallok"]] if korut else [ut["cel"]]
+        fokok = [f for f in (self.fok(c, elso.month) for c in celok if c) if f is not None]
+        fok = min(fokok) if fokok else None  # körútnál a leghidegebb megállóhoz
+        repul = not korut or any(e["mod"] == "repulo" for e in a["elemek"] if e["tipus"] == "utazas")
+        spec = TripSpec(ut["cim"], elso, max(1, min(90, (utolso - elso).days + 1)), "repulo" if repul else "vonat", temp_c=fok)
         pipak = {k[5:] for k in a["mk"] if k.startswith("pipa:")}
-        lista = packing.generate_packing_list(spec).to_dict()
+        lista = packing.generate_packing_list(spec, gm=self._gm_kell(a["utasok"])).to_dict()
+        # az időadat szerinti pontosítás csak mentett adatból: a csomaglista nem indít külső lekérést
+        ido = self._ido_egesz(a, self._r().ido_tarolt)
+        igazitva = bool(ido) and ruha.csomag_pontosit(lista, ido["napok"], pipak, spec.days)
+        for azon in sorted(pipak & ruha.POTOLHATO.keys()):  # kipipált tétel akkor sem tűnik el, ha az időadat már nincs meg
+            if not any(it["id"] == azon for kat in lista["categories"] for it in kat["items"]):
+                ruha.potol(lista, azon, spec.days)
+                lista["total_items"] += 1
+        darab = ruha.ruha_darab(spec.days)
         for kat in lista["categories"]:
             for it in kat["items"]:
+                it["quantity"] = darab.get(it["id"], it["quantity"])
                 it["kesz"] = it["id"] in pipak
-        return {"csomag": lista, "fok": fok}
+        return {"csomag": lista, "fok": fok, "ido_alapjan": igazitva}
 
     def csomag_pipa(self, ut_id: int, adat: Mapping) -> dict:
         self._ut_vagy_404(ut_id)
@@ -622,11 +778,57 @@ class Szolgaltatas:
         if azon not in ids:
             raise NincsMeg("Nincs ilyen csomag-tétel.")
         self.tarolo.megkotes_allit(ut_id, f"pipa:{azon}", "1" if kesz else None)
+        if kesz:
+            self.tarolo.ut_ment(ut_id)
         return self.csomag_lista(ut_id)
 
+    # -- idő és ruha ---------------------------------------------------------------------------------
+    def _ido_nezet(self, a: Mapping, forras: "ej.Idojaras") -> Optional[dict]:
+        """Az út napjainak időadata; None, ha a városhoz nincs koordináta vagy az útnak nincs dátuma. A „ma” a város
+        időzónájában értendő."""
+        v, ut = a["varos"], a["ut"]
+        elso, utolso = _datum(ut["kezdet"]), _datum(ut["veg"])
+        if v is None or v.get("lat") is None or not (elso and utolso):
+            return None
+        ma = self.ora().astimezone(ZoneInfo(v.get("zona", BUDAPEST))).date()
+        d = idonezet.osszeallit(forras, v["lat"], v["lon"], elso, utolso, ma)
+        d.update({"ma": ma.isoformat(), "zona": v.get("zona", BUDAPEST)})
+        return d
+
+    def _ido_egesz(self, a: Mapping, forras: "ej.Idojaras") -> Optional[dict]:
+        """Körútnál megállónként, a napok egymás után; egyvárosos útnál a város adata."""
+        if len(a["megallok"]) < 2:
+            return self._ido_nezet(a, forras)
+        ossz = None
+        for i, m in enumerate(a["megallok"]):
+            b = self._megallo_alap(a, m["id"])
+            if i < len(a["megallok"]) - 1:  # a továbbindulás napja a következő városé
+                b["ut"] = {**b["ut"], "veg": (date.fromisoformat(m["ig"]) - timedelta(days=1)).isoformat()}
+            d = self._ido_nezet(b, forras)
+            if d is None:
+                continue
+            for n in d["napok"]:
+                n["varos"] = b["ut"]["cim"]
+            if ossz is None:
+                ossz = d
+                continue
+            ossz["napok"] += d["napok"]
+            ossz["uzenetek"] = list(dict.fromkeys([*ossz["uzenetek"], *d["uzenetek"]]))
+            ossz["lekerve"] = {**d["lekerve"], **ossz["lekerve"]}
+        if ossz:
+            ossz["osszegzes"] = ruha.ut_ruha(ossz["napok"])
+        return ossz
+
+    def idojaras(self, ut_id: int) -> dict:
+        a = self._ut_egesz(ut_id)
+        d = self._ido_egesz(a, self._r().ido)
+        if d is None:
+            return {"id": ut_id, "elerheto": False, "uzenet": "Ehhez a városhoz vagy úthoz nincs időadat."}
+        return {"id": ut_id, "elerheto": True, "varos": a["ut"]["cim"], **d}
+
     # -- szállás és járat (SerpApi, csak gombra) ------------------------------------------------------
-    def _serpapi_elo(self, ut_id: int) -> tuple:
-        a = self._ut_alap(ut_id)
+    def _serpapi_elo(self, ut_id: int, megallo: Optional[int] = None) -> tuple:
+        a = self._ut_alap(ut_id, megallo)
         if a["varos"] is None:
             raise Hiba("Ehhez a városhoz nincs keresési adat.")
         j, ut = a["jarat"], a["ut"]
@@ -639,8 +841,8 @@ class Szolgaltatas:
     def _nem_elerheto(self, ok: str) -> dict:
         return {"elerheto": False, "uzenet": ok, "keret": {"maradek": self.sp_forras.quota.remaining() if self.kulcs else None}}
 
-    def szallas(self, ut_id: int) -> dict:
-        a, be, ki = self._serpapi_elo(ut_id)
+    def szallas(self, ut_id: int, megallo: Optional[int] = None) -> dict:
+        a, be, ki = self._serpapi_elo(ut_id, megallo)
         kliens = self._r().kliens
         if kliens is None:
             return self._nem_elerheto("A szállás-keresés kulcs nélkül nem érhető el. Használd a Booking vagy az Airbnb linket.")
@@ -657,7 +859,7 @@ class Szolgaltatas:
             javaslatok.append({"kategoria": jv.kategoria, "indok": jv.indok, "nev": s.nev, "link": _https(s.link), "tipus": s.tipus,
                                "ar": s.ar, "ado": s.ado, "fizetendo": s.fizetendo, "ado_ismeretlen": s.ado_ismeretlen,
                                "penznem": s.penznem, "ertekeles": s.ertekeles, "ertekeles_db": s.ertekeles_db,
-                               "tavolsag_km": s.tavolsag_km, "csillag": s.csillag, "lekerve": s.lekerve})
+                               "tavolsag_km": s.tavolsag_km, "lat": s.lat, "lon": s.lon, "csillag": s.csillag, "lekerve": s.lekerve})
         return {"elerheto": True, "javaslatok": javaslatok, "db": len(lista), "regi": regi, "fo": a["fo"],
                 "keret": {"maradek": self.sp_forras.quota.remaining()}}
 
@@ -667,7 +869,7 @@ class Szolgaltatas:
         if kliens is None:
             return self._nem_elerheto("A járatkeresés kulcs nélkül nem érhető el. Használd a Ryanair vagy a Google Flights linket.")
         try:
-            valasz, regi = kliens.jaratok(a["ut"]["cel"], be, ki, a["fo"])
+            valasz, regi = kliens.jaratok(repter(a["varos"], a["ut"]["cel"]), be, ki, a["fo"])
         except QuotaExceeded:
             return self._nem_elerheto("A havi keresési keret elfogyott. Használd a Ryanair vagy a Google Flights linket.")
         except FetchError:
@@ -681,6 +883,28 @@ class Szolgaltatas:
                 "keret": {"maradek": self.sp_forras.quota.remaining()}}
 
     # -- napok ---------------------------------------------------------------------------------
+    def _szallas_hely(self, a: Mapping) -> Optional[dict]:
+        """A választott szállás koordinátája, ha ismert és a város közelében van."""
+        v = a["varos"]
+        sz = next((e for e in reversed(a["elemek"]) if e["tipus"] == "szallas" and e["rogzitett"]), None)
+        try:
+            h = json.loads(a["mk"].get(f"szallashely:{sz['id']}") or "") if sz else None
+            return h if h and sp.tavolsag_km((v["lat"], v["lon"]), (h["lat"], h["lon"])) <= sp.MAX_TAVOLSAG_KM else None
+        except (ValueError, KeyError, TypeError):
+            return None
+
+    def _cim_hely(self, cim: str, v: Mapping) -> Optional[tuple]:
+        """Cím -> koordináta (Photon, gyorsítótárral); csak a cím és a város megy ki. Nincs találat: None."""
+        r = self._r().lek.photon(cim, v["angol"], (v["lat"], v["lon"]))
+        for f in (r.adat or {}).get("features") or []:
+            try:
+                lon, lat = (float(x) for x in f["geometry"]["coordinates"][:2])
+            except (KeyError, TypeError, ValueError):
+                continue
+            if sp.tavolsag_km((v["lat"], v["lon"]), (lat, lon)) <= sp.MAX_TAVOLSAG_KM:
+                return lat, lon
+        return None
+
     def _latnivalok(self, a: Mapping, napok: Sequence[date]) -> tuple:
         v, ma = a["varos"], self.ma()
         lek = self._r().lek
@@ -699,7 +923,10 @@ class Szolgaltatas:
         if wd_l.hiba:
             jelzesek["wikidata"] = wd_l.hiba
         fest = hy.ismertseg_szerint(hy.osszefesul(hy.nevekkel(osm, wd), wv, ma), wd, v["angol"])
-        return hy.hely_lista(fest, list(napok)), jelzesek
+        # amit a napi tervező nem visz tovább: belépő, weboldal, telefon (név szerint)
+        adatok = {l.nev: {k: x for k, x in (("belepo", (l.ar or "")[:120]), ("weboldal", _https(l.weboldal)),
+                                            ("telefon", _telefon(l.telefon))) if x} for l in fest}
+        return hy.hely_lista(fest, list(napok)), jelzesek, adatok
 
     def _tervez_menetrenddel(self, helyek: Sequence[napiterv.Hely], napok: Sequence[napiterv.Nap], **kw) -> napiterv.Terv:
         """Előbb becsült útidőkkel tervez, aztán CSAK a tervbe került hosszú utakhoz kér menetrendet, és azokkal újratervez
@@ -747,8 +974,8 @@ class Szolgaltatas:
         k.update({"helyi": kod is not None, "ellenorizetlen": not k["verified"], "felirat": None if k["verified"] else TRANSLATION_NOTICE_HU})
         return k
 
-    def napok(self, ut_id: int, tempo: Optional[str] = None) -> dict:
-        a = self._ut_alap(ut_id)
+    def napok(self, ut_id: int, tempo: Optional[str] = None, megallo: Optional[int] = None) -> dict:
+        a = self._ut_alap(ut_id, megallo)
         t = self.tarolo
         if a["varos"] is None:
             raise Hiba("Ehhez a városhoz nincs napi terv.")
@@ -763,11 +990,15 @@ class Szolgaltatas:
         elso, utolso = _datum(ut["kezdet"]), _datum(ut["veg"])
         if not (elso and utolso):
             raise Hiba("Az úthoz nincs dátum.")
+        utolso_megallo = a.get("utolso", True)
+        if not utolso_megallo:
+            utolso -= timedelta(days=1)  # a továbbindulás napja a következő megállóé
         napok = [elso + timedelta(days=i) for i in range((utolso - elso).days + 1)]
-        oe, vi = j.get("oe"), j.get("vi")
+        repulve_jon, repulve_megy = a.get("erk_mod", "repulo") == "repulo", a.get("haza_mod", "repulo") == "repulo"
+        oe, vi = j.get("oe"), j.get("vi") if utolso_megallo else None
         erk_perc = _perc(oe) if oe and "T" in oe else None
         haza_perc = _perc(vi) if vi and "T" in vi else None
-        hl, jelzesek = self._latnivalok(a, napok)
+        hl, jelzesek, adatok = self._latnivalok(a, napok)
         helyek = list(hl.helyek)
         koord = {h.nev: (h.lat, h.lon) for h in helyek}
         for k, ertek in a["mk"].items():
@@ -786,9 +1017,12 @@ class Szolgaltatas:
         keret = JELOLT_NAPONTA[tempo] * len(napok)
         helyek, otletek = rangsor[:keret] + sajat, [h.nev for h in rangsor[keret:] + [h for h in helyek if h not in sajat and h.lat is None]][:OTLET_MAX]
         kozep = napiterv.Hely("Központ", 1, 3, "kulter", v["lat"], v["lon"])
-        be = self._repteri_ut(v, elso, erk_perc + KISZALLAS, False) if erk_perc is not None else None
+        szh = self._szallas_hely(a)
+        if szh:  # a választott szállásról indul a nap
+            kozep = napiterv.Hely("Szállás", 1, 3, "kulter", szh["lat"], szh["lon"])
+        be = self._repteri_ut(v, elso, erk_perc + KISZALLAS, False) if erk_perc is not None and repulve_jon else None
         ki = None
-        if haza_perc is not None:
+        if haza_perc is not None and repulve_megy:
             becs = napiterv.gyalog_utido(napiterv.Hely("r", 1, 1, "kulter", v.get("rlat"), v.get("rlon")), kozep)[0]
             ki = self._repteri_ut(v, utolso, haza_perc - pontozas.INDULAS_ELOTT - becs, True)
         fixek = [napiterv.Fix(e["cim"], date.fromisoformat(e["kezdet"][:10]), _perc(e["kezdet"]), _perc(e["veg"]))
@@ -798,9 +1032,11 @@ class Szolgaltatas:
             kezd = 9 * 60
             veg = None
             if i == 0 and erk_perc is not None:
-                kezd = napiterv._rács(erk_perc + (KISZALLAS + be[0] + CSOMAG_LE if be else pontozas.ERKEZES_UTAN))
+                kezd = napiterv._rács(erk_perc + (KISZALLAS + be[0] + CSOMAG_LE if be else pontozas.ERKEZES_UTAN if repulve_jon else CSOMAG_LE))
+            elif i == 0 and a.get("be_szakasz"):
+                kezd = 12 * 60  # az átutazás hossza ismeretlen: délutáni programmal számolunk
             if i == len(napok) - 1 and haza_perc is not None:
-                veg = haza_perc - pontozas.INDULAS_ELOTT - (ki[0] if ki else 0)
+                veg = haza_perc - (pontozas.INDULAS_ELOTT if repulve_megy else FOLDI_RAHAGYAS) - (ki[0] if ki else 0)
             nap_objektumok.append(napiterv.Nap(d, kezd, veg))
             for nev, nom, perc in (("Ebéd", 12 * 60 + 30, 60), ("Vacsora", 19 * 60, 75)):
                 k = napiterv._rács(max(nom, kezd))
@@ -816,12 +1052,16 @@ class Szolgaltatas:
         etk_nevek = {f"{e.nev} ({e.nap.isoformat()})" for e in etkezesek}
         napok_ki = []
         for nt in terv.napok:
-            elemek, elozo = [], (v["lat"], v["lon"])
-            if nt.datum == elso and oe:
+            elemek, elozo = [], (kozep.lat, kozep.lon)
+            sz = a.get("be_szakasz")
+            if nt.datum == elso and sz and sz["mod"] != "repulo":
+                elemek.append({"nev": f"Átutazás: {self.varos_nev(sz['honnan'])} → {self.varos_nev(sz['hova'])}", "tipus": "atutazas",
+                               "kezd": sz["kezdet"][11:16] or None, "veg": oe[11:16] if oe else None})
+            elif nt.datum == elso and oe:
                 elemek.append({"nev": "Érkezés", "tipus": "erkezes", "kezd": oe[11:16] if "T" in oe else None, "veg": None})
                 if be and erk_perc + KISZALLAS + be[0] < 24 * 60:
                     elemek.append({"nev": "Repülőtér → belváros", "tipus": "repter", "kezd": _hhmm(erk_perc + KISZALLAS), "veg": None,
-                                   "perc": be[0], "leiras": be[1]})
+                                   "perc": be[0], "leiras": be[1], "lat": v["rlat"], "lon": v["rlon"]})
             for e in nt.elemek:
                 d: dict[str, Any] = {"nev": e.nev, "tipus": e.tipus, "kezd": _hhmm(e.kezd), "veg": _hhmm(e.veg), "perc": e.veg - e.kezd,
                                      "odaut": e.odaut, "odaut_perc": e.odaut_perc, "nyitva": e.nyitva, "ismeretlen_nyitva": e.ismeretlen_nyitva,
@@ -831,14 +1071,16 @@ class Szolgaltatas:
                 if e.nev in koord and koord[e.nev][0] is not None:
                     elozo = koord[e.nev]
                     d["lat"], d["lon"] = koord[e.nev]
+                if e.tipus == "program":
+                    d.update(adatok.get(e.nev) or {})
                 if elemek and elemek[-1].get("veg") and d["kezd"] and (e.kezd - _perc_hhmm(elemek[-1]["veg"])) >= 75 and elemek[-1]["tipus"] != "erkezes":
                     elemek.append({"tipus": "szabad", "kezd": elemek[-1]["veg"], "veg": d["kezd"], "nev": "Szabad idő"})
                 elemek.append(d)
             if nt.datum == utolso and ki and haza_perc - pontozas.INDULAS_ELOTT - ki[0] >= 0:
                 elemek.append({"nev": "Indulj a repülőtérre", "tipus": "repter", "kezd": _hhmm(haza_perc - pontozas.INDULAS_ELOTT - ki[0]),
-                               "veg": None, "perc": ki[0], "leiras": ki[1]})
+                               "veg": None, "perc": ki[0], "leiras": ki[1], "lat": v["rlat"], "lon": v["rlon"]})
             if nt.datum == utolso and vi:
-                elemek.append({"nev": "Hazaút: a repülő indul", "tipus": "indulas", "kezd": vi[11:16] if "T" in vi else None, "veg": None})
+                elemek.append({"nev": "Hazaút: a repülő indul" if repulve_megy else "Hazaút indul", "tipus": "indulas", "kezd": vi[11:16] if "T" in vi else None, "veg": None})
             napok_ki.append({"datum": nt.datum.isoformat(), "elemek": elemek})
         return {"id": ut_id, "tempo": tempo, "napok": napok_ki,
                 "kimaradt": [n for n in terv.kimaradt if n not in etk_nevek], "otletek": otletek,
@@ -865,8 +1107,8 @@ class Szolgaltatas:
                 "lat": h["lat"], "lon": h["lon"]}
 
     # -- étel ------------------------------------------------------------------------------------
-    def etel(self, ut_id: int) -> dict:
-        a = self._ut_alap(ut_id)
+    def etel(self, ut_id: int, megallo: Optional[int] = None) -> dict:
+        a = self._ut_alap(ut_id, megallo)
         v = a["varos"]
         kartya = self._kartya((v or {}).get("cc"))
         alap = {"kartya": kartya, "felirat": CELIAC_DISCLAIMER}
@@ -886,8 +1128,8 @@ class Szolgaltatas:
                 "lekerve": r.lekerve, "regi": r.regi}
 
     # -- Kis herceg -----------------------------------------------------------------------------------
-    def herceg(self, ut_id: int) -> dict:
-        a = self._ut_alap(ut_id)
+    def herceg(self, ut_id: int, megallo: Optional[int] = None) -> dict:
+        a = self._ut_alap(ut_id, megallo)
         v, mk = a["varos"], a["mk"]
         if v is None or not a["ut"]["cel"]:
             raise Hiba("Ehhez a városhoz nincs keresési adat.")
@@ -928,12 +1170,13 @@ class Szolgaltatas:
         v = a["varos"]
         zona = (v or {}).get("zona", BUDAPEST)
         most = self.ora().astimezone(ZoneInfo(zona))
-        terv = self.napok(ut_id)
-        ut = a["ut"]
-        return {"id": ut_id, "zona": zona, "most": most.strftime("%Y-%m-%dT%H:%M"),
+        megallo = a.get("megallo")
+        terv = self.napok(ut_id, megallo=megallo["id"] if megallo else None)
+        ut = self._ut_vagy_404(ut_id)
+        egesz = self._ut_egesz(ut_id)
+        atutazas = next(({"honnan": self.varos_nev(e["honnan"]), "hova": self.varos_nev(e["hova"]), "mod": e["mod"], "kezd": e["kezdet"][11:16] or None,
+                          "linkek": self._szakasz_linkek(e, egesz["fo"])} for e in egesz["elemek"]
+                         if e["tipus"] == "utazas" and e["honnan"] and e["kezdet"][:10] == most.date().isoformat()), None)
+        return {"id": ut_id, "zona": zona, "atutazas": atutazas, "megallo": megallo and megallo["id"], "varos": v and self.varos_nev(a["ut"]["cel"]), "most": most.strftime("%Y-%m-%dT%H:%M"),
                 "ut_napja": bool(ut["kezdet"] and ut["veg"] and ut["kezdet"] <= most.date().isoformat() <= ut["veg"]),
                 "terv": terv, "kartya": self._kartya((v or {}).get("cc")), "cim": ut["cim"], "felirat": CELIAC_DISCLAIMER}
-
-
-def _perc_hhmm(s: str) -> int:
-    return int(s[:2]) * 60 + int(s[3:5])

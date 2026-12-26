@@ -1,12 +1,13 @@
 """SQLite tároló: utas, út, megkötés, elem (utazás/szállás/program/étkezés), árelőzmény. Verziózott migráció, nincs DELETE.
 
-A séma a `schema.sql` (1. verzió), az ajánlat-tár a `schema_2.sql` (2.), az óra nélküli ajánlat és a légitársaság a `schema_3.sql` (3.), a személyek gluténmentes és tempó mezője a `schema_4.sql` (4.); a verziót a `PRAGMA user_version` őrzi. Új verzió: új elem a `MIGRACIOK` listában.
+A séma a `schema.sql` (1. verzió), az ajánlat-tár a `schema_2.sql` (2.), az óra nélküli ajánlat és a légitársaság a `schema_3.sql` (3.), a személyek gluténmentes és tempó mezője a `schema_4.sql` (4.), a megállók, az egyirányú árak és a kaland-napló a `schema_5.sql` (5.); a verziót a `PRAGMA user_version` őrzi. Új verzió: új elem a `MIGRACIOK` listában.
 Ár mindig a lekérés idejével (`ar_ideje`); hiányzó adat None, nem becslés. Eltávolítás helyett `archivald`.
 """
 
 from __future__ import annotations
 
 import sqlite3
+import threading
 from datetime import datetime, timezone
 from importlib import resources
 from pathlib import Path
@@ -16,8 +17,11 @@ if TYPE_CHECKING:
     from .forras.ryanair import Ajanlat
 
 TIPUSOK = ("utazas", "szallas", "program", "etkezes")
-TABLAK = ("utas", "ut", "ut_utas", "megkotes", "elem")
-MIGRACIOK = ["schema.sql", "schema_2.sql", "schema_3.sql", "schema_4.sql"]  # az i. elem hozza létre az (i+1). verziót
+TABLAK = ("utas", "ut", "ut_utas", "megkotes", "elem", "megallo")
+MIGRACIOK = ["schema.sql", "schema_2.sql", "schema_3.sql", "schema_4.sql", "schema_5.sql"]  # az i. elem hozza létre az (i+1). verziót
+_MIGRAL_ZAR = threading.Lock()
+# A megnyitott, de még el nem mentett út `archived_at` értéke: minden listázás (a Térképé is) kihagyja, és séma-változás sem kell.
+ELONEZET = "elonezet"
 
 
 def _most() -> str:
@@ -29,6 +33,7 @@ class Tarolo:
         if str(ut) != ":memory:":
             Path(ut).parent.mkdir(parents=True, exist_ok=True)
         self.ora = ora
+        self.utvonal = str(ut)
         self.conn = sqlite3.connect(str(ut))
         self.conn.execute("PRAGMA foreign_keys = ON")
         self.migral()
@@ -42,22 +47,94 @@ class Tarolo:
 
     def migral(self) -> int:
         """A hiányzó migrációk lefuttatása sorban; a későbbi (ismeretlen) verziót megtagadja."""
+        with _MIGRAL_ZAR:   # friss adatkönyvtárnál a párhuzamos első kérések különben egymást zárják ki
+            return self._migral()
+
+    def _migral(self) -> int:
         akt = self.verzio()
         if akt > len(MIGRACIOK):
             raise RuntimeError(f"az adatbázis verziója ({akt}) újabb, mint amit ez a kód ismer ({len(MIGRACIOK)})")
         # A táblát újraépítő migráció (3.) idegen kulcs nélkül fut (a PRAGMA tranzakcióban hatástalan), különben az átnevezés
         # a gyermektábla hivatkozását is átírná; utána a kulcs-ellenőrzés visszakapcsol, és egy teljes ellenőrzés fut.
+        if 0 < akt < len(MIGRACIOK) and self.utvonal != ":memory:":  # meglévő adat átalakítása előtt másolat
+            self._mentes(akt)
         self.conn.execute("PRAGMA foreign_keys = OFF")
         try:
             for i in range(akt, len(MIGRACIOK)):
                 sql = resources.files("utazas_tervezo").joinpath(MIGRACIOK[i]).read_text(encoding="utf-8")
-                self.conn.executescript("BEGIN;\n" + sql + f"\nPRAGMA user_version = {i + 1};\nCOMMIT;")
+                self.conn.executescript("BEGIN IMMEDIATE;\n" + sql + f"\nPRAGMA user_version = {i + 1};\nCOMMIT;")
             hibak = self.conn.execute("PRAGMA foreign_key_check").fetchall()
             if hibak:
                 raise RuntimeError(f"a migráció után sérült idegen kulcsok: {len(hibak)}")
         finally:
+            if self.conn.in_transaction:   # félbemaradt migráció ne hagyjon zárat
+                self.conn.rollback()
             self.conn.execute("PRAGMA foreign_keys = ON")
         return self.verzio()
+
+    def _mentes(self, verzio: int) -> None:
+        cel = f"{self.utvonal}.v{verzio}-mentes"
+        if Path(cel).exists():
+            return
+        masolat = sqlite3.connect(cel)
+        try:
+            self.conn.backup(masolat)
+        finally:
+            masolat.close()
+        Path(cel).chmod(0o600)
+
+    # -- megállók, szakaszok ------------------------------------------------------
+    def megallo_hozzaad(self, ut_id: int, sorrend: int, cel: Optional[str], tol: Optional[str], ig: Optional[str],
+                        nev: Optional[str] = None) -> int:
+        """A `nev` a város magyar neve: ebből találja meg a Térkép a megállót."""
+        return self._beszur("INSERT INTO megallo (ut_id, sorrend, cel, nev, tol, ig, created_at) VALUES (?,?,?,?,?,?,?)",
+                            (ut_id, sorrend, cel, nev, tol, ig, self.ora()))
+
+    def megallok(self, ut_id: int) -> list[dict]:
+        return self._sorok("SELECT id, sorrend, cel, tol, ig FROM megallo WHERE ut_id = ? AND archived_at IS NULL ORDER BY sorrend, id", (ut_id,))
+
+    def elem_allit(self, elem_id: int, **mezok) -> None:
+        """A szakasz-mezők (megallo_id, honnan, hova, mod) és az időpontok beállítása."""
+        jok = {k: v for k, v in mezok.items() if k in ("megallo_id", "honnan", "hova", "mod", "kezdet", "veg", "cim", "link")}
+        if not jok:
+            return
+        with self.conn:
+            self.conn.execute(f"UPDATE elem SET {', '.join(f'{k} = ?' for k in jok)} WHERE id = ?", (*jok.values(), elem_id))
+
+    # -- egyirányú árak ------------------------------------------------------------
+    def egyiranyu_ment(self, forras: str, sorok: Sequence[dict]) -> int:
+        """Egy (forrás, honnan, hová, nap) ár a legutóbbi lekérésé marad."""
+        with self.conn:
+            for s in sorok:
+                self.conn.execute(
+                    "INSERT INTO egyiranyu (forras, honnan, hova, nap, indul, erkezik, ar, penznem, jarat, lekerve) "
+                    "VALUES (?,?,?,?,?,?,?,?,?,?) ON CONFLICT (forras, honnan, hova, nap) DO UPDATE SET "
+                    "indul = excluded.indul, erkezik = excluded.erkezik, ar = excluded.ar, penznem = excluded.penznem, "
+                    "jarat = excluded.jarat, lekerve = excluded.lekerve WHERE excluded.lekerve >= lekerve",
+                    (forras, s["honnan"], s["hova"], s["indul"][:10], s["indul"], s.get("erkezik"), s.get("ar"),
+                     s.get("penznem"), s.get("jarat"), s["lekerve"]))
+        return len(sorok)
+
+    def egyiranyu(self, tol: str, lekerve_tol: str = "") -> list[dict]:
+        return self._sorok("SELECT forras, honnan, hova, nap, indul, erkezik, ar, penznem, jarat, lekerve FROM egyiranyu "
+                           "WHERE nap >= ? AND lekerve >= ? ORDER BY indul, honnan, hova", (tol, lekerve_tol))
+
+    # -- kaland-napló --------------------------------------------------------------
+    def kaland_ment(self, kulcs: str, adat: str, ar_per_nap: int) -> Optional[int]:
+        """Új ajánlat a naplóba; None, ha ugyanez a lánc már kiment egyszer."""
+        with self.conn:
+            c = self.conn.execute("INSERT OR IGNORE INTO kaland (kulcs, adat, ar_per_nap, kiadva) VALUES (?,?,?,?)",
+                                  (kulcs, adat, ar_per_nap, self.ora()))
+        return int(c.lastrowid) if c.rowcount else None
+
+    def kaland_lista(self) -> list[dict]:
+        return self._sorok("SELECT id, kulcs, adat, ar_per_nap, kiadva, allapot, ut_id, kartyan FROM kaland ORDER BY id")
+
+    def kaland_allit(self, kaland_id: int, *, allapot: Optional[str] = None, ut_id: Optional[int] = None,
+                     kartyan: Optional[str] = None) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE kaland SET allapot = COALESCE(?, allapot), ut_id = COALESCE(?, ut_id), "
+                              "kartyan = COALESCE(?, kartyan) WHERE id = ?", (allapot, ut_id, kartyan, kaland_id))
 
     # -- írás -------------------------------------------------------------------
     def _beszur(self, sql: str, args: tuple) -> int:
@@ -69,10 +146,37 @@ class Tarolo:
         return self._beszur("INSERT INTO utas (nev, eletkor, etkezes, megjegyzes, created_at, gluten, tempo) VALUES (?,?,?,?,?,?,?)",
                             (nev, eletkor, etkezes, megjegyzes, self.ora(), None if gluten is None else int(gluten), tempo))
 
+    def utas_gluten(self, utas_id: int, gluten: bool) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE utas SET gluten = ? WHERE id = ?", (int(gluten), utas_id))
+
     def ut_letrehoz(self, cim: str, cel: Optional[str] = None, kezdet: Optional[str] = None,
-                    veg: Optional[str] = None) -> int:
-        return self._beszur("INSERT INTO ut (cim, cel, kezdet, veg, created_at) VALUES (?,?,?,?,?)",
-                            (cim, cel, kezdet, veg, self.ora()))
+                    veg: Optional[str] = None, *, megallo: bool = True) -> int:
+        ut_id = self._beszur("INSERT INTO ut (cim, cel, kezdet, veg, created_at) VALUES (?,?,?,?,?)",
+                             (cim, cel, kezdet, veg, self.ora()))
+        if megallo:  # minden útnak legalább egy megállója van; körútnál a hívó adja őket
+            self.megallo_hozzaad(ut_id, 1, cel, kezdet, veg)
+        return ut_id
+
+    def ut_elonezetbe(self, ut_id: int) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE ut SET archived_at = ? WHERE id = ? AND archived_at IS NULL", (ELONEZET, ut_id))
+
+    def ut_ment(self, ut_id: int) -> None:
+        """Az előnézetből mentett út lesz; mentett vagy eltett úton nem változtat."""
+        with self.conn:
+            self.conn.execute("UPDATE ut SET archived_at = NULL WHERE id = ? AND archived_at = ?", (ut_id, ELONEZET))
+
+    def ut_visszahoz(self, ut_id: int) -> None:
+        with self.conn:
+            self.conn.execute("UPDATE ut SET archived_at = NULL WHERE id = ?", (ut_id,))
+
+    def elonezetek(self) -> list[dict]:
+        return self._sorok("SELECT id, cim, cel, kezdet, veg FROM ut WHERE archived_at = ? ORDER BY id", (ELONEZET,))
+
+    def eltett_utak(self) -> list[dict]:
+        return self._sorok("SELECT id, cim, cel, kezdet, veg FROM ut WHERE archived_at IS NOT NULL AND archived_at != ? "
+                           "ORDER BY kezdet, id", (ELONEZET,))
 
     def utas_az_uton(self, ut_id: int, utas_id: int) -> None:
         with self.conn:
@@ -231,7 +335,9 @@ class Tarolo:
         return s[0] if s else None
 
     def ut(self, ut_id: int) -> Optional[dict]:
-        s = self._sorok("SELECT id, cim, cel, kezdet, veg, created_at FROM ut WHERE id = ? AND archived_at IS NULL", (ut_id,))
+        """Mentett vagy előnézeti út (`elonezet` mező); eltett út None."""
+        s = self._sorok("SELECT id, cim, cel, kezdet, veg, created_at, archived_at IS NOT NULL AS elonezet FROM ut "
+                        "WHERE id = ? AND (archived_at IS NULL OR archived_at = ?)", (ut_id, ELONEZET))
         return s[0] if s else None
 
     def utak(self) -> list[dict]:

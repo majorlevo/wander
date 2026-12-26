@@ -16,6 +16,21 @@ class TaroloTest(unittest.TestCase):
         self.t = Tarolo(":memory:", ora=lambda: T)
         self.ut = self.t.ut_letrehoz("Gdańsk", "GDN", "2027-01-15", "2027-01-17")
 
+    def test_parhuzamos_elso_nyitas(self):
+        from concurrent.futures import ThreadPoolExecutor
+
+        def nyit(ut):
+            t = Tarolo(ut)
+            try:
+                return t.verzio()
+            finally:
+                t.close()
+
+        for _ in range(5):
+            with tempfile.TemporaryDirectory() as d, ThreadPoolExecutor(8) as ex:
+                ki = list(ex.map(nyit, [Path(d) / "uj" / "u.sqlite"] * 16))
+            self.assertEqual(set(ki), {len(MIGRACIOK)})
+
     def test_migration_versioned_and_idempotent(self):
         self.assertEqual(self.t.verzio(), len(MIGRACIOK))
         self.assertEqual(self.t.migral(), len(MIGRACIOK))

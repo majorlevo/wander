@@ -67,6 +67,8 @@ class Latnivalo:
     wikidata: str = ""
     wikipedia: bool = False
     ar: Optional[str] = None
+    weboldal: str = ""
+    telefon: str = ""
     leiras: str = ""
     nyitva_forras: Optional[str] = None  # "osm" | "wikivoyage" | None
     nyitva_eredeti: Optional[str] = None  # a nyitvatartás nyers szövege (az ismeretlené is megmarad)
@@ -173,6 +175,8 @@ def osm_kinyer(adat: Mapping[str, Any], ma: date) -> list:
         out.append(_kesz(Latnivalo(
             nev=nev, lat=float(pont["lat"]), lon=float(pont["lon"]), tipus=tipus, nevek=nevek,
             nev_en=t.get("name:en", ""), forrasok=("osm",), wikidata=t.get("wikidata", ""), wikipedia=bool(t.get("wikipedia")),
+            ar=t.get("charge") or ("ingyenes" if t.get("fee") == "no" else None), weboldal=t.get("website") or t.get("contact:website") or "",
+            telefon=t.get("phone") or t.get("contact:phone") or "",
             leiras=(t.get("description") or "")[:200], nyitva_forras="osm" if szoveg else None,
             nyitva_eredeti=szoveg, nyitva_osm=szoveg if szoveg and ny.ertelmez(szoveg).ismert else None,
             nyitva_kora=kor), ma))
@@ -284,6 +288,7 @@ def wikivoyage_kinyer(wikitext: str, ma: date) -> list:
         out.append(_kesz(Latnivalo(
             nev=nev, lat=lat, lon=lon, tipus=tipus, nevek=tuple(n for n in (nev, alt) if n), forrasok=("wikivoyage",),
             wikidata=p.get("wikidata", "").strip(), ar=_tisztit(p.get("price", "")) or None,
+            weboldal=p.get("url", "").strip(), telefon=_tisztit(p.get("phone", "")),
             leiras=_tisztit(p.get("content", ""), 220), nyitva_forras="wikivoyage" if ora else None,
             nyitva_eredeti=ora or None, nyitva_osm=osm_forma, nyitva_kora=_datum(p.get("lastedit", "")) if p.get("lastedit", "").strip() else None), ma))
     return out
@@ -421,7 +426,7 @@ def _egyesit(osm: Latnivalo, wv: Latnivalo, ma: date) -> Latnivalo:
         nyer = wv  # csak a Wikivoyage-nak van (ismeretlen) szövege: az eredeti megmarad
     return _kesz(replace(
         osm, nevek=tuple(dict.fromkeys(osm.nevek + wv.nevek)), nev_en=osm.nev_en or wv.nev,
-        forrasok=("osm", "wikivoyage"), wikidata=osm.wikidata or wv.wikidata, ar=wv.ar or osm.ar,
+        forrasok=("osm", "wikivoyage"), wikidata=osm.wikidata or wv.wikidata, ar=wv.ar or osm.ar, weboldal=osm.weboldal or wv.weboldal, telefon=osm.telefon or wv.telefon,
         leiras=wv.leiras or osm.leiras, nyitva_forras=nyer.nyitva_forras, nyitva_eredeti=nyer.nyitva_eredeti,
         nyitva_osm=nyer.nyitva_osm, nyitva_kora=nyer.nyitva_kora, nyitva_ellentmondas=ellentmondas), ma)
 

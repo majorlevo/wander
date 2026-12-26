@@ -1,0 +1,13 @@
+{
+  "name": "Wander",
+  "short_name": "Wander",
+  "lang": "hu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f3f5f9",
+  "theme_color": "#1f5ae0",
+  "icons": [
+    {"src": "/ikon-180.png", "sizes": "180x180", "type": "image/png"},
+    {"src": "/ikon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

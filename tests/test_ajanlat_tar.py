@@ -43,7 +43,7 @@ class TarTest(unittest.TestCase):
             c.close()
             t = Tarolo(p)
             self.assertEqual(t.verzio(), len(MIGRACIOK))
-            self.assertEqual(len(MIGRACIOK), 4)  # 4.: személyek gluten és tempo mezője
+            self.assertEqual(len(MIGRACIOK), 5)  # 5.: megállók, egyirányú árak, kaland-napló
             self.assertEqual(t.conn.execute("SELECT nev FROM utas").fetchall(), [("Teszt",)])
             self.assertEqual(self.t.ajanlatok(), [])
 

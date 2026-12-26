@@ -244,7 +244,7 @@ def radar_ertelmez(adat: Any) -> dict:
                       for b in (h.get("bizonyitek") or []) if isinstance(b, dict)][:6]
         ki.append({"id": h.get("id") if isinstance(h.get("id"), (int, str)) else None, "nev": nev, "lat": lat, "lon": lon,
                    "varos": _szoveg(h.get("varos"), 80), "tipus": _szoveg(h.get("tipus"), 40),
-                   "weboldal": _https(h.get("weboldal")), "osm": _https(h.get("osm")), "szint": szint,
+                   "weboldal": _https(h.get("weboldal")), "telefon": _szoveg(h.get("telefon"), 40), "osm": _https(h.get("osm")), "szint": szint,
                    "szint_max": RADAR_SZINT_MAX, "jelentes": _szoveg(h.get("jelentes"), 120) or "ismeretlen",
                    "figyelmeztetes": _szoveg(h.get("figyelmeztetes"), 300) or RADAR_ALAP_FIGYELMEZTETES,
                    "bizonyitek": bizonyitek})
